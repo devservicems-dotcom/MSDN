@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const src=readFileSync(new URL('../server/payment-initiate.js',import.meta.url),'utf8');
+assert.match(src,/export function getBrowserInfo\(value\)/);
+assert.match(src,/javaEnabled: b\.javaEnabled === true/);
+assert.match(src,/JavascriptEnabled: true/);
+assert.match(src,/screenHeight: String\(Math\.round\(height\)\)/);
+assert.match(src,/screenWidth: String\(Math\.round\(width\)\)/);
+assert.match(src,/challengeWindowSize: size/);
+console.log('KomiPay browser-info field names and formats: OK (static check; no payment package invocation)');

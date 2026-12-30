@@ -1,0 +1,10 @@
+// MS Digital Network — service worker msdn-v145-withdraw-logos-2026-11-29
+// Réseau d'abord, aucun cache persistant (revalidation à chaque ouverture) : toute nouvelle version déployée remplace l'ancienne.
+const CACHE_VERSION='msdn-v156-web-builder-2026-12-26';
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;const isStatic=/\.(?:css|js|mjs|png|jpe?g|webp|svg|woff2)(?:$|\?)/i.test(u.pathname+u.search);if(!isStatic){e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>caches.match(e.request)));return}e.respondWith(caches.open(CACHE_VERSION).then(async cache=>{const hit=await cache.match(e.request);const update=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok)cache.put(e.request,r.clone());return r}).catch(()=>hit);return hit||update}))});
+
+// Notifications du téléphone (Web Push)
+self.addEventListener('push',e=>{let d={title:'MS Digital Network',body:'',url:'/'};try{d=Object.assign(d,e.data?e.data.json():{})}catch{}e.waitUntil(self.registration.showNotification(String(d.title).slice(0,120),{body:String(d.body||'').slice(0,240),icon:'/icons/icon-192.png',badge:'/icons/badge-96.png',data:{url:d.url||'/'},actions:[{action:'discover',title:'Découvrir'}],timestamp:Number(d.timestamp)||Date.now(),renotify:true,vibrate:[120,60,120],tag:'msdn-'+String(d.tag||d.title||'notification').slice(0,80)}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const raw=(e.notification.data&&e.notification.data.url)||'/';let target='/';try{const parsed=new URL(raw,self.location.origin);if(parsed.origin===self.location.origin)target=parsed.href}catch{}e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list){if('focus' in c){c.navigate&&c.navigate(target);return c.focus()}}return self.clients.openWindow(target)}))});

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const mail = fs.readFileSync('server/founder/_mail.mjs', 'utf8');
+const worker = fs.readFileSync('src/worker.js', 'utf8');
+const panel = fs.readFileSync('public/fondateur/assets/js/app.js', 'utf8');
+const route = fs.readFileSync('server/gmail-mail.js', 'utf8');
+assert.match(mail, /gmail\.googleapis\.com\/gmail\/v1\/users\/me\/messages\/send/);
+assert.match(mail, /GMAIL_TOKEN_ENCRYPTION_KEY/);
+assert.match(mail, /GMAIL_REAUTH_REQUIRED/);
+assert.match(mail, /Content-Disposition: attachment/);
+assert.doesNotMatch(mail, /api\.resend\.com/);
+assert.match(worker, /'gmail-mail': h_gmail_mail/);
+assert.match(route, /gmail-oauth\/start/);
+assert.match(route, /FOUNDER_UID/);
+assert.match(panel, /Connecter \/ reconnecter Gmail/);
+assert.match(panel, /hydrateGmailSettings\(\)/);
+console.log('Founder Gmail integration static checks: OK');

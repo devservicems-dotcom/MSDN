@@ -1,0 +1,8 @@
+/* v20 · retouches communes aux espaces Membre et Fondateur (additives, sans changer la mise en page). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b9d4f8;outline-offset:2px}
+.btn{min-height:40px}
+.loading{animation:msdnLoad 1.6s ease-in-out infinite}
+@keyframes msdnLoad{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.loading{animation:none}}
+.faq-item{border-top:1px solid #f1f5fc;padding:10px 0}.faq-item summary{cursor:pointer;font-weight:700;min-height:32px}.faq-item p{margin:8px 0 0}

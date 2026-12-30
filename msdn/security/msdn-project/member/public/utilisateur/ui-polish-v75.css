@@ -1,0 +1,120 @@
+/* MSDN Membres V75 — finitions de contraste, boutons, vidéothèque et badges. */
+:root[data-msdn-theme="light"]{
+  color-scheme:light;
+  --msdn-ui-ink:#102a56;
+  --msdn-ui-muted:#496487;
+  --msdn-ui-surface:#ffffff;
+  --msdn-ui-soft:#edf4ff;
+  --msdn-ui-line:#9bb9e6;
+  --msdn-ui-accent:#155eef;
+}
+:root[data-msdn-theme="dark"]{
+  color-scheme:dark;
+  --msdn-ui-ink:#f4f8ff;
+  --msdn-ui-muted:#c5d9f6;
+  --msdn-ui-surface:#102a56;
+  --msdn-ui-soft:#173968;
+  --msdn-ui-line:#6f98cf;
+  --msdn-ui-accent:#8ebaff;
+}
+
+/* Textes secondaires : le bleu pâle n'est plus utilisé sur une surface claire. */
+html[data-msdn-theme="light"] #app :is(.muted,.field-hint,.subline,.side-foot small,.stat small,.empty,.auth-note){color:#496487!important}
+html[data-msdn-theme="dark"] #app :is(.muted,.field-hint,.subline,.side-foot small,.stat small,.empty,.auth-note){color:#c5d9f6!important}
+html[data-msdn-theme="light"] #app :is(.panel,.card,.profile-card,.dm-item,.stat,.quick,.empty-state){color:#102a56}
+html[data-msdn-theme="dark"] #app :is(.panel,.card,.profile-card,.dm-item,.stat,.quick,.empty-state){color:#f4f8ff}
+html[data-msdn-theme="light"] #app :is(.panel h1,.panel h2,.panel h3,.panel h4,.card h1,.card h2,.card h3,.profile-card strong,.dm-item b){color:#102a56!important}
+html[data-msdn-theme="dark"] #app :is(.panel h1,.panel h2,.panel h3,.panel h4,.card h1,.card h2,.card h3,.profile-card strong,.dm-item b){color:#f4f8ff!important}
+html[data-msdn-theme="light"] #app :is(.panel p.muted,.panel small.muted,.panel .field-hint,.panel .subline){color:#496487!important}
+html[data-msdn-theme="dark"] #app :is(.panel p.muted,.panel small.muted,.panel .field-hint,.panel .subline){color:#c5d9f6!important}
+html[data-msdn-theme="dark"] #app .eyebrow{color:#a9ccff!important}
+
+/* Boutons et lignes d'actions : dimensions flexibles, libellés lisibles et retours à la ligne propres. */
+#app :is(button,.btn,[role="button"]){box-sizing:border-box;min-width:0;max-width:100%;line-height:1.3;overflow-wrap:anywhere}
+#app :is(.actions,.modal-actions,.heading-actions,.form-actions,.support-actions,.pc-actions){display:flex;flex-wrap:wrap;align-items:stretch;gap:9px}
+#app :is(.actions,.modal-actions,.heading-actions,.form-actions,.support-actions,.pc-actions)>:is(button,a,.btn){flex:0 1 auto;min-width:0;max-width:100%;min-height:44px;white-space:normal;text-align:center;justify-content:center}
+#app :is(.btn.primary,.btn-primary,.primary,.mobile-nav-create){background:linear-gradient(135deg,#2168f5,#1049bd)!important;color:#fff!important;border:1px solid #6fa0ff!important}
+html[data-msdn-theme="light"] #app :is(.btn.outline,.btn-secondary,.secondary,.outline){background:#f8fbff!important;color:#163b72!important;border:1px solid #8eadd8!important}
+html[data-msdn-theme="dark"] #app :is(.btn.outline,.btn-secondary,.secondary,.outline){background:#173968!important;color:#f4f8ff!important;border:1px solid #8eb2df!important}
+#app :is(button,a,.btn):focus-visible{outline:3px solid rgba(80,145,255,.62)!important;outline-offset:2px!important}
+#app :is(button,a,.btn):disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:560px){
+  #app :is(.actions,.modal-actions,.heading-actions,.form-actions,.support-actions,.pc-actions)>:is(button,a,.btn){flex:1 1 100%;width:100%}
+  #app .form-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* Badges d'abonnement : apparence distincte par niveau, sans élargir la règle de vérification. */
+#app .msdn-subscription-badge{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:30px;padding:6px 11px;border:1px solid transparent;border-radius:999px;font-size:12px;font-weight:850;line-height:1.2;text-align:center;overflow-wrap:anywhere;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+body[data-msdn-tier="free"] #app .msdn-subscription-badge[data-tier="none"]{background:linear-gradient(135deg,#155eef,#2d7df0)!important;border-color:#8eb2df!important;color:#fff!important}
+body[data-msdn-tier="starter"] #app .msdn-subscription-badge[data-tier="starter"]{background:linear-gradient(135deg,#0f766e,#14b8a6)!important;border-color:#5eead4!important;color:#fff!important;box-shadow:0 5px 16px rgba(20,184,166,.22)!important}
+body[data-msdn-tier="vip"] #app .msdn-subscription-badge[data-tier="vip"]{background:linear-gradient(135deg,#6d28d9,#a855f7)!important;border-color:#d8b4fe!important;color:#fff!important;box-shadow:0 5px 16px rgba(168,85,247,.22)!important}
+body[data-msdn-tier="partner"] #app .msdn-subscription-badge[data-tier="partner"]{background:linear-gradient(135deg,#b45309,#f59e0b)!important;border-color:#fde68a!important;color:#fff!important;box-shadow:0 5px 18px rgba(245,158,11,.28)!important}
+#app .msdn-verified-badge{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:6px 10px;border:1px solid #fde68a;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#facc15);color:#102a56!important;font-size:12px;font-weight:900;line-height:1.2;vertical-align:middle;overflow-wrap:anywhere;box-shadow:0 5px 15px rgba(245,158,11,.22)}
+
+/* Pages publiques intégrées à l'espace Membres : palette complète pour les deux thèmes. */
+html[data-msdn-theme="light"] #app .public{background:#f3f7ff!important;color:#102a56!important}
+html[data-msdn-theme="dark"] #app .public{background:#081a38!important;color:#f4f8ff!important;box-shadow:none!important}
+html[data-msdn-theme="light"] #app .public .topbar{background:rgba(255,255,255,.97)!important;color:#102a56!important;border-color:#b9cbe5!important}
+html[data-msdn-theme="dark"] #app .public .topbar{background:rgba(16,41,79,.98)!important;color:#f4f8ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="light"] #app .public :is(.brand b,.hero h1,.promo h2,.promo h3,.feature-grid b,.plan-card b,.promo-pack b,.promo-pack strong){color:#102a56!important}
+html[data-msdn-theme="dark"] #app .public :is(.brand b,.hero h1,.promo h2,.promo h3,.feature-grid b,.plan-card b,.promo-pack b,.promo-pack strong){color:#f4f8ff!important}
+html[data-msdn-theme="light"] #app .public :is(.brand small,.hero p,.promo>p,.feature-grid span,.plan-card small,.promo-pack small,.supportbox p,.format-frame small,.muted){color:#496487!important}
+html[data-msdn-theme="dark"] #app .public :is(.brand small,.hero p,.promo>p,.feature-grid span,.plan-card small,.promo-pack small,.supportbox p,.format-frame small,.muted){color:#c5d9f6!important}
+html[data-msdn-theme="light"] #app .public .promo{background:#f3f7ff!important;color:#102a56!important;border-color:#b9cbe5!important}
+html[data-msdn-theme="light"] #app .public .promo:nth-of-type(even){background:#eaf2ff!important}
+html[data-msdn-theme="dark"] #app .public .promo{background:#0b2043!important;color:#f4f8ff!important;border-color:#355b8f!important}
+html[data-msdn-theme="dark"] #app .public .promo:nth-of-type(even){background:#10294f!important}
+html[data-msdn-theme="light"] #app .public :is(.feature-grid article,.promo-pack,.plan-card,.supportbox,.format-frame,.about-steps){background:#fff!important;color:#102a56!important;border-color:#b9cbe5!important}
+html[data-msdn-theme="dark"] #app .public :is(.feature-grid article,.promo-pack,.plan-card,.supportbox,.format-frame,.about-steps){background:#10294f!important;color:#f4f8ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="light"] #app .public .about-steps li{color:#496487!important}
+html[data-msdn-theme="dark"] #app .public .about-steps li{color:#c5d9f6!important}
+html[data-msdn-theme="light"] #app .public .hero{background:linear-gradient(145deg,#f8fbff,#e6f0ff)!important;color:#102a56!important}
+html[data-msdn-theme="dark"] #app .public .hero{background:linear-gradient(145deg,#173968,#081a38 78%)!important;color:#f4f8ff!important}
+html[data-msdn-theme="light"] #app .public .btn.outline{background:#fff!important;color:#163b72!important;border-color:#8eadd8!important}
+html[data-msdn-theme="dark"] #app .public .btn.outline{background:#173968!important;color:#f4f8ff!important;border-color:#8eb2df!important}
+#app .public :is(.btn,.hero-actions a,.hero-actions button){box-sizing:border-box;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+#app .public :is(.hero h1,.promo h2){max-width:100%;line-height:1.16;text-wrap:balance;overflow-wrap:normal}
+#app .public :is(.hero p,.promo>p){max-width:760px;margin-left:auto;margin-right:auto;line-height:1.7;overflow-wrap:anywhere}
+
+/* Vidéothèque : ne pas figer le panneau et ses textes en couleurs du thème clair. */
+html[data-msdn-theme="light"] #app .public .msdn-video-showcase{background:#fff!important;color:#102a56!important;border-color:#b9cbe5!important}
+html[data-msdn-theme="dark"] #app .public .msdn-video-showcase{background:#10294f!important;color:#f4f8ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="light"] #app .public .msdn-video-showcase h2{color:#102a56!important;-webkit-text-fill-color:#102a56!important}
+html[data-msdn-theme="dark"] #app .public .msdn-video-showcase h2{color:#f4f8ff!important;-webkit-text-fill-color:#f4f8ff!important}
+html[data-msdn-theme="light"] #app .public .msdn-video-showcase>p{color:#496487!important}
+html[data-msdn-theme="dark"] #app .public .msdn-video-showcase>p{color:#c5d9f6!important}
+#app .public .msdn-video-showcase .video-category-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+#app .public .msdn-video-showcase .video-category-tabs button{min-height:40px;padding:9px 14px;border-radius:999px;white-space:normal;overflow-wrap:anywhere}
+html[data-msdn-theme="light"] #app .public .msdn-video-showcase .video-category-tabs button{background:#edf4ff!important;color:#163b72!important;border:1px solid #9bb9e6!important}
+html[data-msdn-theme="dark"] #app .public .msdn-video-showcase .video-category-tabs button{background:#173968!important;color:#f4f8ff!important;border:1px solid #6f98cf!important}
+#app .public .msdn-video-showcase .video-category-tabs button.active{background:#155eef!important;color:#fff!important;border-color:#8ebaff!important}
+#app .public .msdn-video-showcase .public-video-card{color:#fff!important}
+#app .public .msdn-video-showcase .public-video-card :is(b,small){color:#fff!important}
+#app .public .msdn-video-showcase .video-showcase-footer{color:var(--msdn-ui-muted)!important}
+#app .public .msdn-video-showcase .format-frame{min-width:0}
+
+/* Pied de page unique : liens visibles et espacés en clair comme en sombre. */
+#app .public .landing-footer{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;max-width:none;margin:18px 0 0;padding:22px 16px calc(22px + env(safe-area-inset-bottom));background:#071a38!important;color:#f4f8ff!important;border-top:1px solid #41699f!important;text-align:center;line-height:1.5}
+#app .public .landing-footer-tagline{margin:0!important;color:#d6e6ff!important;font-size:13px!important;font-weight:750}
+#app .public .landing-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 10px;max-width:100%;margin:0}
+#app .public .landing-links a{display:inline-flex;align-items:center;min-height:34px;padding:4px 2px;color:#c5d9f6!important;font-weight:750;text-decoration:none;overflow-wrap:anywhere}
+#app .public .landing-links a:hover{text-decoration:underline;color:#fff!important}
+#app .public .landing-links>span{color:#8eb2df!important}
+#app .public .landing-footer>small{display:block;color:#9db9df!important;font-size:12px}
+#app .public .landing-channels{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 2px}
+#app .public .landing-chan{width:42px;height:42px;flex:0 0 42px;border:1px solid #8eb2df;background:#173968!important;color:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#app .public .landing-chan img{width:100%;height:100%;object-fit:cover}
+
+@media(max-width:620px){
+  #app .public :is(.hero-actions,.feature-grid,.promo-pack-grid,.plan-grid){grid-template-columns:minmax(0,1fr)!important}
+  #app .public .hero-actions{display:grid!important;gap:10px}
+  #app .public .hero-actions>*{width:100%;min-width:0}
+  #app .public :is(.feature-grid,.promo-pack-grid,.plan-grid){display:grid!important}
+  #app .public .promo{padding-left:16px!important;padding-right:16px!important}
+  #app .public .msdn-video-showcase h2{font-size:clamp(21px,6vw,28px)!important;line-height:1.18!important}
+  #app .public .msdn-video-showcase>p{font-size:14px!important}
+  #app .public .landing-footer{padding-left:12px!important;padding-right:12px!important}
+  #app .public .landing-links{column-gap:8px;row-gap:3px}
+  #app .public .landing-links a{font-size:12px;min-height:32px}
+}
+@media(prefers-reduced-motion:reduce){#app .public *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

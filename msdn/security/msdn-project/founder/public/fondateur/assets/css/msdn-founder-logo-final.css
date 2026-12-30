@@ -1,0 +1,4 @@
+/* Founder top bar brand mark */
+.topbar-left{min-width:0;gap:12px}
+.founder-topbar-logo{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:contain;border-radius:13px;background:#fff;border:1px solid rgba(35,105,220,.20);box-shadow:0 4px 14px rgba(14,56,122,.10);padding:2px}
+@media(max-width:560px){.founder-topbar-logo{width:36px;height:36px;flex-basis:36px;border-radius:11px}.topbar-left{gap:8px}}

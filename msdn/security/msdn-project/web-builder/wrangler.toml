@@ -1,0 +1,46 @@
+# MSDN WEB BUILDER — plateforme (interface, API, MCP, OAuth).
+# Avant le premier déploiement :
+#   1. npx wrangler d1 create msdn-web-builder   → copier database_id ci-dessous (et dans wrangler.sites.toml)
+#   2. npx wrangler r2 bucket create msdn-web-builder
+#   3. npm run migrate
+#   4. npx wrangler secret put SECRETS_KEY   (32 caractères aléatoires minimum)
+#   5. npx wrangler secret put MSDN_WORKER_INTERNAL_TOKEN   (même valeur que sur msdn-membres)
+name = "msdn-web-builder"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+keep_vars = true
+
+routes = [
+  { pattern = "msdigitalnetwork.site/builder*", zone_name = "msdigitalnetwork.site" },
+  { pattern = "msdigitalnetwork.site/.well-known/oauth-authorization-server/builder*", zone_name = "msdigitalnetwork.site" },
+  { pattern = "msdigitalnetwork.site/.well-known/oauth-protected-resource/builder*", zone_name = "msdigitalnetwork.site" }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "msdn-web-builder"
+database_id = "810339b7-0fc1-4c87-a553-b863c032d509"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "msdn-web-builder"
+
+[[services]]
+binding = "MEMBER"
+service = "msdn-membres"
+environment = "production"
+
+[vars]
+FIREBASE_PROJECT_ID = "ms-digital-network"
+FIREBASE_DATABASE_URL = "https://ms-digital-network-default-rtdb.firebaseio.com"
+SITES_BASE_URL = "https://msdn-sites.msdigitalnetwork.workers.dev"
+SITES_HOST_SUFFIX = "msdigitalnetwork.site"
+SITES_CNAME = "sites.msdigitalnetwork.site"
+# Domaines personnalisés (facultatif, Cloudflare for SaaS) : secrets CF_API_TOKEN et CF_ZONE_ID.

@@ -1,0 +1,69 @@
+/* MSDN V115 — corrections statuts, formulaires, portefeuille et navigation */
+.status-card.status-add .status-av::after{content:none!important;display:none!important}
+.status-card .status-av:has(.status-thumb-video)::after{content:none!important;display:none!important}
+.status-card .status-person-number{display:none!important}
+.status-card .status-av{position:relative;overflow:hidden}
+.status-progress>span{height:3px;flex:1;min-width:0;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.status-progress>span.done{background:#fff}
+.status-progress>span>i{display:block;width:0;height:100%;border-radius:99px;background:#48a0ff;transition:none!important;animation:none!important}
+.status-viewer-modal .status-viewer-stage{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.status-viewer-modal .status-viewer-stage video{position:relative;z-index:2;display:block;width:100%;max-width:100%;max-height:min(68dvh,760px);object-fit:contain;background:#000;pointer-events:auto}
+.status-viewer-modal .status-tap-left,.status-viewer-modal .status-tap-right{display:none!important;pointer-events:none!important}
+.status-viewer-modal .status-play-hint,.status-viewer-modal .status-media-error{display:block;margin:10px 0;padding:10px 12px;border-radius:12px;background:#e8f1ff;color:#15345f;font-size:13px}
+.status-reply-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:stretch;width:100%;min-width:0}
+.status-reply-form input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.status-reply-form button{white-space:nowrap;min-width:96px}
+/* Dialogues : le contenu et les formulaires restent accessibles au-dessus de la barre inférieure. */
+#modalRoot>.modal-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+#modalRoot .modal-backdrop .modal,#modalRoot .modal-backdrop .sheet,#modalRoot .modal-backdrop .modal-card{width:min(100%,560px)!important;min-width:0!important;max-width:100%!important;max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-sizing:border-box!important}
+#modalRoot .modal-backdrop :is(form,fieldset,label,.form-grid,.grid){min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#modalRoot .modal-backdrop :is(input,select,textarea){width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#pageContent form :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+#pageContent form fieldset{min-width:0;max-width:100%;box-sizing:border-box}
+/* Résumé des transactions : trois périodes égales, sans mot tronqué sur petit écran. */
+.ws-card{min-width:0!important;max-width:100%;padding:clamp(14px,3.5vw,22px)!important;overflow:hidden}
+.ws-flow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;width:100%;min-width:0;overflow:visible!important;border-radius:18px!important}
+.ws-flow button{min-width:0!important;white-space:normal!important;line-height:1.2!important;padding:10px 5px!important;text-align:center}
+.ws-period{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%;min-width:0;overflow:visible!important;border-radius:16px!important}
+.ws-period button{min-width:0!important;max-width:100%;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;word-break:keep-all!important;overflow-wrap:normal!important;font-size:clamp(10px,2.9vw,13px)!important;line-height:1.2!important;text-align:center!important;padding:10px 2px!important;flex:none!important}
+.ws-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.ws-head h3{min-width:0;overflow-wrap:anywhere}
+.ws-total{font-size:clamp(26px,7vw,38px)!important;line-height:1.12;overflow-wrap:anywhere}
+.ws-chart{display:block;width:100%;max-width:100%;height:auto;min-height:130px;overflow:visible}
+.ws-list{padding-left:0;min-width:0}
+.ws-list li{min-width:0;overflow-wrap:anywhere}
+/* Retrait modernisé : lignes qui s'adaptent aux téléphones étroits. */
+.wd-panel,.wallet-panel,.wd-sheet{min-width:0!important;max-width:100%;overflow:hidden;border-radius:22px}
+.wd-form{display:grid;gap:14px;min-width:0;width:100%}
+.wd-form>*,.wd-panel fieldset,.wd-panel label{min-width:0;max-width:100%;box-sizing:border-box}
+.wd-panel fieldset{margin:0;padding:clamp(12px,3vw,18px);border-radius:16px}
+.wd-panel :is(input,select,textarea){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.wd-methods{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.wd-method{min-width:0!important;max-width:100%;display:flex;align-items:center;gap:9px;padding:12px!important;border-radius:15px!important}
+.wd-method>span,.wd-method small{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.wd-live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.wd-live>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){
+ .status-reply-form{grid-template-columns:minmax(0,1fr)}
+ .status-reply-form button{width:100%}
+ .wd-methods{grid-template-columns:minmax(0,1fr)!important}
+ .wd-live{grid-template-columns:minmax(0,1fr)}
+ .ws-period button{font-size:10px!important;padding:9px 1px!important}
+}
+/* Feuilles mobiles et formulaires de création : hauteur calculée avec les zones système. */
+#app .msdn-create-overlay{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:10px 0 env(safe-area-inset-bottom)!important;box-sizing:border-box!important}
+#app .msdn-create-sheet{width:min(100%,680px)!important;max-width:100%!important;max-height:calc(100dvh - 12px - env(safe-area-inset-top))!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+#app .msdn-create-heading{flex:0 0 auto;min-width:0}
+#app .msdn-quick-actions,#app .msdn-create-modal-body{min-height:0!important;max-height:calc(100dvh - 205px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;padding-bottom:10px!important}
+#app .msdn-quick-action{min-width:0!important;max-width:100%!important}
+#app .msdn-create-modal-body form{min-width:0!important;max-width:100%!important;width:100%!important}
+#app .msdn-create-modal-body :is(input,select,textarea,button){max-width:100%;box-sizing:border-box}
+body:has(#app .msdn-create-overlay),body:has(#modalRoot .modal-backdrop){overflow:hidden!important}
+.status-modal{position:fixed!important;inset:0!important;z-index:2147483001!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;box-sizing:border-box!important}
+.status-modal .status-sheet{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+.status-viewer-modal .status-viewer-stage{min-height:150px;max-height:72dvh;overflow:hidden}
+.status-viewer-modal .status-media{max-width:100%;max-height:68dvh;object-fit:contain}
+@media(max-width:900px){
+ #app .main-inner{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+ #pageContent{padding-bottom:20px!important}
+}

@@ -1,0 +1,32 @@
+# Hébergement des sites des utilisateurs (origine séparée de la plateforme).
+name = "msdn-sites"
+main = "src/sites.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+keep_vars = true
+
+# Sous-domaine automatique : <projet>.msdigitalnetwork.site
+routes = [
+  { pattern = "*.msdigitalnetwork.site/*", zone_name = "msdigitalnetwork.site" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "msdn-web-builder"
+database_id = "810339b7-0fc1-4c87-a553-b863c032d509"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "msdn-web-builder"
+
+[[services]]
+binding = "MEMBER"
+service = "msdn-membres"
+environment = "production"
+
+[vars]
+SITES_BASE_URL = "https://msdn-sites.msdigitalnetwork.workers.dev"
+SITES_HOST_SUFFIX = "msdigitalnetwork.site"
+# Domaines personnalisés : après activation de Cloudflare for SaaS, ajouter la route
+# { pattern = "*/*", zone_name = "msdigitalnetwork.site" } (voir README).
+# Secret : MSDN_WORKER_INTERNAL_TOKEN (même valeur que msdn-web-builder).

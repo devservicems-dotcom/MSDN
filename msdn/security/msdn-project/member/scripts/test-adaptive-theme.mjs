@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const app = readFileSync(new URL('../public/utilisateur/app.js', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../public/utilisateur/theme-msdn-blue.css', import.meta.url), 'utf8');
+assert.match(app, /function memberThemeKey\(\)/);
+assert.ok(app.includes("String(p.planStatus||'').toLowerCase()==='active'"));
+assert.ok(app.includes("approved=p.partnerStatus==='approved'||p.partnerApproved===true"));
+assert.match(app, /function partnerExpiryMs\(value\)/);
+assert.ok(app.includes("return value<1e12?value*1000:value"));
+assert.ok(app.includes("modern=x.status==='active'&&partnerExpiryMs(x.expiresAt)>Date.now()"));
+assert.ok(app.includes("legacy=p.partnerApproved===true&&partnerExpiryMs(p.partnerExpiresAt)>Date.now()"));
+assert.ok(app.includes("plan=String(p.planId||p.planName||'')") && app.includes("/vip/i.test(plan)"));
+assert.match(app, /function applyMemberTheme\(\)/);
+assert.match(app, /applyMemberTheme\(\);loadFeeOnce\(\)/);
+for (const tier of ['free','starter','vip','partner']) assert.match(css, new RegExp(`data-msdn-tier="${tier}"`));
+assert.match(css, /--tier-primary/);
+console.log('Test thème adaptatif MSDN OK : gratuit, Starter, VIP et Partenaire approuvé.');

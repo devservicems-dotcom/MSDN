@@ -1,0 +1,91 @@
+/* MSDN V74 — palette publique liée au choix clair/sombre enregistré du membre. */
+:root[data-msdn-theme="light"]{
+  color-scheme:light;
+  --msdn-home-page:#f3f7ff;
+  --msdn-home-surface:#ffffff;
+  --msdn-home-surface-soft:#eaf2ff;
+  --msdn-home-ink:#102a56;
+  --msdn-home-muted:#496487;
+  --msdn-home-line:#b9cbe5;
+  --msdn-home-accent:#155eef;
+}
+:root[data-msdn-theme="dark"]{
+  color-scheme:dark;
+  --msdn-home-page:#081a38;
+  --msdn-home-surface:#10294f;
+  --msdn-home-surface-soft:#14345f;
+  --msdn-home-ink:#f4f8ff;
+  --msdn-home-muted:#c5d9f6;
+  --msdn-home-line:#6288bb;
+  --msdn-home-accent:#8ebaff;
+}
+html[data-msdn-theme="light"] body,
+html[data-msdn-theme="dark"] body{
+  background:var(--msdn-home-page)!important;
+  color:var(--msdn-home-ink)!important;
+}
+html[data-msdn-theme] .top{
+  background:var(--msdn-home-surface)!important;
+  color:var(--msdn-home-ink)!important;
+  border-bottom:1px solid var(--msdn-home-line)!important;
+}
+html[data-msdn-theme] .top nav a:not(.navbtn),
+html[data-msdn-theme] .brand b{color:var(--msdn-home-ink)!important}
+html[data-msdn-theme] .brand small,
+html[data-msdn-theme] .hero p,
+html[data-msdn-theme] .section p,
+html[data-msdn-theme] .fine,
+html[data-msdn-theme] .tile p,
+html[data-msdn-theme] .plan p,
+html[data-msdn-theme] .member-stat-card small,
+html[data-msdn-theme] .member-stat-card p,
+html[data-msdn-theme] .project-card p{color:var(--msdn-home-muted)!important}
+html[data-msdn-theme] .hero{
+  background:linear-gradient(135deg,var(--msdn-home-surface-soft),var(--msdn-home-page) 72%)!important;
+  color:var(--msdn-home-ink)!important;
+}
+html[data-msdn-theme] .hero h1,
+html[data-msdn-theme] .section h2,
+html[data-msdn-theme] .tile h3,
+html[data-msdn-theme] .plan h3,
+html[data-msdn-theme] .project-card h3{color:var(--msdn-home-ink)!important}
+html[data-msdn-theme] .hero h1 em,
+html[data-msdn-theme] .eyebrow,
+html[data-msdn-theme] .member-stat-card strong,
+html[data-msdn-theme] .project-card a{color:var(--msdn-home-accent)!important}
+html[data-msdn-theme] .section{background:var(--msdn-home-page)!important;color:var(--msdn-home-ink)!important}
+html[data-msdn-theme] .section.tinted,
+html[data-msdn-theme] .community-stats{background:var(--msdn-home-surface-soft)!important}
+html[data-msdn-theme] .features article,
+html[data-msdn-theme] .tile,
+html[data-msdn-theme] .plan,
+html[data-msdn-theme] .supportbox,
+html[data-msdn-theme] .member-stat-card,
+html[data-msdn-theme] .project-card{
+  background:var(--msdn-home-surface)!important;
+  color:var(--msdn-home-ink)!important;
+  border:1px solid var(--msdn-home-line)!important;
+  box-shadow:0 10px 28px rgba(3,12,30,.12)!important;
+}
+html[data-msdn-theme] .tile .ico,
+html[data-msdn-theme] .member-stat-icon{background:var(--msdn-home-surface-soft)!important;color:var(--msdn-home-accent)!important}
+html[data-msdn-theme] .secondary{
+  background:var(--msdn-home-surface)!important;
+  color:var(--msdn-home-ink)!important;
+  border:1px solid var(--msdn-home-line)!important;
+}
+html[data-msdn-theme] .navbtn,
+html[data-msdn-theme] .primary,
+html[data-msdn-theme] .plan a{background:linear-gradient(135deg,#155eef,#0b45c5)!important;color:#fff!important;border-color:#155eef!important}
+html[data-msdn-theme] .float{
+  background:var(--msdn-home-surface)!important;
+  color:var(--msdn-home-ink)!important;
+  border-color:var(--msdn-home-line)!important;
+}
+html[data-msdn-theme] .orbit{box-shadow:0 30px 80px rgba(21,94,239,.3)!important}
+html[data-msdn-theme] footer{background:#06142e!important;color:#f4f8ff!important;border-top:1px solid #355a8f!important}
+html[data-msdn-theme] footer small{color:#c5d9f6!important}
+html[data-msdn-theme] :focus-visible{outline:3px solid var(--msdn-home-accent)!important;outline-offset:3px!important}
+@media(max-width:800px){
+  html[data-msdn-theme] .top nav{background:var(--msdn-home-surface)!important;border-color:var(--msdn-home-line)!important}
+}

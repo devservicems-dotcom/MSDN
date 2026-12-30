@@ -1,0 +1,45 @@
+/* MSDN final compact layout — December 2026 */
+.msdn-content-accordion{border:1px solid var(--border,#d4dfeb);border-radius:18px;background:var(--card,#fff);margin:12px 0;overflow:hidden;box-shadow:0 7px 22px rgba(22,53,92,.045)}
+.msdn-content-accordion>summary,.diffuseur-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:13px 16px;cursor:pointer;list-style:none;color:var(--text,#152a49);font-weight:750}
+.msdn-content-accordion>summary::-webkit-details-marker,.diffuseur-details>summary::-webkit-details-marker{display:none}
+.msdn-content-accordion>summary:after,.diffuseur-details>summary:after{content:'＋';font-size:18px;color:#2162db;font-weight:800}
+.msdn-content-accordion[open]>summary:after,.diffuseur-details[open]>summary:after{content:'−'}
+.msdn-content-accordion>summary small{font-size:12px;color:var(--muted,#68778b);font-weight:550;text-align:right}
+.msdn-accordion-body{padding:0 12px 12px}
+.msdn-accordion-body>.panel{margin:0;box-shadow:none}
+.msdn-network-accordion .net-list-panel{padding:12px}
+.msdn-network-accordion .net-member-item{gap:9px;padding:10px 0;flex-wrap:wrap}
+.msdn-network-accordion .net-member-meta small{display:block;overflow-wrap:anywhere}
+.msdn-network-accordion .net-kpis{gap:9px}
+.ebook-publish-accordion{margin-bottom:16px}
+.ebook-publish-accordion .ebook-submit-panel{padding:12px;border:0}
+.ebook-library-grid{gap:12px}
+.ebook-card2{min-width:0}
+.ebook-page .task-page-inner{max-width:760px;padding:12px}
+.ebook-page .panel{padding:14px;margin-bottom:12px}
+.ebook-page .eb-desc{line-height:1.55}
+.ebook-page .eb-steps{padding-left:20px;margin:8px 0}
+.ebook-page .msdn-card-portal{margin-top:12px}
+.msdn-portal-btn{margin-top:10px}
+.diffuseur-hero{padding:16px}
+.diffuseur-hero>p{line-height:1.5;margin:8px 0}
+.diffuseur-card{padding:14px;margin:12px 0}
+.diffuseur-card-head{gap:8px;flex-wrap:wrap}
+.diffuseur-details{border:1px solid var(--border,#d4dfeb);border-radius:14px;margin:12px 0;padding:0 10px}
+.diffuseur-details>summary{min-height:44px;padding:10px 2px;font-size:13px}
+.diffuseur-details section{padding:0 0 10px}
+.diffuseurSubmit{margin-top:12px;gap:10px}
+.diffuseurSubmit .statusStep{padding:10px;border-radius:14px}
+.diffuseurSubmit label{margin-top:8px}
+.feature-grid article{min-width:0;padding:12px;gap:7px}
+.feature-grid article p{line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .msdn-content-accordion>summary{padding:12px;min-height:50px}
+ .msdn-accordion-body{padding:0 8px 8px}
+ .msdn-network-accordion .net-member-item .status{font-size:11px}
+ .msdn-network-accordion .net-member-item .btn{min-height:36px;padding:7px 10px}
+ .ebook-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ebook-page .task-page-inner{padding:9px}
+ .diffuseur-card{padding:11px}
+ .diffuseurSubmit .btn-primary{width:100%}
+}

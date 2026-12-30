@@ -1,0 +1,26 @@
+name = "msdn-delivery"
+main = "src/index.js"
+compatibility_date = "2026-12-13"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+keep_vars = true
+routes = [
+  { pattern = "msdigitalnetwork.site/livreur*", zone_name = "msdigitalnetwork.site" },
+  { pattern = "msdigitalnetwork.site/fn/delivery*", zone_name = "msdigitalnetwork.site" }
+]
+
+# Le Worker dédié sert l'interface hébergée par MS CHOP et transmet les API
+# authentifiées au Worker Membres existant, qui conserve la validation serveur.
+[[services]]
+binding = "SHOP"
+service = "ms-chop"
+environment = "production"
+
+[[services]]
+binding = "MEMBER"
+service = "msdn-membres"
+environment = "production"
+
+[vars]
+MSDN_STORAGE_API_URL = "https://storage.msdigitalnetwork.site"

@@ -1,0 +1,66 @@
+/* MSDN V76 — socle responsive et lisibilité pour toutes les pages publiques. */
+:root {
+  color-scheme: light;
+  --msdn-v76-page: #f3f7ff;
+  --msdn-v76-surface: #ffffff;
+  --msdn-v76-soft: #eaf2ff;
+  --msdn-v76-ink: #102a56;
+  --msdn-v76-muted: #496487;
+  --msdn-v76-line: #b9cbe5;
+  --msdn-v76-link: #155eef;
+}
+:root[data-msdn-theme="light"] { color-scheme: light; }
+:root[data-msdn-theme="dark"] {
+  color-scheme: dark;
+  --msdn-v76-page: #081a38;
+  --msdn-v76-surface: #10294f;
+  --msdn-v76-soft: #173968;
+  --msdn-v76-ink: #f4f8ff;
+  --msdn-v76-muted: #c5d9f6;
+  --msdn-v76-line: #6288bb;
+  --msdn-v76-link: #9bc5ff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; max-width: 100%; color: var(--msdn-v76-ink); overflow-x: clip; }
+:where(main, header, nav, footer, section, article, aside, form, fieldset, label, .card, .panel, .wrap, .content, .body) { min-width: 0; }
+:where(h1, h2, h3, h4, h5, h6) { max-width: 100%; line-height: 1.22; text-wrap: balance; overflow-wrap: break-word; }
+:where(p, li, dd, dt, label, small, summary, figcaption, blockquote) { overflow-wrap: anywhere; }
+:where(p, li) { line-height: 1.6; }
+:where(img, video, canvas, iframe, svg) { max-width: 100%; }
+:where(img, video) { height: auto; }
+:where(button, input, select, textarea) { max-width: 100%; font: inherit; }
+:where(button, a.btn, .btn, [role="button"]) { min-width: 0; max-width: 100%; min-height: 44px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { min-width: 0; width: 100%; }
+:where(textarea) { resize: vertical; }
+:where(a) { text-underline-offset: .16em; }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #5b9bff !important; outline-offset: 3px !important; }
+:where(table) { max-width: 100%; border-collapse: collapse; }
+:where(pre, code) { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+:where(.table-wrap, .table-responsive, .overflow-x-auto) { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+:root[data-msdn-theme="dark"] body { color: var(--msdn-v76-ink) !important; background: var(--msdn-v76-page) !important; }
+:root[data-msdn-theme="dark"] :where(.card, .ps-card, .empty, .note, .item, .supportbox, .feature-grid article, .plan, .tile) {
+  background-color: var(--msdn-v76-surface) !important; color: var(--msdn-v76-ink) !important; border-color: var(--msdn-v76-line) !important;
+}
+:root[data-msdn-theme="dark"] :where(h1, h2, h3, h4, .name, .ps-name, .ps-info, strong, b) { color: var(--msdn-v76-ink); }
+:root[data-msdn-theme="dark"] :where(p, li, small, .muted, .desc, .version, .ps-desc, .ps-version, .brand small, .note) { color: var(--msdn-v76-muted); }
+:root[data-msdn-theme="dark"] :where(input, select, textarea) { background: #173968 !important; color: #f4f8ff !important; border-color: #6f98cf !important; }
+:root[data-msdn-theme="dark"] :where(input, textarea)::placeholder { color: #c5d9f6 !important; opacity: 1; }
+:root[data-msdn-theme="dark"] :where(a:not(.btn):not(.download):not(.ps-open)) { color: var(--msdn-v76-link); }
+@media (max-width: 700px) {
+  :where(.actions, .hero-actions, .form-actions, .modal-actions) { flex-wrap: wrap; min-width: 0; }
+  :where(.actions, .hero-actions, .form-actions, .modal-actions) > :where(a, button, .btn) { flex: 1 1 100%; width: 100%; }
+  :where(.filters, .summary, .form-grid) { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 420px) {
+  :where(main, .wrap, .section) { max-width: 100%; }
+  :where(.card, .panel, .ps-card) { border-radius: 16px; }
+  :where(.card, .panel) { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+:root[data-msdn-theme="dark"] :where(.provider-tag, .cat, .tag, .msg, .notice, .pay, .summary, .item) { color: var(--msdn-v76-ink); border-color: var(--msdn-v76-line); }
+:root[data-msdn-theme="dark"] :where(.provider-tag, .cat, .tag, .msg, .notice, .item) { background-color: var(--msdn-v76-soft); }
+:root[data-msdn-theme="dark"] :where(.msg.err, .notice[data-state="failed"]) { background: #4a2332 !important; color: #ffe8ed !important; border-color: #b65a70 !important; }
+:root[data-msdn-theme="dark"] :where(.notice[data-state="paid"]) { background: #123f45 !important; color: #d4fff0 !important; border-color: #3b9b88 !important; }

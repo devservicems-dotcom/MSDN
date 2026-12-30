@@ -1,0 +1,123 @@
+/* MSDN — couche d'affichage 2027, chargée en dernier dans toutes les applications.
+   Elle n'ajoute que de la finition (arrondis, ombres, focus, transitions, lisibilité) :
+   aucune couleur de thème, aucune taille de grille, aucun élément masqué ou déplacé. */
+:root{
+  --m27-accent:#155eef;
+  --m27-radius:20px;
+  --m27-radius-sm:14px;
+  --m27-ease:cubic-bezier(.2,.8,.2,1);
+  --m27-shadow:0 1px 2px rgba(11,31,68,.06),0 8px 24px -12px rgba(11,31,68,.22);
+  --m27-shadow-up:0 2px 4px rgba(11,31,68,.08),0 18px 40px -16px rgba(11,31,68,.32);
+  --m27-ring:0 0 0 4px color-mix(in srgb,var(--m27-accent) 26%,transparent);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--m27-accent) 45%,transparent) transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,var(--m27-accent) 28%,transparent)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--m27-accent) 40%,transparent);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Titres et textes : césures équilibrées, chiffres alignés */
+h1,h2,h3,.panel-head,.sectionhead{text-wrap:balance;letter-spacing:-.018em}
+p,li,.muted,.hint,.field-hint{text-wrap:pretty}
+.eyebrow,.msdn-marketing-eyebrow,.nav-group-title{letter-spacing:.14em}
+.metric,.net-kpi,.stat-grid,.data-table td,.ref,[class*="amount"],[class*="solde"],[class*="balance"]{font-variant-numeric:tabular-nums}
+
+/* Cartes et panneaux */
+.panel,.modal,.card,.msdn-eco-card,.service-record,.earn-card,.net-kpi,.metric,.msdn-payment-method,.msdn-card-portal,.rowitem,.summary .item{
+  border-radius:var(--m27-radius)!important;
+  transition:transform .28s var(--m27-ease),box-shadow .28s var(--m27-ease),border-color .2s ease!important;
+}
+.panel,.card,.service-record,.msdn-card-portal{box-shadow:var(--m27-shadow)}
+.rowitem,.summary .item,.net-kpi,.metric,.msdn-payment-method{border-radius:var(--m27-radius-sm)!important}
+@media (hover:hover) and (pointer:fine){
+  .msdn-eco-card:hover,.service-record:hover,.net-kpi:hover,.metric:hover,.msdn-payment-method:hover{transform:translateY(-3px);box-shadow:var(--m27-shadow-up)}
+}
+
+/* Boutons : retour tactile et focus net */
+.btn,.small-btn,.btn-primary,.btn-pri,.btn-sec,.btn-reject,.msdn-eco-btn,.info-action,.text-btn,.icon-button,button{
+  transition:transform .16s var(--m27-ease),box-shadow .2s ease,filter .2s ease,background-color .2s ease,border-color .2s ease!important;
+  touch-action:manipulation;
+}
+.btn,.btn-primary,.btn-pri,.btn-sec,.btn-reject,.msdn-eco-btn,.info-action{border-radius:var(--m27-radius-sm)!important}
+.small-btn{border-radius:12px!important}
+.btn:active,.small-btn:active,.btn-primary:active,.btn-pri:active,.btn-sec:active,.btn-reject:active,.msdn-eco-btn:active,.info-action:active,.icon-button:active{transform:scale(.97)}
+button:disabled,.btn[disabled],.btn[aria-disabled="true"]{cursor:not-allowed;filter:saturate(.6)}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible,summary:focus-visible{
+  outline:2px solid var(--m27-accent)!important;outline-offset:3px!important;border-radius:10px;
+}
+
+/* Champs de saisie : 16 px pour éviter le zoom sur iPhone, halo au focus */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),select,textarea{
+  border-radius:var(--m27-radius-sm)!important;
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease!important;
+}
+@media (max-width:820px){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)}
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,select:focus,textarea:focus{
+  outline:none!important;box-shadow:var(--m27-ring)!important;border-color:var(--m27-accent)!important;
+}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--m27-accent)}
+textarea{line-height:1.55}
+
+/* Messages, pastilles, états vides */
+.notice,.info-banner,.wd-alert,.hint.notice,.notice-info{border-radius:16px!important}
+.status-pill,.pill,.msdn-eco-tag,.badge,.status{border-radius:999px!important}
+.empty,.empty-state,.data-empty{border-radius:var(--m27-radius)!important;text-align:center}
+
+/* Fenêtres : fond flouté, entrée douce */
+.modal-backdrop{-webkit-backdrop-filter:blur(8px) saturate(1.1);backdrop-filter:blur(8px) saturate(1.1)}
+.modal{box-shadow:0 30px 80px -24px rgba(5,16,40,.55)}
+
+/* Tableaux de la console */
+.table-wrap{border-radius:var(--m27-radius)!important;overflow:auto;-webkit-overflow-scrolling:touch}
+.data-table th{position:sticky;top:0;z-index:1;letter-spacing:.04em}
+.data-table tbody tr{transition:background-color .15s ease}
+@media (hover:hover){.data-table tbody tr:hover{background:color-mix(in srgb,var(--m27-accent) 7%,transparent)}}
+
+/* Pages d'information (Aide, À propos, CGU, Mentions légales) */
+.info-main{max-width:760px}
+.info-main section{padding:18px 18px 6px;margin:16px 0;border-radius:var(--m27-radius);border:1px solid color-mix(in srgb,var(--m27-accent) 18%,transparent);background:color-mix(in srgb,var(--m27-accent) 4%,transparent)}
+.info-main section h2{margin-top:0}
+.public-info-nav{gap:8px!important}
+.public-info-nav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--m27-accent) 26%,transparent);text-decoration:none!important;font-weight:600;font-size:14px;transition:background-color .2s ease,border-color .2s ease}
+.public-info-nav a:hover,.public-info-nav a[aria-current="page"]{background:color-mix(in srgb,var(--m27-accent) 12%,transparent);border-color:var(--m27-accent)}
+/* En-tête des pages d’information : il reste en haut de la page et ne recouvre plus le texte pendant la lecture. */
+.info-header{position:static}
+
+/* Images : jamais de débordement */
+img,video{max-width:100%}
+
+/* Apparition des blocs */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes m27-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .info-main section,.msdn-eco-card,.modal{animation:m27-rise .42s var(--m27-ease) both}
+  .msdn-eco-card:nth-child(2){animation-delay:.04s}.msdn-eco-card:nth-child(3){animation-delay:.08s}.msdn-eco-card:nth-child(4){animation-delay:.12s}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{.public-info-nav,.info-action,.msdn-eco{display:none!important}}
+
+/* ===== Refonte du 6 décembre 2026 : finitions communes aux applications MSDN =====
+   Bloc identique dans Membres, Fondateur et AI Manager. Il ne change aucune fonction :
+   confort tactile sur Android, champs lisibles, boutons flottants qui ne cachent plus le contenu. */
+:root{--m27-tap:46px;--m27-focus:0 0 0 3px color-mix(in srgb,var(--m27-accent,#155eef) 32%,transparent)}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){min-height:var(--m27-tap);border-radius:14px}
+:where(button,.btn,[role=button],a.btn){min-height:44px}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:none;box-shadow:var(--m27-focus)}
+@media (max-width:820px){
+  :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:max(16px,1em)}
+}
+/* Fondateur : les deux raccourcis flottants deviennent discrets et laissent la fin de page lisible. */
+body:has(#msdn-eco-founder){padding-bottom:76px}
+#msdn-eco-founder>summary,a[href="/fondateur/croissance"][style*="position:fixed"]{padding:8px 12px!important;border-radius:999px!important;font-size:13px!important;line-height:1.2!important;box-shadow:0 8px 20px -10px rgba(16,39,68,.55)}
+#msdn-eco-founder[open]{right:12px}
+/* AI Manager : en-tête sur une ligne propre, même sur petit écran. */
+header.top{flex-wrap:wrap;row-gap:10px}
+header.top .top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+header.top .top-actions>button{min-height:40px;padding:8px 12px;font-size:14px}
+header.top .top-actions>.pill{flex:1 1 140px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:720px){header.top .top-actions{width:auto}}

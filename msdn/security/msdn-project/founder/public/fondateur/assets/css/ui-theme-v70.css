@@ -1,0 +1,60 @@
+/* MS DIGITAL NETWORK — Founder Center v70 : palette bleue, lisibilité et tiroir fiable. */
+:root{--msdn-v70-navy:#0b1f44;--msdn-v70-blue:#155eef;--msdn-v70-blue-deep:#0b45c5;--msdn-v70-light:#b9d4f8;--msdn-v70-page:#f1f5fc;--msdn-v70-ink:#102a56;--msdn-v70-muted:#496487;--msdn-v70-line:#9bb9e6;--msdn-v70-card:#ffffff}
+:root[data-theme="light"]{color-scheme:light;--msdn-v70-page:#f1f5fc;--msdn-v70-ink:#102a56;--msdn-v70-muted:#496487;--msdn-v70-line:#9bb9e6;--msdn-v70-card:#ffffff}
+:root[data-theme="dark"]{color-scheme:dark;--msdn-v70-page:#0b1f44;--msdn-v70-ink:#f7faff;--msdn-v70-muted:#d6e6ff;--msdn-v70-line:#6f98cf;--msdn-v70-card:#102a56}
+body{background:var(--msdn-v70-page)!important;color:var(--msdn-v70-ink)!important}
+#workspace .main-area,#workspace .page-content{background:var(--msdn-v70-page)!important;color:var(--msdn-v70-ink)!important}
+:root[data-theme="light"] #workspace .panel,:root[data-theme="light"] #workspace .stat-card,:root[data-theme="light"] #workspace .quick-card,:root[data-theme="light"] #workspace .team-member-card,:root[data-theme="light"] #workspace .service-record,:root[data-theme="light"] #workspace .profile-row,:root[data-theme="light"] #workspace .table-wrap,:root[data-theme="light"] #workspace .empty-state,:root[data-theme="light"] #workspace .earn-card,:root[data-theme="light"] #workspace .work-pack{background:#ffffff!important;color:#102a56!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .panel,:root[data-theme="dark"] #workspace .stat-card,:root[data-theme="dark"] #workspace .quick-card,:root[data-theme="dark"] #workspace .team-member-card,:root[data-theme="dark"] #workspace .service-record,:root[data-theme="dark"] #workspace .profile-row,:root[data-theme="dark"] #workspace .table-wrap,:root[data-theme="dark"] #workspace .empty-state,:root[data-theme="dark"] #workspace .earn-card,:root[data-theme="dark"] #workspace .work-pack{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="light"] #workspace .panel h1,:root[data-theme="light"] #workspace .panel h2,:root[data-theme="light"] #workspace .panel h3,:root[data-theme="light"] #workspace .stat-value,:root[data-theme="light"] #workspace .quick-card strong,:root[data-theme="light"] #workspace .team-card-copy strong,:root[data-theme="light"] #workspace .profile-row h3,:root[data-theme="light"] #workspace .data-table td{color:#102a56!important}
+:root[data-theme="dark"] #workspace .panel h1,:root[data-theme="dark"] #workspace .panel h2,:root[data-theme="dark"] #workspace .panel h3,:root[data-theme="dark"] #workspace .stat-value,:root[data-theme="dark"] #workspace .quick-card strong,:root[data-theme="dark"] #workspace .team-card-copy strong,:root[data-theme="dark"] #workspace .profile-row h3,:root[data-theme="dark"] #workspace .data-table td{color:#f7faff!important}
+:root[data-theme="light"] #workspace .panel p,:root[data-theme="light"] #workspace .panel small,:root[data-theme="light"] #workspace .muted,:root[data-theme="light"] #workspace .stat-label,:root[data-theme="light"] #workspace .stat-foot,:root[data-theme="light"] #workspace .field-hint,:root[data-theme="light"] #workspace .team-bio,:root[data-theme="light"] #workspace .page-heading p{color:#496487!important}
+:root[data-theme="dark"] #workspace .panel p,:root[data-theme="dark"] #workspace .panel small,:root[data-theme="dark"] #workspace .muted,:root[data-theme="dark"] #workspace .stat-label,:root[data-theme="dark"] #workspace .stat-foot,:root[data-theme="dark"] #workspace .field-hint,:root[data-theme="dark"] #workspace .team-bio,:root[data-theme="dark"] #workspace .page-heading p{color:#d6e6ff!important}
+:root[data-theme="light"] #workspace input,:root[data-theme="light"] #workspace select,:root[data-theme="light"] #workspace textarea,:root[data-theme="light"] #workspace .search-box{background:#ffffff!important;color:#102a56!important;border-color:#9bb9e6!important;color-scheme:light}
+:root[data-theme="dark"] #workspace input,:root[data-theme="dark"] #workspace select,:root[data-theme="dark"] #workspace textarea,:root[data-theme="dark"] #workspace .search-box{background:#173968!important;color:#f7faff!important;border-color:#6f98cf!important;color-scheme:dark}
+:root[data-theme="light"] #workspace input::placeholder,:root[data-theme="light"] #workspace textarea::placeholder{color:#627b9e!important}
+:root[data-theme="dark"] #workspace input::placeholder,:root[data-theme="dark"] #workspace textarea::placeholder{color:#b9d4f8!important}
+#workspace .btn-primary,#workspace .btn-pri{background:linear-gradient(135deg,#155eef,#0b45c5)!important;color:#ffffff!important;border-color:#0b45c5!important}
+:root[data-theme="light"] #workspace .btn-secondary,:root[data-theme="light"] #workspace .btn-sec,:root[data-theme="light"] #workspace .btn-outline,:root[data-theme="light"] #workspace .small-btn,:root[data-theme="light"] #workspace .icon-button{background:#ffffff!important;color:#102a56!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .btn-secondary,:root[data-theme="dark"] #workspace .btn-sec,:root[data-theme="dark"] #workspace .btn-outline,:root[data-theme="dark"] #workspace .small-btn,:root[data-theme="dark"] #workspace .icon-button{background:#173968!important;color:#f7faff!important;border-color:#6f98cf!important}
+/* Les anciennes familles or/violet/vert sont converties en nuances de bleu MSDN. */
+#workspace .tone-gold,#workspace .tone-purple,#workspace .tone-green,#workspace .tone-blue{background:#edf4ff!important;color:#155eef!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .tone-gold,:root[data-theme="dark"] #workspace .tone-purple,:root[data-theme="dark"] #workspace .tone-green,:root[data-theme="dark"] #workspace .tone-blue{background:#173968!important;color:#b9d4f8!important;border-color:#6f98cf!important}
+#workspace .page-art-card-back{background:linear-gradient(145deg,#155eef,#b9d4f8)!important;color:#0b1f44!important;border-color:#6f98cf!important}
+#workspace .page-art-card-front{background:linear-gradient(145deg,#ffffff,#edf4ff)!important;color:#102a56!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .page-art-card-back{background:linear-gradient(145deg,#155eef,#173968)!important;color:#ffffff!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .page-art-card-front{background:linear-gradient(145deg,#173968,#102a56)!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="light"] #workspace .page-art-symbol,:root[data-theme="light"] #workspace .page-art-caption{color:#155eef!important}
+:root[data-theme="dark"] #workspace .page-art-symbol,:root[data-theme="dark"] #workspace .page-art-caption{color:#d6e6ff!important}
+/* Navigation latérale reste une surface de marque bleu nuit dans les deux thèmes. */
+#workspace .sidebar{background:linear-gradient(180deg,#0b1f44,#102a56)!important;color:#f7faff!important}
+#workspace .sidebar-brand strong,#workspace .sidebar-brand span,#workspace .workspace-label,#workspace .secure-card strong,#workspace .secure-card small{color:#d6e6ff!important}
+#workspace .nav-link,#workspace .nav-link *{color:#d6e6ff!important}
+#workspace .nav-link.active,#workspace .nav-link.active *{background:#155eef!important;color:#ffffff!important;border-color:#6f98cf!important}
+#workspace .main-footer{color:#496487!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .main-footer{color:#d6e6ff!important;border-color:#6f98cf!important}
+/* Menu mobile/tablette : overlay sous le drawer, actions tactiles et fermeture Escape. */
+@media(max-width:850px){
+  #workspace .sidebar{position:fixed!important;top:0!important;right:auto!important;bottom:0!important;left:0!important;width:min(88vw,320px)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;transform:translate3d(-110%,0,0)!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;z-index:2147483001!important;transition:transform .22s ease,visibility .22s ease,opacity .18s ease!important}
+  #workspace .sidebar.open{left:0!important;transform:translate3d(0,0,0)!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+  #mobile-overlay{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;background:rgba(3,12,30,.74)!important;z-index:2147483000!important;pointer-events:auto!important;touch-action:manipulation!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  body.menu-open{overflow:hidden!important;touch-action:auto!important}
+  #workspace .sidebar .nav-link{width:100%;min-height:48px!important;touch-action:manipulation!important;pointer-events:auto!important}
+  #workspace .sidebar .icon-button{min-width:44px!important;min-height:44px!important}
+  #workspace #menu-toggle{position:relative;z-index:100!important;min-width:44px!important;min-height:44px!important;touch-action:manipulation!important}
+}
+@media(min-width:851px){#workspace .sidebar{position:fixed;transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}}
+@media(prefers-reduced-motion:reduce){#workspace .sidebar,#mobile-overlay{transition:none!important}}
+
+/* v70 — navigation et écran de connexion : textes secondaires toujours lisibles. */
+#workspace .nav-group-label{color:#b9d4f8!important}
+#workspace .nav-count{background:#173968!important;color:#f7faff!important;border:1px solid #6f98cf!important}
+:root[data-theme="light"] #app .auth-panel{background:#ffffff!important;color:#102a56!important}
+:root[data-theme="light"] #app .auth-legal{color:#496487!important}
+:root[data-theme="light"] #app .auth-form-wrap>p{color:#496487!important}
+:root[data-theme="dark"] #app .auth-panel{background:#0b1f44!important;color:#f7faff!important}
+:root[data-theme="dark"] #app .auth-form-wrap h2,:root[data-theme="dark"] #app .auth-form-wrap label,:root[data-theme="dark"] #app .auth-form-wrap .field-label{color:#f7faff!important}
+:root[data-theme="dark"] #app .auth-form-wrap>p,:root[data-theme="dark"] #app .auth-legal{color:#d6e6ff!important}
+:root[data-theme="dark"] #app .auth-form-wrap input,:root[data-theme="dark"] #app .auth-form-wrap select,:root[data-theme="dark"] #app .auth-form-wrap textarea,:root[data-theme="dark"] #app .input-wrap{background:#173968!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="dark"] #app .input-wrap input{background:transparent!important;color:#f7faff!important}
+:root[data-theme="dark"] #app .input-wrap input::placeholder{color:#b9d4f8!important}

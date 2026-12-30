@@ -1,0 +1,22 @@
+/* MSDN cross-page visual consistency layer — December 2026 */
+:root{--msdn-ink:#10274b;--msdn-blue:#155eef;--msdn-blue-soft:#eaf1ff;--msdn-line:#d9e4f2;--msdn-surface:#f7faff;--msdn-radius:20px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{min-width:320px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img,video,canvas,svg{max-width:100%}
+button,a,input,select,textarea{font:inherit}
+button,[role=button],a{ -webkit-tap-highlight-color:transparent }
+button{touch-action:manipulation;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:not(:disabled):active,[role=button]:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--msdn-blue) 70%,white);outline-offset:3px}
+input,select,textarea{max-width:100%;min-width:0;border-radius:12px}
+textarea{resize:vertical}
+main{min-width:0}
+.panel,.card,.auth-card,.dashboard-card,.section-card,.service-card,.summary-card,.content-card{border-radius:var(--msdn-radius)}
+.panel,.card,.auth-card,.dashboard-card,.section-card,.service-card,.summary-card,.content-card{box-shadow:0 12px 32px rgba(15,39,76,.055)}
+.panel-head,.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+table{max-width:100%}
+.modal,.modal-card,.modal-content,[role=dialog]{max-width:min(100% - 24px,760px)}
+@media(max-width:640px){body{overflow-x:hidden}.panel,.card,.auth-card,.dashboard-card,.section-card,.service-card,.summary-card,.content-card{border-radius:16px}.panel-body{min-width:0}.stat-grid,.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.heading-actions{flex-wrap:wrap}.heading-actions>*{max-width:100%}.table-wrap table{min-width:620px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

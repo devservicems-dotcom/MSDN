@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+process.env.GROQ_API_KEY = 'GROQ_TEST_KEY';
+process.env.GROQ_MODEL = 'llama-test-model';
+process.env.GEMINI_API_KEYS = 'GEMINI_KEY_ONE\nGEMINI_KEY_TWO';
+process.env.GEMINI_API_KEY = '';
+process.env.GEMINI_FALLBACK_MODEL = '';
+const { generateGeminiText } = await import('../server/_gemini.js');
+const originalFetch = globalThis.fetch;
+try {
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: String(url), headers: new Headers(init?.headers), body: JSON.parse(String(init?.body || '{}')) });
+    if (String(url).includes('api.groq.com')) return new Response(JSON.stringify({ error: { message: 'rate limit exceeded' } }), { status: 429 });
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Réponse Fondateur via Gemini 2.5' }] } }] }), { status: 200 });
+  };
+  const result = await generateGeminiText({ model: 'gemini-flash-latest', contents: [{ role: 'user', content: 'Créer un contenu' }] });
+  assert.equal(result.ok, true);
+  assert.equal(result.provider, 'gemini');
+  assert.equal(result.model, 'gemini-2.5-flash');
+  assert.equal(calls.length, 2);
+  assert.match(calls[0].url, /api\.groq\.com/);
+  assert.match(calls[1].url, /models\/gemini-2\.5-flash:generateContent/);
+  assert.equal(calls[1].headers.get('x-goog-api-key'), 'GEMINI_KEY_ONE');
+  const primaryCalls = [];
+  globalThis.fetch = async (url) => { primaryCalls.push(String(url)); return new Response(JSON.stringify({ choices: [{ message: { content: 'Groq OK' } }] }), { status: 200 }); };
+  const primary = await generateGeminiText({ contents: [{ role: 'user', content: 'test' }] });
+  assert.equal(primary.provider, 'groq');
+  assert.equal(primaryCalls.length, 1);
+} finally {
+  globalThis.fetch = originalFetch;
+  delete process.env.GROQ_API_KEY; delete process.env.GROQ_MODEL; delete process.env.GEMINI_API_KEYS; delete process.env.GEMINI_API_KEY; delete process.env.GEMINI_FALLBACK_MODEL;
+}
+console.log('test-founder-ai-groq-gemini-fallback: OK');

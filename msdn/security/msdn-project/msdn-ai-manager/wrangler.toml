@@ -1,0 +1,33 @@
+name = "msdn-ai-manager"
+main = "worker.js"
+workers_dev = true
+compatibility_date = "2026-11-10"
+keep_vars = true
+
+[assets]
+directory = "./public/"
+binding = "ASSETS"
+run_worker_first = true
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "msdn-ai-manager-db"
+database_id = "83fd7d20-69c4-4d1f-97d6-39ee9c0c21ed"
+
+[[services]]
+binding = "FOUNDER"
+service = "msdn-fondateur"
+environment = "production"
+
+[[services]]
+binding = "MEMBER"
+service = "msdn-membres"
+environment = "production"
+
+[vars]
+MSDN_STORAGE_API_URL = "https://storage.msdigitalnetwork.site"
+FOUNDER_URL = "https://msdn-fondateur.msdigitalnetwork.workers.dev"
+MEMBER_URL = "https://msdn-membres.msdigitalnetwork.workers.dev"

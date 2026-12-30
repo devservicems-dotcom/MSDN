@@ -1,0 +1,448 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --shadow-panel: var(--shadow-panel-value);
+  --shadow-glow: var(--shadow-glow-value);
+}
+
+/* MSDN AI GROWTH — bleu nuit #071426, bleu électrique #1677FF, bleu clair #48B6FF, blanc. */
+:root {
+  color-scheme: dark;
+  --radius: 0.875rem;
+  --background: oklch(0.185 0.04 255);
+  --foreground: oklch(0.975 0.008 250);
+  --card: oklch(0.225 0.045 256);
+  --card-foreground: oklch(0.975 0.008 250);
+  --popover: oklch(0.235 0.047 256);
+  --popover-foreground: oklch(0.975 0.008 250);
+  --primary: oklch(0.6 0.21 258);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.285 0.05 256);
+  --secondary-foreground: oklch(0.975 0.008 250);
+  --muted: oklch(0.275 0.045 256);
+  --muted-foreground: oklch(0.74 0.035 250);
+  --accent: oklch(0.76 0.13 240);
+  --accent-foreground: oklch(0.185 0.04 255);
+  /* Accent doré commun à tout l'écosystème MSDN (même teinte que MS CHOP). */
+  --gold: oklch(0.8 0.125 85);
+  --gold-foreground: oklch(0.22 0.07 250);
+  --destructive: oklch(0.68 0.2 22);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.78 0.16 158);
+  --warning: oklch(0.82 0.15 82);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.76 0.13 240);
+  --chart-1: oklch(0.6 0.21 258);
+  --chart-2: oklch(0.76 0.13 240);
+  --chart-3: oklch(0.78 0.16 158);
+  --chart-4: oklch(0.82 0.15 82);
+  --chart-5: oklch(0.68 0.2 22);
+  --sidebar: oklch(0.165 0.038 255);
+  --sidebar-foreground: oklch(0.975 0.008 250);
+  --sidebar-primary: oklch(0.6 0.21 258);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.275 0.045 256);
+  --sidebar-accent-foreground: oklch(0.975 0.008 250);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.76 0.13 240);
+  --gradient-brand: linear-gradient(120deg, oklch(0.6 0.21 258), oklch(0.76 0.13 240));
+  --shadow-panel-value:
+    0 1px 0 oklch(1 0 0 / 4%) inset, 0 18px 40px -28px oklch(0.1 0.05 255 / 90%);
+  --shadow-glow-value: 0 12px 36px -14px oklch(0.6 0.21 258 / 70%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+@utility text-brand-gradient {
+  background-image: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility app-backdrop {
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, oklch(0.6 0.21 258 / 22%), transparent 60%),
+    radial-gradient(40rem 26rem at -10% 10%, oklch(0.76 0.13 240 / 12%), transparent 60%);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise-in 0.35s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Page de connexion : lueurs, quadrillage discret et bordure dégradée du formulaire. */
+@utility login-stage {
+  background-image:
+    radial-gradient(46rem 26rem at 100% -8%, oklch(0.6 0.21 258 / 34%), transparent 62%),
+    radial-gradient(34rem 24rem at -12% 38%, oklch(0.76 0.13 240 / 16%), transparent 62%),
+    radial-gradient(40rem 22rem at 60% 110%, oklch(0.6 0.21 258 / 18%), transparent 60%);
+}
+
+@utility login-grid {
+  background-image:
+    linear-gradient(oklch(1 0 0 / 4.5%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 4.5%) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, black, transparent 75%);
+}
+
+@utility login-card {
+  background-image: linear-gradient(
+    150deg,
+    oklch(0.76 0.13 240 / 75%),
+    oklch(1 0 0 / 9%) 38%,
+    oklch(0.6 0.21 258 / 55%)
+  );
+  box-shadow: 0 30px 70px -40px oklch(0.6 0.21 258 / 85%);
+}
+
+.motion-preview {
+  position: relative;
+  isolation: isolate;
+}
+.motion-orb {
+  position: absolute;
+  z-index: 0;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 9999px;
+  filter: blur(34px);
+  opacity: 0.48;
+  pointer-events: none;
+  animation: motion-orb-drift 8s ease-in-out infinite alternate;
+}
+.motion-orb-one {
+  right: 8%;
+  top: -4rem;
+  background: #1677ff;
+}
+.motion-orb-two {
+  bottom: -6rem;
+  left: 24%;
+  background: #48b6ff;
+  animation-delay: -3s;
+}
+.motion-title {
+  animation: motion-title-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.motion-kicker {
+  animation: motion-title-in 700ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.motion-line {
+  animation: motion-line-grow 1s 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: left;
+}
+@keyframes motion-orb-drift {
+  from {
+    transform: translate3d(-14px, 8px, 0) scale(0.92);
+  }
+  to {
+    transform: translate3d(18px, -12px, 0) scale(1.08);
+  }
+}
+@keyframes motion-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes motion-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-orb,
+  .motion-title,
+  .motion-kicker,
+  .motion-line {
+    animation: none;
+  }
+}
+
+.growth-illustration {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid oklch(1 0 0 / 9%);
+  border-radius: 1.5rem;
+  padding: 0.35rem 0.75rem 0.65rem;
+  background: linear-gradient(135deg, oklch(0.24 0.07 255 / 70%), oklch(0.16 0.04 255 / 42%));
+  box-shadow: 0 22px 50px -32px oklch(0.6 0.21 258 / 80%);
+}
+.growth-illustration-glow {
+  position: absolute;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 9999px;
+  filter: blur(28px);
+  opacity: 0.28;
+  pointer-events: none;
+  animation: growth-glow-drift 7s ease-in-out infinite alternate;
+}
+.growth-illustration-glow-one { right: 10%; top: -5rem; background: #1677ff; }
+.growth-illustration-glow-two { bottom: -5rem; left: 18%; background: #48b6ff; animation-delay: -2.5s; }
+.growth-illustration-path { stroke-dashoffset: 0; animation: growth-path-flow 3.8s linear infinite; }
+.growth-illustration-node { transform-box: fill-box; transform-origin: center; animation: growth-node-pulse 2.4s ease-in-out infinite; }
+.growth-illustration-node-two { animation-delay: -0.8s; }
+.growth-illustration-node-three { animation-delay: -1.6s; }
+.growth-illustration-label {
+  position: relative;
+  z-index: 10;
+  display: block;
+  margin-top: -0.15rem;
+  color: oklch(0.82 0.08 235);
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-align: right;
+}
+@keyframes growth-glow-drift {
+  from { transform: translate3d(-10px, 6px, 0) scale(0.92); }
+  to { transform: translate3d(14px, -8px, 0) scale(1.08); }
+}
+@keyframes growth-path-flow { to { stroke-dashoffset: -30; } }
+@keyframes growth-node-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .growth-illustration-glow,
+  .growth-illustration-path,
+  .growth-illustration-node { animation: none; }
+}
+
+/* MSDN AI Growth — unified premium workspace refresh */
+:root{--growth-navy:oklch(0.16 0.04 255);--growth-panel:oklch(0.225 0.05 255);--growth-blue:oklch(0.63 0.2 255);--growth-cyan:oklch(0.79 0.13 205)}
+body{background:radial-gradient(ellipse at 85% -10%,oklch(0.36 0.1 250 / .25),transparent 35%),var(--background)}
+.app-backdrop{background:radial-gradient(ellipse at 88% 0%,oklch(0.36 0.12 250 / .20),transparent 34%),var(--background)!important}
+.app-backdrop>aside{background:linear-gradient(180deg,oklch(0.17 0.05 255),oklch(0.205 0.055 255))!important;border-right:1px solid oklch(0.8 0.08 235 / .17)!important;box-shadow:12px 0 32px #0002}
+.app-backdrop>div>header{background:oklch(0.17 0.045 255 / .9)!important;border-bottom:1px solid oklch(1 0 0 / .1)!important}
+.app-backdrop main{max-width:1500px!important}
+.app-backdrop main>div{min-width:0}
+.app-backdrop main h1,.app-backdrop main h2,.app-backdrop main h3{letter-spacing:-.025em}
+.app-backdrop main [class*="rounded-2xl"][class*="border"]{box-shadow:0 12px 32px #0002}
+.app-backdrop main button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.app-backdrop main button:hover{filter:brightness(1.06)}
+.app-backdrop main button:active{transform:translateY(1px)}
+.app-backdrop main input,.app-backdrop main textarea,.app-backdrop main select{border-radius:12px}
+.app-backdrop main input:focus,.app-backdrop main textarea:focus,.app-backdrop main select:focus{outline:3px solid oklch(0.72 0.14 235 / .25);outline-offset:1px}
+.app-backdrop [role="navigation"] a[data-status="active"]{background:linear-gradient(100deg,oklch(0.55 0.2 255 / .3),oklch(0.52 0.14 220 / .12))!important;box-shadow:inset 3px 0 var(--accent)}
+@media(max-width:1023px){.app-backdrop main{padding-top:16px!important}.app-backdrop main>div{padding-bottom:5rem}.app-backdrop>div>header{padding-top:max(.65rem,env(safe-area-inset-top))!important}.app-backdrop nav[aria-label="Raccourcis"]{background:oklch(0.16 0.045 255 / .96)!important;border-color:oklch(1 0 0 / .13)!important;box-shadow:0 -8px 28px #0004;backdrop-filter:blur(18px)}}
+@media(prefers-reduced-motion:reduce){.app-backdrop main button{transition:none!important}.app-backdrop main button:active{transform:none}}
+
+
+/* MSDN AI Growth — final executive dashboard polish */
+.app-backdrop{min-height:100dvh;background-attachment:fixed}.app-backdrop aside{border-right:1px solid oklch(1 0 0 / 10%);box-shadow:12px 0 36px #0002}.app-backdrop main{width:100%;min-width:0}.app-backdrop main h1{font-size:clamp(1.55rem,3vw,2.25rem);font-weight:850}.app-backdrop main h2,.app-backdrop main h3{font-weight:800}.app-backdrop main input,.app-backdrop main textarea,.app-backdrop main select{min-height:42px}.app-backdrop main button:focus-visible,.app-backdrop main a:focus-visible{outline:3px solid var(--growth-cyan)!important;outline-offset:2px}.app-backdrop main [class*="rounded-2xl"][class*="border"],.app-backdrop main [class*="rounded-xl"][class*="border"]{border-color:oklch(1 0 0 / 12%);box-shadow:0 12px 32px #0002}
+.app-backdrop main [role=tablist]{max-width:100%;overflow-x:auto}.app-backdrop main table{min-width:560px}.app-backdrop main [role=dialog]{max-height:90dvh;overflow:auto}
+@media(max-width:1023px){.app-backdrop main{padding-left:12px!important;padding-right:12px!important}.app-backdrop main>div{max-width:100%}.app-backdrop nav[aria-label="Raccourcis"]{padding-bottom:max(.5rem,env(safe-area-inset-bottom))}}
+@media(max-width:480px){.app-backdrop main [class*="grid-cols-3"],.app-backdrop main [class*="grid-cols-4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.app-backdrop main h1{font-size:1.55rem}}
+
+
+/* MSDN AI Growth — unified workspace final refinement */
+.app-backdrop{min-height:100dvh;background-attachment:fixed}.app-backdrop main{max-width:1560px!important}.app-backdrop main>div{min-width:0}.app-backdrop main h1{letter-spacing:-.05em}.app-backdrop main h2,.app-backdrop main h3{letter-spacing:-.025em}.app-backdrop main [class*="rounded-2xl"][class*="border"],.app-backdrop main [class*="rounded-xl"][class*="border"]{backdrop-filter:saturate(1.08);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}.app-backdrop main [class*="rounded-2xl"][class*="border"]:hover{border-color:oklch(0.68 0.13 235 / .45)}.app-backdrop main input,.app-backdrop main textarea,.app-backdrop main select{min-height:43px}.app-backdrop main textarea{line-height:1.6}.app-backdrop main button{min-height:38px}.app-backdrop main table{font-variant-numeric:tabular-nums}.app-backdrop main [role=tabpanel]{min-width:0}.app-backdrop main img{max-width:100%;height:auto}
+@media(max-width:1023px){.app-backdrop main{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))!important}.app-backdrop aside{z-index:50}.app-backdrop main [role=tablist]{padding-bottom:3px}}
+@media(max-width:480px){
+  .app-backdrop main h1{font-size:1.45rem}
+  .app-backdrop main [class*="grid-cols-3"],.app-backdrop main [class*="grid-cols-4"]{grid-template-columns:minmax(0,1fr)!important}
+  .app-backdrop main [class*="grid-cols"]>*{min-width:0}
+}
+.app-backdrop main,.app-backdrop main>div,.app-backdrop main section,.app-backdrop main li{min-width:0}
+.app-backdrop main p,.app-backdrop main h1,.app-backdrop main h2,.app-backdrop main h3{overflow-wrap:normal;word-break:normal}
+
+@media(prefers-reduced-motion:reduce){.app-backdrop main [class*="rounded-2xl"][class*="border"]{transition:none!important}}
+
+
+/* MSDN AI Growth — final workspace polish v150 */
+:root{--msdn-growth-glow:oklch(0.72 0.13 240 / .12)}
+body{font-feature-settings:"ss01" on,"cv11" on;text-rendering:optimizeLegibility}
+main{min-width:0;max-width:100%}
+main [class*="rounded-xl"][class*="border"],main [class*="rounded-2xl"][class*="border"],main [class*="rounded-3xl"][class*="border"]{box-shadow:0 12px 30px oklch(0.1 0.03 255 / .18);border-color:color-mix(in oklab,var(--border) 78%,var(--primary))}
+main h1,main h2,main h3{letter-spacing:-.035em}
+main button,main a{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+main button:active{transform:translateY(1px)}
+main input,main textarea,main select{border-radius:12px;min-height:42px}
+main input:focus-visible,main textarea:focus-visible,main select:focus-visible{outline:3px solid color-mix(in oklab,var(--ring) 55%,transparent);outline-offset:2px}
+@media(max-width:767px){main{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}main [class*="grid-cols-4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* MSDN shared responsive/accessibility polish layer — 2026-12-22 */
+:root{--msdn-ui-outline:color-mix(in srgb,var(--primary) 70%,white)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{min-width:320px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video,canvas,svg{max-width:100%}
+button,input,select,textarea{font:inherit;max-width:100%;min-width:0}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--msdn-ui-outline);outline-offset:3px}
+[data-slot=card],.card,.panel{min-width:0;overflow-wrap:anywhere}
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.container{padding-inline:12px}.grid{min-width:0}.sidebar{max-width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation-duration:.01ms!important}}
+
+/* Finalisation 22/12/2026 : identité commune bleu nuit, bleu MSDN et or ; zones sûres des téléphones. */
+::selection { background: color-mix(in oklab, var(--gold) 55%, transparent); color: var(--gold-foreground); }
+html { -webkit-text-size-adjust: 100%; }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); overflow-wrap: break-word; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+
+/* Correctif mobile définitif des connexions fournisseur : cartes pleine largeur, actions sur plusieurs lignes. */
+@media (max-width: 767px) {
+  .app-backdrop main [class*="grid-cols-2"],
+  .app-backdrop main [class*="grid-cols-3"],
+  .app-backdrop main [class*="grid-cols-4"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .app-backdrop main [class*="grid-cols-"] > * { min-width: 0; max-width: 100%; }
+  .app-backdrop main p, .app-backdrop main h1, .app-backdrop main h2, .app-backdrop main h3 {
+    word-break: normal; overflow-wrap: normal;
+  }
+}

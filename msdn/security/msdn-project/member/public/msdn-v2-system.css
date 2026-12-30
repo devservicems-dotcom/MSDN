@@ -1,0 +1,93 @@
+/* MSDN V2 — design system commun (passe 5, 9 déc. 2026).
+   Chargé EN DERNIER : unifie tokens, focus, champs et boutons sans retirer les
+   anciennes feuilles (consolidation progressive, cf. RAPPORT_PASSE5). */
+:root{
+  --msdn-night:#0b1b3a; --msdn-night-2:#13284f;
+  --msdn-blue:#155eef; --msdn-blue-hover:#0f4fd1; --msdn-blue-soft:#e8efff;
+  --msdn-gold:#d9a93f; --msdn-gold-soft:#fbf3df;
+  --msdn-surface:#ffffff; --msdn-surface-2:#f5f7fb; --msdn-border:#e3e8f2;
+  --msdn-text:#14213d; --msdn-muted:#5b6782; --msdn-danger:#c62f3b; --msdn-success:#127a4b;
+  --msdn-radius-sm:8px; --msdn-radius:12px; --msdn-radius-lg:18px;
+  --msdn-shadow:0 1px 2px rgba(11,27,58,.06),0 6px 20px -8px rgba(11,27,58,.14);
+  --msdn-space-1:4px; --msdn-space-2:8px; --msdn-space-3:12px; --msdn-space-4:16px; --msdn-space-6:24px;
+  --msdn-font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --msdn-fs-sm:13px; --msdn-fs:15px; --msdn-fs-lg:18px; --msdn-fs-xl:24px;
+}
+/* Base / accessibilité */
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--msdn-font);overflow-x:hidden}
+img,video{max-width:100%;height:auto}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #8fb4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Champs : lisibles sur Android (16px évite le zoom automatique) */
+:where(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px;min-height:44px;border-radius:var(--msdn-radius-sm)}
+textarea{min-height:88px}
+/* Champs verrouillés du profil membre (alignés sur les règles Firebase) */
+input.is-locked,textarea.is-locked,select[disabled]{background:var(--msdn-surface-2)!important;color:var(--msdn-muted)!important;cursor:not-allowed}
+.lock-hint{font-weight:600;color:var(--msdn-muted);font-size:12px;margin-left:4px}
+.notice-locked{background:var(--msdn-gold-soft);border:1px solid #efd9a3;color:#5a4410;padding:10px 12px;border-radius:var(--msdn-radius-sm);line-height:1.45}
+/* Boutons : cible tactile minimale */
+:where(.btn,button.navitem){min-height:44px}
+/* Tableaux : défilement horizontal propre sur mobile au lieu de déborder */
+@media (max-width:768px){:where(.panel,.card) table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* Encart publicitaire : rendu uniquement avec une annonce réelle (voir app.js) */
+.msdn-universal-ad:empty{display:none}
+
+/* ===== Refonte 2026-12 (passe 8) : navigation au trait, en-tête compact, aide intelligente ===== */
+.msdn-ic{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+/* En-tête mobile : trois boutons sobres, sans fond coloré */
+#app .mobile-head #menuBtn,#app .mobile-head .bell,#app .mobile-head #settingsShortcut{display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:12px!important;background:transparent!important;border:1px solid var(--msdn-border)!important;box-shadow:none!important;color:var(--msdn-night)!important;font-size:0!important;position:relative}
+#app .mobile-head .bell .badge{position:absolute;top:-6px;right:-6px;font-size:10px;font-style:normal;line-height:1;min-width:18px;padding:4px 5px;border-radius:999px;background:var(--msdn-blue);color:#fff;font-weight:700}
+/* Titre de page : une seule ligne, sans logo répété ni sur-titre */
+#app .welcome{margin:10px 0 12px!important;padding:0 2px!important;min-height:0!important;align-items:center!important}
+#app .welcome .eyebrow{display:none!important}
+#app .welcome h1{font-size:clamp(22px,5.6vw,28px)!important;line-height:1.15!important;margin:0!important;letter-spacing:-.02em}
+#app .welcome p.muted:empty{display:none!important}
+#app .welcome:not(.slim) .welcome-right{display:none!important}
+#app #pageContent h2.is-dup-title{display:none!important}
+/* Menu latéral : pictogrammes au trait, même couleur partout */
+#app .sidebar .navitem>span:first-child{display:grid!important;place-items:center!important;width:24px!important;height:24px!important;background:transparent!important;color:var(--msdn-blue)!important;font-size:16px!important}
+#app .sidebar .navitem.active>span:first-child{color:var(--msdn-blue-hover)!important}
+#app .sidebar .navitem .msdn-ic{width:20px;height:20px}
+/* Barre du bas : pictogrammes au trait, élément actif bleu */
+#app .mobile-bottom-nav button>span{display:grid!important;place-items:center!important;height:24px!important;color:inherit!important;font-size:18px!important}
+#app .mobile-bottom-nav button:not(.mobile-nav-create){color:var(--msdn-muted)!important}
+#app .mobile-bottom-nav button.active:not(.mobile-nav-create){color:var(--msdn-blue)!important}
+#app .mobile-bottom-nav button small{font-size:11px!important;font-weight:600!important;color:inherit!important}
+/* Tuiles de l'accueil */
+#app .hm-c>i{display:grid!important;place-items:center!important;color:#fff!important;font-style:normal}
+#app .hm-c>i .msdn-ic{width:24px;height:24px}
+/* Aide intelligente (Support) */
+.msdn-help .help-box{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto;padding:12px;margin:12px 0;border-radius:var(--msdn-radius);background:var(--msdn-surface-2);border:1px solid var(--msdn-border)}
+.msdn-help .help-box[hidden]{display:none}
+.msdn-help .help-msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msdn-help .help-msg.me{align-self:flex-end;background:var(--msdn-blue);color:#fff;border-bottom-right-radius:6px}
+.msdn-help .help-msg.bot{align-self:flex-start;background:#fff;color:var(--msdn-text);border:1px solid var(--msdn-border);border-bottom-left-radius:6px}
+.msdn-help .help-msg.is-wait{color:var(--msdn-muted)}
+.msdn-help .help-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.msdn-help .help-chips[hidden]{display:none}
+.msdn-help .help-chips button{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--msdn-border);background:#fff;color:var(--msdn-blue);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.msdn-help .help-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.msdn-help .help-form input{width:100%;margin:0}
+.msdn-help .help-escalate{margin-top:10px;width:100%;background:#fff!important;color:var(--msdn-blue)!important;border:1px solid var(--msdn-blue)!important}
+.msdn-help .help-escalate[hidden]{display:none!important}
+/* Passe 8 — priorité sur les anciennes couches (#app … !important) */
+html body #app .main .main-inner>.welcome:not(.slim)>div.welcome-right{display:none!important}
+html body #app .main .main-inner>.welcome{margin:8px 0 10px!important;padding:0 2px!important;min-height:0!important}
+html body #app .main .main-inner .welcome .eyebrow{display:none!important}
+html body #app .main .main-inner .welcome h1{font-size:clamp(22px,5.6vw,28px)!important}
+html body #app .main .mobile-head #menuBtn{background:transparent!important;border:1px solid var(--msdn-border)!important;box-shadow:none!important;color:var(--msdn-night)!important;font-size:0!important}
+html body #app .main .mobile-head #menuBtn .msdn-ic,html body #app .main .mobile-head .bell .msdn-ic,html body #app .main .mobile-head #settingsShortcut .msdn-ic{display:block!important;width:22px!important;height:22px!important;stroke:currentColor!important}
+html body #app .main .main-inner>.welcome{padding-top:0!important;margin-top:0!important}
+html body #app .main .main-inner{padding-top:14px!important}
+
+/* Pages d’information (À propos, CGU, Confidentialité, Mentions légales, Aide) :
+   l’en-tête défile avec la page, fond plein, et le menu tient sur une seule ligne à faire glisser sur téléphone. */
+.info-page .info-header{position:static!important;top:auto!important;backdrop-filter:none!important;background:var(--info-bg,#ffffff)!important}
+.info-page .info-main{scroll-margin-top:0}
+@media(max-width:720px){
+  .info-page .info-header{padding:12px 16px!important}
+  .info-page .info-header .public-info-nav{margin-top:10px!important;flex-wrap:wrap!important;gap:8px}
+  .info-page .info-header .public-info-nav::-webkit-scrollbar{display:none}
+  .info-page .info-header .public-info-nav a{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+}

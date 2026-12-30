@@ -1,0 +1,8 @@
+/* V126 — Android : le tiroir est porté directement par body pour éviter les contextes de stacking de #app. */
+@media (max-width:850px){
+ body>#member-sidebar,body>#member-sidebar.open{position:fixed!important;inset:0 auto 0 0!important;width:min(88vw,340px)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;visibility:visible!important;opacity:1!important;overflow-x:hidden!important;overflow-y:auto!important;transform:translate3d(0,0,0)!important;pointer-events:auto!important;touch-action:pan-y!important;z-index:2147483647!important;background:linear-gradient(180deg,#0b1f44 0%,#123b78 100%)!important;box-shadow:16px 0 44px rgba(3,12,30,.45)!important}
+ body>#member-sidebar:not(.open){visibility:hidden!important;opacity:0!important;transform:translate3d(-105%,0,0)!important;pointer-events:none!important}
+ body>#member-sidebar :is(.navitem,.logout){position:relative!important;display:flex!important;z-index:2147483647!important;pointer-events:auto!important;touch-action:manipulation!important}
+ body>.side-scrim{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;background:rgba(3,12,30,.76)!important;display:block!important;visibility:visible!important;opacity:1!important;z-index:2147483646!important;pointer-events:auto!important;touch-action:manipulation!important}
+ body.menu-open #app .mobile-head{z-index:100!important}
+}

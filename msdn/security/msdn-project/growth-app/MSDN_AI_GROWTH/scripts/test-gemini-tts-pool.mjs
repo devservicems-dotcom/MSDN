@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const tts = fs.readFileSync('src/lib/growth/gemini-tts.server.ts', 'utf8');
+const route = fs.readFileSync('src/routes/app.formations.$id.tsx', 'utf8');
+assert.match(tts, /getSharedAiProviderEntries\(\)/, 'le TTS lit le coffre multi-fournisseurs partagé');
+assert.match(tts, /entry\.provider\.toLowerCase\(\) === "gemini"/, 'seules les connexions Gemini sont utilisées pour TTS');
+assert.match(tts, /for \(const connection of connections\)/, 'chaque connexion Gemini est essayée séquentiellement');
+assert.match(tts, /x-goog-api-key/, 'la clé est transmise dans un en-tête serveur');
+assert.match(tts, /GEMINI_API_KEYS/, 'compatibilité historique multi-clés conservée');
+assert.match(tts, /GEMINI_API_KEY/, 'compatibilité historique clé unique conservée');
+assert.match(tts, /GEMINI_TTS_PERMISSION|GEMINI_TTS_QUOTA/, 'les erreurs permission/quota sont distinguées');
+assert.match(route, /Growth → Paramètres → Fournisseurs IA & clés API/, 'l’interface indique où configurer les connexions');
+assert.doesNotMatch(route, /Ajoute le secret GEMINI_API_KEY au Worker Growth/, 'l’ancien message bloquant n’est plus affiché');
+console.log('test-gemini-tts-pool: OK — coffre multi-clés, séquence de secours et aide UI');

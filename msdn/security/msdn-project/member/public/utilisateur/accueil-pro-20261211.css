@@ -1,0 +1,74 @@
+/* Accueil membre et paiement d'abonnement — 11/12/2026.
+   Accueil : fini les grandes cartes. Solde fin, bienvenue sur une ligne, raccourcis en cadres verticaux (3 par rangée, 6 sur ordinateur).
+   Paiement : « Montant total » écrit à l'horizontale, moyens de paiement lisibles, barre du bas masquée pendant un paiement. */
+:root{--mp-night:#071426;--mp-blue:#1677FF;--mp-sky:#48B6FF;--mp-line:#DCE7F7;--mp-soft:#F3F7FD;--mp-ink:#0B1F44;--mp-mute:#5B6E8C}
+
+/* ---------- Accueil ---------- */
+#app #pageContent .bal-card{min-height:0!important;padding:14px 16px!important;border-radius:18px!important;margin:0 0 10px!important;border:0!important;background:linear-gradient(120deg,var(--mp-night) 0%,#0D2C5C 55%,var(--mp-blue) 100%)!important;box-shadow:0 10px 24px -14px rgba(22,119,255,.7)!important}
+#app #pageContent .bal-card .bal-top{margin:0!important;align-items:center}
+#app #pageContent .bal-card .bal-top small{font-size:10.5px!important;letter-spacing:.1em;color:#BFD9FF!important}
+#app #pageContent .bal-card .pass-sticker{padding:3px 10px!important;font-size:11px!important;border-radius:999px!important;background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:none!important}
+#app #pageContent .bal-card .bal-main{margin:6px 0 8px!important;align-items:center!important}
+#app #pageContent .bal-card .bal-amt{font-size:clamp(22px,6.4vw,28px)!important;line-height:1.1!important;color:#fff!important;letter-spacing:-.01em}
+#app #pageContent .bal-card .bal-wallet{display:none!important}
+#app #pageContent .bal-card .balance-eye{width:32px!important;height:32px!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:none!important}
+#app #pageContent .bal-card .bal-foot{margin:0!important;align-items:center}
+#app #pageContent .bal-card .hero-pass{min-height:0!important;padding:6px 12px!important;font-size:12px!important;border-radius:999px!important;background:#fff!important;color:var(--mp-ink)!important;border:0!important;box-shadow:none!important}
+#app #pageContent .bal-card .bal-serial{font-size:10.5px!important;color:#BFD9FF!important;letter-spacing:.06em}
+
+#app #pageContent .hm-hello{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important;padding:10px 12px!important;margin:0 0 12px!important;border-radius:14px!important;border:1px solid var(--mp-line)!important;border-left:1px solid var(--mp-line)!important;background:#fff!important;box-shadow:none!important;overflow:visible!important}
+#app #pageContent .hm-hello .hm-av{flex:0 0 38px!important;width:38px!important;height:38px!important;font-size:17px!important;border:0!important;box-shadow:0 0 0 2px rgba(22,119,255,.25)!important;overflow:hidden;border-radius:50%}
+#app #pageContent .hm-hello>div{min-width:0;flex:1 1 auto}
+#app #pageContent .hm-hello b{margin:0!important;font-size:14.5px!important;line-height:1.25!important;color:var(--mp-ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app #pageContent .hm-hello small{font-size:11.5px!important;line-height:1.35!important;color:var(--mp-mute)!important;display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#app #pageContent .hm-hello .msdn-brand-line{display:none!important}
+#app #pageContent .hm-hello .msdn-subscription-badge{flex:none;margin:0!important;padding:4px 10px!important;font-size:11px!important;border-radius:999px!important;border:0!important;background:linear-gradient(120deg,var(--mp-blue),var(--mp-sky))!important;color:#fff!important;box-shadow:none!important;white-space:nowrap}
+
+/* Raccourcis : cadres verticaux (plus hauts que larges), 3 par rangée sur téléphone, 6 sur ordinateur. */
+#app #pageContent .hm-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:0 0 14px!important}
+#app #pageContent .hm-grid .hm-c{--tile:#1677FF;--tile-soft:#E8F1FF;position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-width:0;min-height:0!important;height:auto!important;aspect-ratio:3/3.7;padding:0 7px 10px!important;border-radius:18px!important;border:1px solid var(--mp-line)!important;background:#fff!important;box-shadow:0 8px 18px -16px rgba(11,31,68,.55)!important;text-align:center!important;overflow:hidden!important;transition:border-color .15s,transform .15s,box-shadow .15s}
+#app #pageContent .hm-grid .hm-c::before{content:"";position:absolute;inset:0 0 auto 0;height:44%;background:linear-gradient(180deg,var(--tile-soft),#fff);pointer-events:none}
+#app #pageContent .hm-grid .hm-c:active{transform:scale(.97)}
+#app #pageContent .hm-grid .hm-c:hover{border-color:var(--tile)!important;box-shadow:0 12px 22px -16px var(--tile)!important}
+#app #pageContent .hm-grid .hm-c>*{position:relative}
+#app #pageContent .hm-grid .hm-c i{display:grid!important;place-items:center!important;flex:none;width:46px!important;height:46px!important;margin:16px 0 10px!important;border-radius:15px!important;font-size:20px!important;background:linear-gradient(150deg,var(--tile),color-mix(in srgb,var(--tile) 72%,#071426))!important;color:#fff!important;box-shadow:0 8px 14px -8px var(--tile)!important}
+#app #pageContent .hm-grid .hm-c i svg{width:22px!important;height:22px!important}
+#app #pageContent .hm-grid .hm-c b{display:block!important;margin:0 0 4px!important;font-size:12.5px!important;font-weight:800!important;line-height:1.2!important;color:var(--mp-ink)!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;writing-mode:horizontal-tb!important}
+#app #pageContent .hm-grid .hm-c small{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0!important;font-size:10.5px!important;line-height:1.3!important;font-weight:500!important;color:var(--mp-mute)!important;max-width:100%;writing-mode:horizontal-tb!important}
+#app #pageContent .hm-grid .hm-card-action{display:none!important}
+#app #pageContent .hm-grid .hm-c .badge,#app #pageContent .hm-grid .hm-c [class*="badge"]{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;margin:0!important}
+#app #pageContent .hm-grid .hm-c:nth-child(6n+1){--tile:#1677FF;--tile-soft:#E6F0FF}
+#app #pageContent .hm-grid .hm-c:nth-child(6n+2){--tile:#0EA5C9;--tile-soft:#E2F6FB}
+#app #pageContent .hm-grid .hm-c:nth-child(6n+3){--tile:#4F46E5;--tile-soft:#ECEBFF}
+#app #pageContent .hm-grid .hm-c:nth-child(6n+4){--tile:#0F9D76;--tile-soft:#E3F7F0}
+#app #pageContent .hm-grid .hm-c:nth-child(6n+5){--tile:#2563EB;--tile-soft:#E7EEFF}
+#app #pageContent .hm-grid .hm-c:nth-child(6n+6){--tile:#0B7FD1;--tile-soft:#E3F2FD}
+@media(min-width:760px){#app #pageContent .hm-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}#app #pageContent .hm-grid .hm-c b{font-size:13.5px!important}#app #pageContent .hm-grid .hm-c small{font-size:11.5px!important}#app #pageContent .hm-grid .hm-c i{width:52px!important;height:52px!important;margin-top:20px!important}}
+@media(max-width:340px){#app #pageContent .hm-grid{gap:7px!important}#app #pageContent .hm-grid .hm-c b{font-size:11.5px!important}#app #pageContent .hm-grid .hm-c small{font-size:10px!important}#app #pageContent .hm-hello .msdn-subscription-badge{display:none!important}}
+@media(max-width:650px){#app #pageContent:has(.hm-grid){padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}}
+
+/* ---------- Paiement d'abonnement ---------- */
+/* La barre du bas ne recouvre plus la fenêtre de paiement. */
+body:has(#modalRoot .modal-backdrop) .mobile-bottom-nav,body:has(#msdnOtpOverlay:not([hidden])) .mobile-bottom-nav{display:none!important}
+#msdnOtpOverlay{z-index:2147483646!important}
+#app .msdn-payment-modal{padding:20px 16px 18px!important}
+#app .msdn-payment-modal .eyebrow{display:block;padding-right:52px;font-size:11px!important;letter-spacing:.1em;line-height:1.4}
+#app .msdn-payment-modal h2{margin:4px 0 12px!important;font-size:22px!important;line-height:1.2!important}
+#app .msdn-payment-total{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:14px 16px!important;border-radius:14px!important;grid-template-columns:none!important}
+#app .msdn-payment-total>span{display:block!important;width:auto!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;color:var(--mp-blue)!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;word-break:normal!important}
+#app .msdn-payment-total>strong{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:100%;text-align:left!important;line-height:1.2!important}
+#app .msdn-payment-total>strong b{font-size:26px!important;color:var(--mp-ink)!important;white-space:nowrap}
+#app .msdn-payment-total>strong small{font-size:12px!important;font-weight:600!important;color:var(--mp-mute)!important;line-height:1.35!important}
+#app .msdn-payment-total>small{font-size:12px!important;line-height:1.45!important;color:var(--mp-mute)!important}
+#app .msdn-payment-methods{grid-template-columns:1fr!important;gap:8px!important;margin-bottom:16px!important}
+@media(min-width:620px){#app .msdn-payment-methods{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#app .msdn-payment-method{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;min-height:58px!important;padding:10px 12px!important;border-radius:14px!important;text-align:left!important}
+#app .msdn-payment-method>span:nth-child(2){flex:1 1 auto;min-width:0;align-items:flex-start!important;text-align:left!important}
+#app .msdn-payment-method b{font-size:14px!important;line-height:1.25!important;text-align:left!important}
+#app .msdn-payment-method small{font-size:11.5px!important;line-height:1.35!important;text-align:left!important;white-space:normal;word-break:normal;overflow-wrap:normal}
+#app .msdn-payment-method .msdn-method-mark{flex:0 0 36px!important;width:36px!important;height:36px!important;border-radius:10px!important;background:var(--mp-soft)!important;color:var(--mp-blue)!important}
+#app .msdn-payment-method .msdn-method-check{position:static!important;flex:none;align-self:center!important;margin-left:auto!important}
+#app .msdn-payment-method.selected{border-color:var(--mp-blue)!important;background:var(--mp-soft)!important}
+#app .msdn-payment-modal .msdn-form-section-title{margin:14px 0 8px!important;font-size:12px!important;letter-spacing:.08em}
+#app .msdn-card-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+#app .msdn-payment-result .msdn-result-ref code{display:block;word-break:break-all;font-size:12px}

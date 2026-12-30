@@ -1,0 +1,21 @@
+/* Refonte 2027 passe 2 (Membres) : chargé en dernier. Carrousels horizontaux, photo d'accueil dégagée, bloc confiance non répété. */
+html body .msdn-carousel-shell>:not(.msdn-carousel-controls){display:grid!important;grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:minmax(240px,31%)!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;flex-direction:row!important;flex-wrap:nowrap!important}
+@media (max-width:760px){html body .msdn-carousel-shell>:not(.msdn-carousel-controls){grid-auto-columns:82vw!important;gap:12px!important;padding-inline:7vw!important;scroll-padding-inline:7vw}}
+html body .msdn-carousel-shell>:not(.msdn-carousel-controls)>*{width:auto!important;max-width:none!important;margin:0!important}
+html body .msdn-carousel-shell>:not(.msdn-carousel-controls){gap:14px!important;padding:8px 0 18px!important;scrollbar-width:none}
+html body .msdn-carousel-shell>:not(.msdn-carousel-controls)>*{scroll-snap-align:center!important}
+/* Étiquettes de la photo : en bas, sans cacher le visage. */
+@media (max-width:760px){
+  .float{font-size:12px!important;padding:6px 10px!important}
+  .float.f1{top:auto!important;bottom:12px!important;left:10px!important;right:auto!important}
+  .float.f2{top:12px!important;right:10px!important;left:auto!important;bottom:auto!important}
+  .float.f3{display:none!important}
+}
+.m27-trust.inline{display:none!important}
+/* Dégradé de marque fixe : même palette, sans animation de background-position. */
+a[href="/utilisateur/"].btn, .hero .btn-primary, .plan a{background-image:linear-gradient(110deg,#155eef,#2d7bff,#06b6d4,#155eef)!important;background-size:100% 100%!important;color:#fff!important}
+/* Titre et CTA hero statiques pour éviter les animations non composées. */
+.hero h1 em,.m27-grad{background-size:100% 100%!important;animation:none!important}
+.hero .primary{animation:none!important}
+/* Boutons « amber » restants : couleur de la marque, sans animation. */
+html:root body:not(#mb1):not(#mb2):not(#mb3) .btn.amber,html body #app .btn.amber,html body #app .public .hero-actions .btn.amber,html body .btn.amber{background:linear-gradient(110deg,#155eef,#2d7bff,#06b6d4,#155eef)!important;background-size:100% 100%!important;color:#fff!important;border-color:transparent!important}

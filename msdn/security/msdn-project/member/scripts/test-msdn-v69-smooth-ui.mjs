@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const app=fs.readFileSync('public/utilisateur/app.js','utf8');
+const html=fs.readFileSync('public/utilisateur/index.html','utf8');
+assert.match(app,/oldNode\.innerHTML===newNode\.innerHTML/,'Member shell must skip identical DOM updates');
+assert.match(app,/target\.focus\(\{preventScroll:true\}\)/,'Member shell should restore focus after a real update');
+assert.match(app,/setSelectionRange\(start,end\)/,'Member shell should preserve text selection');
+assert.match(app,/const token=await user\.getIdToken\(\);const r=await fetch\('\/fn\/ai-chat'/,'AI chat should reuse Firebase cached token');
+assert.match(app,/const token=await user\.getIdToken\(\);const r=await fetch\('\/fn\/ai-studio'/,'AI studio should reuse Firebase cached token');
+assert.match(html,/app\.js\?v=\d{8}-[\w-]+/,'Member cache version should be refreshed');
+console.log('MSDN V69 member smooth UI and AI auth latency checks: OK');

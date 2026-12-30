@@ -1,0 +1,6 @@
+/* Animations Founder Center v61 : transitions discrètes et accessibles. */
+@keyframes founderRouteEnterV61{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes founderButtonBusyV61{0%,100%{box-shadow:0 0 0 0 rgba(21, 94, 239, .18)}50%{box-shadow:0 0 0 7px rgba(21, 94, 239, 0)}}
+.page-content{animation:founderRouteEnterV61 .28s ease both}
+button:disabled,.btn:disabled{animation:founderButtonBusyV61 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.page-content,button:disabled,.btn:disabled{animation:none!important}}

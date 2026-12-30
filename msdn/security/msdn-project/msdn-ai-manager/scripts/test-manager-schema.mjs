@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+for (const table of ['settings','audit_logs','telegram_chats','telegram_publications','support_messages']) assert.ok(worker.includes('CREATE TABLE IF NOT EXISTS '+table), 'Missing schema for '+table);
+assert.ok(worker.includes('async function ensureManagerSchema(env)'));
+assert.ok(worker.includes('await ensureManagerSchema(env);'), 'Initialize schema before API reads/writes');
+const healthStart = worker.indexOf('if (path === "/api/health" && request.method === "GET")');
+const schemaInit = worker.indexOf('await ensureManagerSchema(env);');
+assert.ok(healthStart >= 0 && schemaInit > healthStart, 'Public health must not initialize or write D1 schema.');
+const healthEnd = worker.indexOf('await ensureManagerSchema(env);', healthStart);
+const healthBlock = worker.slice(healthStart, healthEnd);
+assert.doesNotMatch(healthBlock, /integrations:|TELEGRAM_BOT_TOKEN|GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON/, 'Public health must not disclose integration configuration.');
+assert.match(worker, /if \(path === "\/api\/integrations\/status" && request.method === "GET"\) \{\s*await authorize\(env, token, true\)/, 'Detailed integration status must remain owner-authenticated.');
+assert.ok(worker.includes('managerSchemaPromise = null'), 'Allow retry after initialization error');
+console.log('MS NEXUS AI Manager D1 schema and initialization checks: OK.');

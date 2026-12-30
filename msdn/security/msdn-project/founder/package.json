@@ -1,0 +1,28 @@
+{
+  "name": "ms-digital-network-final",
+  "private": true,
+  "version": "20.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "agora-token": "^2.0.5",
+    "firebase-admin": "13.5.0",
+    "web-push": "^3.6.7"
+  },
+  "scripts": {
+    "build": "node scripts/prebuild-founder.mjs && node scripts/bundle-check.mjs",
+    "test": "node scripts/test-whatsapp-webhook.mjs && node scripts/test-work-earnings.mjs && node scripts/test-health-auth.mjs && node scripts/test-founder-ui-fix.mjs && node scripts/smoke-founder.mjs && node scripts/test-ai-studio.mjs && node scripts/test-ai-groq-gemini-fallback.mjs && node scripts/test-ai-provider-pool.mjs && node scripts/test-ai-provider-settings-integration.mjs && node scripts/test-social-link-save.mjs && node scripts/test-landing-settings.mjs && node scripts/test-founder-inbox.mjs && node scripts/test-chariow-personal.mjs && node scripts/test-cloudflare-database.mjs && node scripts/audit-integrity.mjs && node scripts/test-app-shell.mjs && node scripts/test-blue-theme.mjs && node scripts/test-chariow-api-sync.mjs && node scripts/test-navigation-sections.mjs && node scripts/test-navigation-merge.mjs && node scripts/test-pass-access-admin.mjs && node scripts/test-campaign-admin.mjs && node scripts/test-webpush.mjs && node scripts/test-push-readiness.mjs && node scripts/test-push-diagnostics.mjs && node scripts/test-vcf-r2.mjs && node ../member/scripts/test-shared-firebase-rules.mjs && node scripts/test-autonomous-review.mjs && node scripts/test-founder-refresh.mjs && node scripts/test-diffuseur-rules.mjs && node scripts/test-budget-and-review-modals.mjs && node scripts/test-withdrawal-review-wiring.mjs && node scripts/test-vapid-pair.mjs && node scripts/test-founder-notifications-hidden.mjs && node scripts/test-notification-scheduler-v123.mjs && node scripts/test-gmail-mail-integration.mjs && node scripts/test-mail-center.mjs && node scripts/test-withdrawal-debit-at-submit.mjs && node scripts/test-msdn-v70-ui.mjs && node scripts/test-msdn-v72-visual-repairs.mjs && node ../_shared-scripts/scripts/test-unified-firebase-rules.mjs && node scripts/test-scheduler-execution.mjs && node scripts/test-live-monthly-ranking.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "generate:vapid": "node scripts/generate-vapid.mjs",
+    "test:ui-repair": "node scripts/test-msdn-v70-ui.mjs && node scripts/test-msdn-v71-polish.mjs && node scripts/test-msdn-v72-visual-repairs.mjs && node scripts/test-payment-method-management.mjs",
+    "test:realtime-members": "node scripts/test-realtime-members-control.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "firebase-tools": "^15.34.1",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+/* MSDN v128 : portefeuille, moyens de retrait et photos cadrées. */
+#app .wd-methods{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important;margin:0!important;padding:0!important}
+#app .wd-method{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-height:68px!important;padding:10px 34px 10px 10px!important;border:2px solid #d6e4f8!important;border-radius:15px!important;background:#fff!important;color:#0b1f44!important;box-sizing:border-box!important;cursor:pointer!important;transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease!important}
+#app .wd-method:hover{border-color:#7ea9eb!important;transform:translateY(-1px)!important}
+#app .wd-method input{position:absolute!important;opacity:0!important;pointer-events:none!important}
+#app .wd-method .wd-logo{display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;object-fit:contain!important;border-radius:11px!important;background:#f1f5fc!important;padding:4px!important;box-sizing:border-box!important;border:1px solid #d6e4f8!important}
+#app .wd-method .wd-logo.is-broken{display:none!important}
+#app .wd-method .wd-method-name{display:block!important;min-width:0!important;overflow-wrap:anywhere!important;text-align:left!important;font-size:12px!important;font-weight:850!important;line-height:1.2!important;color:#0b1f44!important}
+#app .wd-method .wd-method-name.has-fallback:before{content:'MS';display:inline-grid;place-items:center;width:40px;height:40px;margin-right:8px;border-radius:10px;background:linear-gradient(135deg,#0b1f44,#155eef);color:#fff;font-size:12px;font-weight:950}
+#app .wd-method .wd-check{position:absolute!important;right:9px!important;top:9px!important;display:grid!important;place-items:center!important;width:21px!important;height:21px!important;border-radius:50%!important;background:#155eef!important;color:#fff!important;font-style:normal!important;font-size:13px!important;font-weight:950!important;opacity:0!important;transform:scale(.7)!important;transition:opacity .18s ease,transform .18s ease!important}
+#app .wd-method.on,#app .wd-method:has(input:checked){border-color:#155eef!important;background:linear-gradient(145deg,#f1f6ff,#e5efff)!important;box-shadow:0 0 0 3px rgba(21,94,239,.13),0 8px 18px rgba(21,94,239,.14)!important}
+#app .wd-method.on .wd-check,#app .wd-method:has(input:checked) .wd-check{opacity:1!important;transform:scale(1)!important}
+#app .wd-method.on .wd-method-name,#app .wd-method:has(input:checked) .wd-method-name{color:#0b45c5!important}
+#app .wd-methods+label{margin-top:12px!important}
+#app .hm-av,#app .hm-av img,#app .profile-preview,#app .av,#app .av img{overflow:hidden!important;box-sizing:border-box!important}
+#app .hm-av{display:grid!important;place-items:center!important;width:52px!important;height:52px!important;border-radius:50%!important;flex:0 0 52px!important}
+#app .hm-av img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important}
+#app .profile-preview{display:block!important;width:112px!important;height:112px!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important}
+#app .av img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+@media(max-width:520px){#app .wd-methods{grid-template-columns:1fr 1fr!important;gap:8px!important}#app .wd-method{min-height:64px!important;padding:8px 30px 8px 8px!important;gap:7px!important}#app .wd-method .wd-logo{width:36px!important;height:36px!important;flex-basis:36px!important}#app .wd-method .wd-method-name{font-size:11px!important}#app .wd-method .wd-check{right:6px!important;top:6px!important}}
+@media(max-width:360px){#app .wd-methods{grid-template-columns:1fr!important}}

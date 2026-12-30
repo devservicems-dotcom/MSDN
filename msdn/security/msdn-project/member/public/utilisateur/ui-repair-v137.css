@@ -1,0 +1,87 @@
+/* MSDN v137 — en-tête bleu, logo propre et présentation soignée des images publiques. */
+/* Le même emblème net est utilisé sur l’en-tête, les formulaires et l’espace membre. */
+#app .brand img[src*="logo-msdn.png"]{border-radius:50%!important;background:#0B1F44!important;object-fit:cover!important;object-position:center!important}
+html:root body:not(#ac1):not(#ac2):not(#ac3) #app .public>.topbar{
+  min-height:82px!important;
+  padding:10px 16px!important;
+  border-bottom:1px solid rgba(39,197,217,.34)!important;
+  background:linear-gradient(112deg,#0B1F44 0%,#103A78 58%,#155EEF 100%)!important;
+  box-shadow:0 10px 28px rgba(11,31,68,.22)!important;
+}
+html:root body:not(#ac1):not(#ac2):not(#ac3) #app .public>.topbar .brand{
+  display:flex!important;align-items:center!important;gap:11px!important;text-decoration:none!important;
+}
+html:root body:not(#ac1):not(#ac2):not(#ac3) #app .public>.topbar .brand img{
+  display:block!important;width:52px!important;height:52px!important;flex:0 0 52px!important;
+  border:2px solid rgba(120,220,255,.8)!important;border-radius:50%!important;
+  background:#0B1F44!important;object-fit:cover!important;object-position:center!important;
+  box-shadow:0 0 0 4px rgba(255,255,255,.09),0 7px 18px rgba(0,0,0,.22)!important;
+}
+html:root body:not(#ac1):not(#ac2):not(#ac3) #app .public>.topbar .brand b{
+  color:#fff!important;font-size:14px!important;font-weight:850!important;letter-spacing:.075em!important;
+}
+html:root body:not(#ac1):not(#ac2):not(#ac3) #app .public>.topbar .brand small{
+  color:#CBEAFF!important;font-size:10px!important;letter-spacing:.18em!important;
+}
+html:root body:not(#ac1):not(#ac2):not(#ac3) #app .public>.topbar #login{
+  min-height:46px!important;padding:10px 19px!important;border:1px solid rgba(255,255,255,.45)!important;
+  border-radius:999px!important;background:linear-gradient(135deg,#27C5D9,#155EEF)!important;
+  color:#fff!important;font-size:14px!important;font-weight:800!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.18)!important;
+}
+html:root body:not(#ac1):not(#ac2):not(#ac3) #app .public>.topbar #login:hover{
+  filter:brightness(1.08)!important;transform:translateY(-1px)!important;
+}
+#app .public .landing-hero{width:100%;max-width:980px;margin:18px auto 8px!important;padding:0 12px!important}
+#app .public .landing-card{
+  position:relative!important;overflow:hidden!important;padding:14px 14px 24px!important;
+  border:1px solid #bdd5fa!important;border-radius:26px!important;
+  background:linear-gradient(145deg,#f1f7ff 0%,#fff 48%,#edfaff 100%)!important;
+  box-shadow:0 18px 46px rgba(11,31,68,.12),inset 0 1px 0 #fff!important;
+}
+#app .public .landing-card>img{
+  display:block!important;width:100%!important;height:auto!important;max-height:min(70vh,760px)!important;
+  margin:0 auto 16px!important;border:1px solid #cbdcf6!important;border-radius:20px!important;
+  background:linear-gradient(135deg,#eaf3ff,#fff)!important;object-fit:contain!important;object-position:center!important;
+  box-shadow:0 12px 28px rgba(11,31,68,.14)!important;
+}
+#app .public .landing-card .landing-slider{
+  width:100%!important;margin:0 auto 18px!important;padding:9px!important;border:1px solid #c8dcff!important;
+  border-radius:22px!important;background:linear-gradient(145deg,#e8f2ff,#fff 60%,#eafaff)!important;
+  box-shadow:0 12px 30px rgba(11,31,68,.10)!important;
+}
+#app .public .landing-card .landing-slider .landing-slides{
+  width:100%!important;border:1px solid #d6e5fb!important;border-radius:16px!important;
+  background:linear-gradient(135deg,#edf5ff,#fff)!important;
+}
+#app .public .landing-card .landing-slider .landing-slides>img{
+  flex:0 0 100%!important;width:100%!important;height:auto!important;max-height:min(70vh,760px)!important;
+  margin:0!important;border-radius:14px!important;background:linear-gradient(135deg,#edf5ff,#fff)!important;
+  object-fit:contain!important;object-position:center!important;
+}
+#app .public .landing-card .landing-slider-bar{margin-top:11px!important}
+#app .public .landing-card .landing-dots{gap:5px!important;padding:3px 8px!important;border:1px solid #d9e7fa!important;border-radius:999px!important;background:#fff!important}
+#app .public .landing-card .landing-dots button{width:32px!important;height:30px!important}
+#app .public .landing-card .landing-dots button[aria-current="true"]::before{width:23px!important;background:linear-gradient(90deg,#155eef,#27c5d9)!important;box-shadow:0 2px 8px rgba(21,94,239,.28)!important}
+#app .public .landing-card h2{margin:12px auto 10px!important;color:#0B1F44!important;font-size:clamp(23px,5vw,31px)!important;font-weight:850!important;line-height:1.18!important;letter-spacing:-.025em!important;text-wrap:balance}
+#app .public .landing-card>p{max-width:620px!important;margin:0 auto 18px!important;color:#263d5c!important;font-size:clamp(15px,3.8vw,18px)!important;line-height:1.72!important}
+#app .public .landing-card .landing-cta .btn{min-height:48px!important;border:0!important;border-radius:14px!important;background:linear-gradient(110deg,#155EEF,#27C5D9)!important;color:#fff!important;font-weight:800!important;box-shadow:0 10px 22px rgba(21,94,239,.22)!important}
+#app .public .landing-footer .landing-official-info{
+  max-width:760px;margin:18px auto 0;padding:15px 18px;border:1px solid #cfe0f8;border-radius:16px;
+  background:linear-gradient(135deg,#f2f7ff,#eaf8ff);color:#294568;line-height:1.65;text-align:center;
+}
+#app .public .landing-footer .landing-official-info p{margin:0 0 7px}
+#app .public .landing-footer .landing-official-info p:last-child{margin-bottom:0}
+#app .public .landing-footer .landing-official-info a{color:#155EEF;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#app .public .landing-footer .landing-seo-note{font-size:12px;color:#536b8a}
+@media(max-width:560px){
+  #app .public>.topbar{gap:8px!important;padding:9px 12px!important}
+  #app .public>.topbar .brand img{width:46px!important;height:46px!important;flex-basis:46px!important}
+  #app .public>.topbar #login{min-height:43px!important;padding:8px 15px!important;font-size:13px!important}
+  #app .public .landing-hero{padding:0 9px!important}
+  #app .public .landing-card{padding:10px 10px 20px!important;border-radius:21px!important}
+  #app .public .landing-card .landing-slider{padding:6px!important;border-radius:18px!important}
+  #app .public .landing-card .landing-slider .landing-slides>img,#app .public .landing-card>img{max-height:68vh!important;border-radius:13px!important}
+  #app .public .landing-footer .landing-official-info{padding:13px 12px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#app .public .landing-card .landing-dots button::before{transition:none!important}}

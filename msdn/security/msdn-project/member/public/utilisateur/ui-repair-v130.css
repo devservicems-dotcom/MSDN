@@ -1,0 +1,14 @@
+/* MSDN v130 : badge bleu sans libellé et identité centrée. */
+#app .msdn-partner-badge{width:22px!important;height:22px!important;padding:0!important;justify-content:center!important;gap:0!important;border-radius:50%!important;overflow:visible!important;vertical-align:middle!important}
+#app .msdn-partner-badge.compact{width:19px!important;height:19px!important;padding:0!important}
+#app .msdn-partner-badge-mark{width:100%!important;height:100%!important;font-size:13px!important}
+#app .msdn-partner-badge.compact .msdn-partner-badge-mark{width:100%!important;height:100%!important;font-size:11px!important}
+#app .msdn-product-partner-badge{width:24px!important;height:24px!important;min-width:24px!important;padding:0!important;justify-content:center!important;gap:0!important;border-radius:50%!important;font-size:0!important}
+#app .msdn-product-partner-badge::before{width:16px!important;height:16px!important;font-size:11px!important}
+#app .msdn-brand-line{text-align:center!important;display:block!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;letter-spacing:.1em!important}
+#app .brand{justify-content:center!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+#app .brand>span{text-align:center!important}
+#app .brand b,#app .brand small{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+#app .mobile-head .brand{flex:1 1 auto!important}
+#app .dm-top .msdn-brand-line{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+@media(max-width:420px){#app .msdn-product-partner-badge{left:7px!important;top:7px!important;width:22px!important;height:22px!important;min-width:22px!important}#app .msdn-product-partner-badge::before{width:14px!important;height:14px!important;font-size:10px!important}}

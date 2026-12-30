@@ -1,0 +1,155 @@
+/* MS DIGITAL NETWORK — couche de finalisation du 22/12/2026.
+   Identité commune : bleu nuit, bleu MSDN, accents dorés sobres. Zones sûres des téléphones, états, accessibilité.
+   Chargée en dernier sur toutes les pages Membres (publiques et connectées). */
+:root{--msdn-night:#0B1F44;--msdn-night-deep:#071631;--msdn-night-soft:#12306B;--msdn-blue:#155EEF;--msdn-blue-soft:#EAF1FF;--msdn-gold:#FFB703;--msdn-gold-soft:#FFE08A;--msdn-gold-ink:#3D2A00;--msdn-line:#D9E4F2;--msdn-safe-b:env(safe-area-inset-bottom,0px);--msdn-safe-t:env(safe-area-inset-top,0px);--msdn-nav-h:76px}
+html{-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--msdn-gold)!important;outline-offset:2px!important}
+img,video{height:auto}
+
+/* ---------- États communs : chargement, vide, erreur, succès, hors connexion ---------- */
+.msdn-state{display:grid;justify-items:center;gap:8px;padding:28px 18px;border:1px dashed var(--msdn-line);border-radius:18px;background:#F7FAFF;color:var(--msdn-night);text-align:center}
+.msdn-state b{font-size:16px}.msdn-state small{color:#51627D;max-width:46ch;line-height:1.5}
+.msdn-state[data-state=error]{border-color:#F3B4B4;background:#FFF5F5}.msdn-state[data-state=success]{border-color:#A7E3C0;background:#F1FBF5}
+.msdn-state[data-state=loading]::before{content:"";width:28px;height:28px;border-radius:50%;border:3px solid var(--msdn-blue-soft);border-top-color:var(--msdn-blue);animation:msdn-spin .8s linear infinite}
+@keyframes msdn-spin{to{transform:rotate(360deg)}}
+.msdn-offline-bar{position:fixed;left:12px;right:12px;top:calc(8px + var(--msdn-safe-t));z-index:2147483600;padding:10px 14px;border-radius:14px;background:var(--msdn-night);color:#fff;border:1px solid var(--msdn-gold);font:600 13.5px/1.4 Manrope,system-ui,sans-serif;text-align:center;box-shadow:0 14px 34px rgba(7,22,49,.35)}
+.msdn-offline-bar[hidden]{display:none}
+
+/* ---------- Espace Membres connecté ---------- */
+html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head{background:linear-gradient(135deg,var(--msdn-night-deep),var(--msdn-night) 58%,var(--msdn-night-soft))!important;border-bottom:1px solid rgba(255,183,3,.38)!important;box-shadow:0 10px 26px rgba(7,22,49,.22)!important;padding-top:calc(9px + var(--msdn-safe-t))!important;backdrop-filter:none!important}
+html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head .brand,html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head .brand span,html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head .brand b,html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head .brand small{color:#fff!important;text-decoration-color:rgba(255,183,3,.7)!important}
+html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head #menuBtn,html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head .bell,html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head #settingsShortcut{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important}
+html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head #menuBtn svg,html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head .bell svg,html:root body:not(#f1):not(#f2):not(#f3) #app header.mobile-head #settingsShortcut svg{color:#fff!important;stroke:currentColor}
+html:root body:not(#f1):not(#f2):not(#f3) #app .welcome h1,html:root body:not(#f1):not(#f2):not(#f3) #app .welcome.slim h1,html:root body:not(#f1):not(#f2):not(#f3) #app .welcome.slim .eyebrow{text-shadow:none!important}
+html:root body:not(#f1):not(#f2):not(#f3) #app .bal-card{border:1px solid rgba(255,183,3,.34)!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem.active{box-shadow:inset 3px 0 0 var(--msdn-gold)!important}
+html:root body:not(#f1):not(#f2):not(#f3) #app .btn,html:root body:not(#f1):not(#f2):not(#f3) #app button.btn{min-height:46px}
+html:root body:not(#f1):not(#f2):not(#f3) #app .btn.primary:not(:disabled){box-shadow:0 10px 22px rgba(21,94,239,.24)}
+/* Cartes d'abonnement */
+html:root body:not(#f1):not(#f2):not(#f3) #app .plan-grid{align-items:stretch}
+html:root body:not(#f1):not(#f2):not(#f3) #app .plan-card{display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
+html:root body:not(#f1):not(#f2):not(#f3) #app .plan-card ul{list-style:none!important;margin:8px 0 12px!important;padding:0!important;display:grid;gap:6px}
+html:root body:not(#f1):not(#f2):not(#f3) #app .plan-card ul li{list-style:none!important;overflow-wrap:anywhere}
+html:root body:not(#f1):not(#f2):not(#f3) #app .plan-card ul li::marker{content:""}
+html:root body:not(#f1):not(#f2):not(#f3) #app .plan-card>strong{font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+html:root body:not(#f1):not(#f2):not(#f3) #app .plan-card .btn{margin-top:auto;white-space:normal;line-height:1.3}
+html:root body:not(#f1):not(#f2):not(#f3) #app .plan-card:nth-of-type(2) .eyebrow,html:root body:not(#f1):not(#f2):not(#f3) #app .plan-card.plan-vip .eyebrow{background:linear-gradient(120deg,#FFF3CC,var(--msdn-gold-soft))!important;color:var(--msdn-gold-ink)!important}
+html:root body:not(#f1):not(#f2):not(#f3) #app .msdn-plan-pay-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:center;margin-top:12px}
+html:root body:not(#f1):not(#f2):not(#f3) #app .msdn-plan-pay-logos img{width:100%;height:32px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--msdn-line);padding:2px}
+html:root body:not(#f1):not(#f2):not(#f3) #app .msdn-plan-pay-logos span,html:root body:not(#f1):not(#f2):not(#f3) #app .msdn-plan-pay-note{grid-column:1/-1;margin:6px 0 0;font-size:11.5px;line-height:1.45;color:#51627D;text-align:center}
+/* Barre de navigation inférieure : bleu nuit, actif doré, zone sûre respectée */
+html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav{background:linear-gradient(180deg,var(--msdn-night),var(--msdn-night-deep))!important;border:1px solid rgba(255,183,3,.32)!important;box-shadow:0 -8px 30px rgba(7,22,49,.28)!important;padding-bottom:calc(6px + var(--msdn-safe-b))!important}
+html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav button{color:#B9C8E8!important;background:transparent!important}
+html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav button small{color:inherit!important}
+html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav button svg{color:inherit!important;stroke:currentColor}
+html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav button.active{color:var(--msdn-gold)!important}
+html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav .mobile-nav-create{background:linear-gradient(135deg,var(--msdn-gold),#FF9F0A)!important;color:var(--msdn-night-deep)!important;box-shadow:0 10px 22px rgba(255,159,10,.38)!important;font-weight:700!important}
+html:root body:not(#f1):not(#f2):not(#f3) #app .main-inner{padding-bottom:calc(var(--msdn-nav-h) + 34px + var(--msdn-safe-b))!important}
+/* La bannière d'alerte ne doit jamais recouvrir la navigation ni un bouton */
+@media(max-width:1023px){html:root body:not(#f1):not(#f2):not(#f3) .push-banner{bottom:calc(var(--msdn-nav-h) + 22px + var(--msdn-safe-b))!important;z-index:1190!important}}
+/* Fenêtres : toujours dans l'écran, défilement interne */
+html:root body:not(#f1):not(#f2):not(#f3) .modal-backdrop{padding:max(12px,var(--msdn-safe-t)) 12px max(12px,var(--msdn-safe-b))!important}
+html:root body:not(#f1):not(#f2):not(#f3) .modal-backdrop .modal{max-height:calc(100dvh - 24px - var(--msdn-safe-t) - var(--msdn-safe-b))!important;overflow-y:auto!important;overscroll-behavior:contain}
+/* Tableaux : défilement horizontal maîtrisé */
+html:root body:not(#f1):not(#f2):not(#f3) #app .table-scroll,html:root body:not(#f1):not(#f2):not(#f3) #app .table-wrap,html:root body:not(#f1):not(#f2):not(#f3) #app .req-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html:root body:not(#f1):not(#f2):not(#f3) #app input,html:root body:not(#f1):not(#f2):not(#f3) #app select,html:root body:not(#f1):not(#f2):not(#f3) #app textarea{font-size:16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Ordinateur : le menu latéral est affiché, la barre inférieure mobile ne doit pas flotter sur le contenu */
+@media(min-width:1024px){html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav{display:none!important}html:root body:not(#f1):not(#f2):not(#f3) #app .main-inner{padding-bottom:48px!important}}
+/* Bouton « Créer » flottant : uniquement sur ordinateur (sur téléphone/tablette, le bouton doré de la barre le remplace) */
+@media(max-width:1023px){html:root body:not(#f1):not(#f2):not(#f3) #msdnFabDesktop{display:none!important}}
+html:root body:not(#f1):not(#f2):not(#f3) #msdnFabDesktop,html:root body:not(#f1):not(#f2):not(#f3) #msdnFabDesktop *{color:#fff!important}
+html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav button.active span,html:root body:not(#f1):not(#f2):not(#f3) .mobile-bottom-nav button.active svg{background:transparent!important;box-shadow:none!important}
+/* Pastilles de compteur des tuiles d'accueil : taille lisible, sans recouvrir l'icône */
+html:root body:not(#f1):not(#f2):not(#f3) #app .hm-c .badge.category-badge{width:auto!important;height:auto!important;min-width:22px!important;min-height:22px!important;padding:2px 7px!important;border-radius:999px!important;top:8px!important;right:8px!important;left:auto!important;font:800 12px/18px Manrope,system-ui,sans-serif!important;background:var(--msdn-gold)!important;color:var(--msdn-night-deep)!important;display:inline-grid!important;place-items:center!important;box-shadow:0 4px 10px rgba(7,22,49,.18)!important}
+.toast:empty{display:none!important}
+/* Menu latéral : bleu nuit, entrée active soulignée d'or */
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar{background:linear-gradient(180deg,var(--msdn-night-deep),var(--msdn-night) 55%,#0E2A5E)!important;border-right:1px solid rgba(255,183,3,.22)!important;color:#DCE7FF!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .brand,html:root body:not(#f1):not(#f2):not(#f3) .sidebar .brand *{color:#fff!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .side-label,html:root body:not(#f1):not(#f2):not(#f3) .sidebar .nav-group{color:var(--msdn-gold-soft)!important;opacity:.9}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem{color:#DCE7FF!important;background:transparent!important;border-color:transparent!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem svg,html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem span{color:#9EC0FF!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem:hover{background:rgba(255,255,255,.07)!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem.active{background:rgba(255,255,255,.1)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--msdn-gold)!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem.active svg,html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem.active span{color:var(--msdn-gold)!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem small{color:var(--msdn-gold-soft)!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .side-foot,html:root body:not(#f1):not(#f2):not(#f3) .sidebar .side-foot *{color:#AFC2E8!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .navitem .badge{background:var(--msdn-gold)!important;color:var(--msdn-night-deep)!important;border-color:transparent!important}
+/* Récapitulatif du retrait : libellé à gauche, montant à droite */
+html:root body:not(#f1):not(#f2):not(#f3) #app .wd-live>div,html:root body:not(#f1):not(#f2):not(#f3) .wd-summary>div{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important;padding:9px 12px!important}
+html:root body:not(#f1):not(#f2):not(#f3) #app .wd-live>div b,html:root body:not(#f1):not(#f2):not(#f3) .wd-summary>div b{text-align:right;overflow-wrap:anywhere}
+
+/* ---------- Vidéo de présentation (pages publiques) ---------- */
+.msdn-video-section{max-width:960px;margin:32px auto;padding:0 16px;text-align:center}
+.msdn-video-eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.18em;color:#9A6B00}
+.msdn-video-section h2{margin:0 0 8px;color:var(--msdn-night)}
+.msdn-video-lead{margin:0 auto 16px;max-width:620px;color:#42526B}
+.msdn-video-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--msdn-night-deep);border:1px solid rgba(255,183,3,.45);box-shadow:0 18px 40px rgba(7,22,49,.22)}
+.msdn-video-frame video,.msdn-video-fallback img{display:block;width:100%;height:100%;object-fit:cover;background:var(--msdn-night-deep)}
+.msdn-video-frame video[hidden],.msdn-video-fallback[hidden]{display:none!important}
+.msdn-video-fallback{position:absolute;inset:0}
+.msdn-video-fallback p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:12px 14px;background:rgba(7,22,49,.88);color:#fff;font-size:14px;text-align:left}
+.msdn-video-fallback a{color:var(--msdn-gold-soft);font-weight:700}
+.msdn-video-transcript{margin:12px auto 0;max-width:720px;text-align:left;border:1px solid var(--msdn-line);border-radius:12px;background:#fff;padding:10px 14px;color:var(--msdn-night)}
+.msdn-video-transcript summary{cursor:pointer;font-weight:700;min-height:28px}
+.msdn-video-transcript ol{margin:10px 0 4px;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}
+
+
+/* Correctif mobile 2026-12-22 : les tuiles à 3 colonnes ne doivent plus rogner leurs textes. */
+@media (max-width: 520px) {
+  #app #pageContent .hm-grid .hm-c {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    min-height: 146px !important;
+    padding: 10px 6px 12px !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+  }
+  #app #pageContent .hm-grid .hm-c i {
+    width: 42px !important;
+    height: 42px !important;
+    margin: 8px 0 8px !important;
+    flex: 0 0 42px !important;
+  }
+  #app #pageContent .hm-grid .hm-c b {
+    width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
+  }
+  #app #pageContent .hm-grid .hm-c small {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    font-size: 9.5px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+  #app #pageContent .hm-hello b {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    line-height: 1.2 !important;
+  }
+  #app #pageContent .hm-hello small {
+    -webkit-line-clamp: 2 !important;
+    line-height: 1.3 !important;
+  }
+  #app .mobile-bottom-nav:not(.has-partner-tasks) > button > small {
+    font-size: 8px !important;
+    letter-spacing: -.035em !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+}

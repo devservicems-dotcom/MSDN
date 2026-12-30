@@ -1,0 +1,41 @@
+/* MSDN Founder Center — correctifs du tiroir et des superpositions mobiles. */
+input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.mobile-overlay,
+#mobile-overlay,
+.modal-backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+}
+.mobile-overlay,
+#mobile-overlay {
+  background: rgba(11, 31, 68, .62) !important;
+}
+@media (max-width: 700px) {
+  .mobile-overlay,
+  #mobile-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1101 !important;
+    opacity: 1 !important;
+  }
+  .sidebar {
+    position: fixed !important;
+    z-index: 1102 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    max-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backface-visibility: hidden;
+  }
+  .sidebar.open {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+  body.menu-open { overflow: hidden !important; }
+}

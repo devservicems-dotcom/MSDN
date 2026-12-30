@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { precheckTaskProof } from '../server/_ai-proof-review.js';
+const old=process.env.GEMINI_API_KEY;
+delete process.env.GEMINI_API_KEY;
+const result=await precheckTaskProof({task:{title:'Publier la vidéo demandée',instructions:'La vidéo doit montrer le produit.'},proof:'J’ai fait la tâche.',proofUrl:'https://example.com/proof.jpg'});
+assert.equal(result.decision,'review');
+assert.equal(result.confidence,0);
+if(old!==undefined)process.env.GEMINI_API_KEY=old;
+const source=fs.readFileSync(new URL('../server/task-submission.js',import.meta.url),'utf8');
+assert.match(source,/precheckTaskProof/);
+assert.match(source,/status: autoRejected \? "rejected" : "pending"/);
+assert.match(source,/gemini-precheck/);
+assert.match(source,/validation humaine requise|Pré-contrôle IA/i);
+const review=fs.readFileSync(new URL('../server/_ai-proof-review.js',import.meta.url),'utf8');
+assert.match(review,/confidence >= 0\.92/);
+assert.match(review,/return \{ decision: 'review'/);
+console.log('Test pré-contrôle des preuves OK : incertitude => Fondateur, refus uniquement à forte certitude, pas de crédit automatique.');

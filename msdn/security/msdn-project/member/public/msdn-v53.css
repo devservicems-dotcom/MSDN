@@ -1,0 +1,129 @@
+/* MS Digital Network V53 — original mobile dock, contextual creation sheets and refined card system */
+:root{
+  --msdn-ink:#0b1f44;--msdn-muted:#155eef;--msdn-blue:#155eef;--msdn-violet:#155eef;
+  --msdn-border:#f1f5fc;--msdn-canvas:#f1f5fc;--msdn-surface:#ffffff;
+  --msdn-card-shadow:0 10px 28px rgba(11, 31, 68, .065);
+}
+html{scroll-behavior:smooth;background:var(--msdn-canvas)}
+body{background:var(--msdn-canvas);color:var(--msdn-ink);font-family:'DM Sans','Manrope',system-ui,-apple-system,sans-serif}
+#app{min-height:100dvh}
+.app-shell{background:linear-gradient(180deg,#ffffff 0%,#f1f5fc 100%)}
+.mobile-head{background:rgba(255, 255, 255, .96)!important;border-bottom:1px solid #f1f5fc!important;box-shadow:0 5px 20px rgba(11, 31, 68, .035);backdrop-filter:blur(18px)}
+.mobile-head .brand img,.sidebar .brand img{border-radius:50%!important;box-shadow:0 5px 16px rgba(21, 94, 239, .14)}
+.mobile-head .brand b,.sidebar .brand b{color:#0b1f44}
+.mobile-head .brand small,.sidebar .brand small{letter-spacing:.34em;color:#b9d4f8}
+.mobile-head>button,.mobile-head .head-right>button:not(.bell){background:#f1f5fc!important;color:#155eef!important;border:1px solid #f1f5fc!important;border-radius:15px!important}
+.welcome{align-items:center;padding:2px 0 4px}
+.welcome .eyebrow{color:#155eef;letter-spacing:.16em}
+.welcome h1{font-weight:850;color:#0b1f44}
+.welcome .muted{color:#155eef}
+.main-inner{padding-bottom:calc(138px + env(safe-area-inset-bottom,0px))!important}
+.panel,.stat,.hm-hello,.hm-pass,.hm-pc,.hm-hero,.video-card,.ebook-card2,.social-card,.rowitem,.settings-card{border:1px solid var(--msdn-border)!important;border-radius:24px!important;box-shadow:var(--msdn-card-shadow)!important;background:#ffffff}
+.panel{padding:clamp(17px,3.5vw,27px)!important;margin-bottom:18px!important}
+.panel h2{font-size:clamp(20px,4.5vw,26px);font-weight:820;letter-spacing:-.04em}
+.panel p.muted{color:#155eef;line-height:1.65}
+.btn,.panel button,.form-grid button{border-radius:15px!important;font-weight:750}
+.btn.primary,.primary,.btn-primary{background:linear-gradient(135deg,#155eef,#155eef)!important;color:#ffffff!important;box-shadow:0 8px 20px rgba(21, 94, 239, .17)!important}
+.btn.outline,.outline{background:#ffffff!important;color:#0b1f44!important;border:1px solid #f1f5fc!important}
+input,select,textarea{border:1px solid #f1f5fc!important;border-radius:15px!important;background:#ffffff!important;color:#0b1f44!important;min-height:48px;max-width:100%;box-shadow:inset 0 1px 1px rgba(11, 31, 68, .025)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(21, 94, 239, .12)!important;border-color:#b9d4f8!important}
+.form-grid{gap:2px 15px!important}
+.form-grid label{gap:8px!important;color:#0b1f44!important;font-size:14px!important;font-weight:750!important}
+.form-grid input,.form-grid select,.form-grid textarea{padding:13px 14px!important;min-height:50px!important}
+.form-grid textarea{min-height:108px!important;resize:vertical}
+.form-note{line-height:1.5}
+.hm-hello{padding:15px 17px!important;margin:0 0 17px!important;display:flex;align-items:center;gap:12px}
+.hm-hello b{font-size:18px;color:#0b1f44}.hm-hello small{font-size:13px;color:#b9d4f8}
+.hm-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:230px!important;margin:0 0 16px!important;padding:clamp(23px,5vw,36px)!important;border:0!important;background:radial-gradient(circle at 88% 20%,rgba(255, 255, 255, .24),transparent 25%),linear-gradient(130deg,#155eef 0%,#155eef 62%,#155eef 100%)!important;color:#ffffff;box-shadow:0 18px 40px rgba(21, 94, 239, .2)!important}
+.hm-hero:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;border:1px solid #ffffff36;border-radius:50%;right:-78px;bottom:-102px;box-shadow:0 0 0 22px #ffffff0d,0 0 0 48px #ffffff08}
+.hm-hero h2,.hm-hero p{color:#ffffff!important}.hm-hero h2{font-size:clamp(26px,6vw,40px)!important;margin:0 0 8px!important}.hm-hero p{max-width:310px;font-size:clamp(14px,2.8vw,17px)!important;line-height:1.55!important;margin:0 0 18px!important;color:#f1f5fc!important}
+.hm-cta{border:0!important;border-radius:999px!important;background:#ffffff!important;color:#155eef!important;min-height:48px;padding:0 23px!important;font-weight:850!important;box-shadow:0 8px 22px #0b1f4424}
+.hm-hero-ic{font-size:clamp(48px,11vw,76px)!important;filter:drop-shadow(0 10px 12px #0b1f4426);animation:msdnArtFloat 5s ease-in-out infinite}
+.hm-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;margin:0 0 17px!important}
+.hm-c{position:relative;overflow:hidden;min-width:0;min-height:154px!important;padding:17px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;text-align:left;border-radius:23px!important;box-shadow:0 9px 22px rgba(11, 31, 68, .075)!important;transition:transform .18s ease,box-shadow .18s ease}
+.hm-c i{font-size:31px!important;line-height:1.2}.hm-c b{font-size:clamp(16px,3.8vw,20px)!important;font-weight:850!important;line-height:1.2}.hm-c small{font-size:12px!important;line-height:1.45;opacity:.92}
+.hm-b{background:linear-gradient(145deg,#f1f5fc,#f1f5fc)!important;border-color:#b9d4f8!important;color:#155eef!important}.hm-g{background:linear-gradient(145deg,#f1f5fc,#f1f5fc)!important;border-color:#b9d4f8!important;color:#0b1f44!important}.hm-o{background:linear-gradient(145deg,#f1f5fc,#f1f5fc)!important;border-color:#b9d4f8!important;color:#155eef!important}.hm-p{background:linear-gradient(145deg,#f1f5fc,#ffffff)!important;border-color:#b9d4f8!important;color:#155eef!important}
+.hm-mini{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:0 0 23px!important}
+.hm-m{min-width:0;min-height:91px!important;padding:10px 5px!important;border:1px solid #f1f5fc!important;border-radius:18px!important;background:#ffffff!important;box-shadow:0 7px 18px rgba(11, 31, 68, .05)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.hm-m i{font-size:25px!important;line-height:1.1}.hm-m span{font-size:clamp(10px,2.5vw,12px)!important;line-height:1.25;font-weight:800;color:#0b1f44;text-align:center;overflow-wrap:anywhere}
+.hm-pass-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.hm-pass-h b{font-size:23px;letter-spacing:-.04em}.hm-pass-g{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.hm-pc{min-height:133px!important;padding:17px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;text-align:left}.hm-pc b{font-size:17px!important}.hm-pc strong{font-size:23px!important;color:#155eef!important}.hm-pc small{color:#b9d4f8!important;font-size:12px!important;line-height:1.4}
+.ebook-library-grid{gap:13px!important}.ebook-card2 .ebook-cover{border-radius:0!important}.ebook-card2 .ebook-body{gap:10px!important}.ebook-card2 h3{letter-spacing:-.02em}.ebooks-heading{background:linear-gradient(140deg,#ffffff,#f1f5fc)!important}.ebook-submit-panel{background:linear-gradient(140deg,#ffffff,#f1f5fc 65%,#f1f5fc)!important}
+/* Five-position mobile dock matching the app's own navigation model. */
+.mobile-bottom-nav{display:none!important;position:fixed!important;left:50%!important;right:auto!important;bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;width:min(620px,calc(100vw - 28px))!important;min-height:72px!important;padding:7px 9px!important;gap:5px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 58px minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;border:1px solid rgba(241, 245, 252, .96)!important;border-radius:30px!important;background:rgba(255, 255, 255, .96)!important;box-shadow:0 12px 34px rgba(11, 31, 68, .15)!important;backdrop-filter:blur(20px) saturate(150%)!important;z-index:150!important}
+.mobile-bottom-nav>button{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:50px!important;padding:6px 2px!important;border:0!important;border-radius:18px!important;background:transparent!important;color:#b9d4f8!important;box-shadow:none!important;transform:none!important}
+.mobile-bottom-nav>button>span{font-size:24px!important;line-height:1!important;font-weight:500}.mobile-bottom-nav>button>small{max-width:100%;font-size:10px!important;line-height:1.1!important;font-weight:750!important;color:inherit!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobile-bottom-nav>button.active:not(.mobile-nav-create){background:#155eef!important;color:#ffffff!important;box-shadow:0 6px 16px rgba(21, 94, 239, .2)!important}.mobile-bottom-nav>button.active:not(.mobile-nav-create) small{color:#ffffff!important}
+.mobile-bottom-nav>.mobile-nav-create{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;justify-self:center;align-self:center;margin-top:-20px!important;border:3px solid #ffffff!important;border-radius:50%!important;background:linear-gradient(145deg,#155eef,#155eef)!important;color:#ffffff!important;box-shadow:0 10px 25px rgba(21, 94, 239, .38)!important}
+.mobile-bottom-nav>.mobile-nav-create span{font-size:37px!important;font-weight:400!important;line-height:1!important;color:#ffffff!important}
+.mobile-bottom-nav>.mobile-nav-create:active{transform:scale(.96)!important}
+.msdn-desktop-fab{position:fixed;right:28px;bottom:28px;z-index:150;display:flex;align-items:center;gap:9px;border:0;border-radius:999px;background:linear-gradient(135deg,#155eef,#155eef);color:#ffffff;padding:15px 22px;font:800 15px 'DM Sans',system-ui,sans-serif;box-shadow:0 12px 30px rgba(21, 94, 239, .26);cursor:pointer}
+.msdn-desktop-fab span{font-size:23px;line-height:1}.msdn-desktop-fab small{font-size:14px;color:#ffffff}
+/* Contextual creation sheet: real unique form nodes moved here, not copied. */
+.msdn-create-overlay{position:fixed;inset:0;z-index:5000;display:flex;align-items:flex-end;justify-content:center;padding:0;background:rgba(11, 31, 68, .48);backdrop-filter:blur(9px);animation:msdnOverlayIn .18s ease-out both}
+.msdn-create-sheet{display:flex;flex-direction:column;width:min(760px,100%);max-height:min(92dvh,940px);padding:0;background:#ffffff;border:1px solid #f1f5fc;border-radius:30px 30px 0 0;overflow:hidden;box-shadow:0 -16px 60px rgba(11, 31, 68, .22);animation:msdnSheetUp .24s cubic-bezier(.2,.8,.2,1) both}
+.msdn-sheet-handle{flex:0 0 auto;width:42px;height:5px;border-radius:999px;background:#b9d4f8;margin:10px auto 2px}
+.msdn-create-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:14px 20px 16px;background:linear-gradient(120deg,#ffffff,#f1f5fc);border-bottom:1px solid #f1f5fc}
+.msdn-create-heading small{display:block;margin-bottom:5px;color:#155eef;letter-spacing:.13em;font-size:10px;font-weight:900}
+.msdn-create-heading h2{margin:0 0 6px;font-size:22px;font-weight:850;letter-spacing:-.04em;color:#0b1f44;line-height:1.22}
+.msdn-create-heading p{margin:0;max-width:550px;color:#b9d4f8;font-size:13px;line-height:1.5}
+.msdn-create-close{width:42px;height:42px;min-width:42px;min-height:42px;border:1px solid #f1f5fc;border-radius:50%;background:#ffffff;color:#0b1f44;font-size:27px;line-height:1;box-shadow:0 3px 8px #0b1f440a}
+.msdn-create-modal-body{overflow:auto;overscroll-behavior:contain;padding:14px 15px calc(24px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.msdn-create-modal-body>.panel,.msdn-create-modal-body>section.panel{width:100%;margin:0!important;padding:20px!important;border-radius:22px!important;box-shadow:0 8px 24px rgba(11, 31, 68, .06)!important}
+.msdn-create-modal-body .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px!important}
+.msdn-create-modal-body .form-grid .field.full,.msdn-create-modal-body .form-grid label[style*="grid-column:1/-1"],.msdn-create-modal-body .form-grid textarea,.msdn-create-modal-body .form-grid button[type=submit],.msdn-create-modal-body .form-grid .pay-tiles,.msdn-create-modal-body .form-grid .hint{grid-column:1/-1}
+.msdn-create-modal-body .form-grid button[type=submit]{width:100%;min-height:52px!important;margin-top:4px}
+.msdn-create-modal-body .form-grid .form-note{grid-column:1/-1}
+.msdn-quick-actions{display:grid;gap:10px;padding:5px 18px 22px}
+.msdn-quick-action{display:grid;grid-template-columns:48px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:13px;border:1px solid #f1f5fc;border-radius:19px;background:#ffffff;text-align:left;color:#0b1f44;box-shadow:0 5px 15px rgba(11, 31, 68, .045)}
+.msdn-quick-action>span{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f1f5fc,#f1f5fc);font-size:25px}
+.msdn-quick-action i{display:flex;flex-direction:column;gap:4px;min-width:0;font-style:normal}.msdn-quick-action b{font-size:15px}.msdn-quick-action small{font-size:12px;line-height:1.4;color:#b9d4f8}.msdn-quick-action em{font-size:25px;color:#b9d4f8;font-style:normal}
+#msdnCreateTemplates[hidden]{display:none!important}
+#msdnLang{left:12px!important;right:auto!important;bottom:calc(95px + env(safe-area-inset-bottom,0px))!important;z-index:120!important}
+#msdnLang .menu{left:0!important;right:auto!important;bottom:calc(100% + 8px)!important}
+#msdnLang>button.main{min-height:44px;padding:10px 14px;border-radius:999px;box-shadow:0 5px 18px rgba(11, 31, 68, .13);border-color:#f1f5fc}
+#pageContent{min-width:0}
+#pageContent .panel,#pageContent .hm-hero,#pageContent .hm-grid,#pageContent .hm-mini,#pageContent .hm-pass{scroll-margin-top:90px;scroll-margin-bottom:136px}
+@keyframes msdnOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes msdnSheetUp{from{transform:translateY(24px);opacity:.7}to{transform:translateY(0);opacity:1}}
+@keyframes msdnArtFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@media(max-width:650px){
+ .mobile-bottom-nav{display:grid!important}
+ .msdn-desktop-fab{display:none!important}
+ .main-inner{padding:18px 14px calc(142px + env(safe-area-inset-bottom,0px))!important}
+ .welcome{margin-bottom:15px!important}
+ .welcome h1{font-size:25px!important}
+ .hm-hero{min-height:216px!important}
+ .hm-c{min-height:150px!important}
+ .hm-m{min-height:84px!important}
+ .hm-pc{min-height:125px!important}
+ .msdn-create-overlay{padding-top:max(20px,env(safe-area-inset-top,0px))}
+ .msdn-create-sheet{max-height:calc(94dvh - env(safe-area-inset-top,0px));border-radius:29px 29px 0 0}
+ .msdn-create-heading{padding:12px 15px 14px}
+ .msdn-create-heading h2{font-size:20px}
+ .msdn-create-modal-body{padding:12px 11px calc(22px + env(safe-area-inset-bottom,0px))}
+ .msdn-create-modal-body>.panel,.msdn-create-modal-body>section.panel{padding:17px!important}
+ .msdn-create-modal-body .form-grid{grid-template-columns:1fr}
+ .msdn-create-modal-body .form-grid>*{grid-column:1/-1!important}
+ .msdn-quick-actions{padding:4px 13px calc(20px + env(safe-area-inset-bottom,0px))}
+ #msdnLang{left:9px!important;bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+ .main-inner>.welcome .welcome-right{gap:5px}
+}
+@media(min-width:651px){
+ .mobile-bottom-nav{display:none!important}
+ .msdn-create-overlay{align-items:center;padding:24px}
+ .msdn-create-sheet{border-radius:28px;max-height:calc(100dvh - 48px)}
+ .msdn-sheet-handle{display:none}
+ .msdn-create-heading{padding:22px 24px 19px}
+ .msdn-create-modal-body{padding:20px 24px 24px}
+ .msdn-quick-actions{padding:8px 24px 24px}
+}
+@media(prefers-reduced-motion:reduce){.hm-hero-ic,.msdn-create-overlay,.msdn-create-sheet{animation:none!important}.hm-c,.hm-m,.hm-hero{transition:none!important}}
+
+/* Founder space also uses the MSDN design system; admin actions retain their permissions. */
+.admin-shell{background:linear-gradient(180deg,#ffffff,#f1f5fc)!important}.admin-shell .panel{border:1px solid #f1f5fc!important;border-radius:22px!important;box-shadow:0 10px 28px rgba(11, 31, 68, .065)!important;background:#ffffff!important}.admin-shell .primary{background:linear-gradient(135deg,#155eef,#155eef)!important;color:#ffffff!important;border:0!important;border-radius:14px!important;min-height:46px;box-shadow:0 8px 20px rgba(21, 94, 239, .16)!important}.admin-shell .secondary{border:1px solid #f1f5fc!important;border-radius:12px!important;background:#ffffff!important;color:#0b1f44!important;padding:9px 13px!important;font-weight:750!important}.admin-shell #applicationForm{margin-top:18px}.admin-shell #applicationForm>label{min-width:0}.admin-shell #applicationForm input,.admin-shell #applicationForm select,.admin-shell #applicationForm textarea{width:100%;min-width:0}
+
+/* MSDN 2026 — accessibilité des actions et liens d’applications */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(21, 94, 239, .48);outline-offset:2px}
+.download,.primary,.navbtn{background:linear-gradient(135deg,#155eef,#155eef);color:#ffffff;box-shadow:0 8px 20px rgba(21, 94, 239, .18)}
+.download:hover,.primary:hover,.navbtn:hover{filter:saturate(1.15);transform:translateY(-1px)}

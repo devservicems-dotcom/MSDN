@@ -1,0 +1,9 @@
+name = "msdn-founder-mcp"
+main = "src/index.js"
+compatibility_date = "2026-11-11"
+keep_vars = true
+
+[vars]
+MSDN_STORAGE_API_URL = "https://storage.msdigitalnetwork.site"
+FOUNDER_API_BASE_URL = "https://msdn-fondateur.msdigitalnetwork.workers.dev"
+MEMBER_API_BASE_URL = "https://msdn-membres.msdigitalnetwork.workers.dev"

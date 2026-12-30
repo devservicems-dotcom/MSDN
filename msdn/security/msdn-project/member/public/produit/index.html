@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script>(()=>{let mode="light";try{const saved=localStorage.getItem("msdn-theme");if(saved==="dark"||saved==="light")mode=saved;}catch{}document.documentElement.dataset.msdnTheme=mode;document.documentElement.dataset.theme=mode;})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Produit · MS Digital Network</title>
+  <meta name="description" content="Consulte le produit, ses moyens de paiement et les modalités de livraison sur MS Digital Network.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="/favicon-64.png?v=20261209-opt2">
+  <style>
+    :root{--ink:#0b1b3a;--muted:#5c687a;--brand:#155eef;--line:#d7e5fb;--bg:#f4f8ff;--green:#16a34a}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 85% 0,#F1F5FC 0,transparent 32%),linear-gradient(180deg,#F1F5FC,#F1F5FC);color:var(--ink);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+    header{background:linear-gradient(110deg,#0B1F44,#0B1F44);color:#FFFFFF;padding:13px 18px;display:flex;align-items:center;gap:11px;box-shadow:0 8px 26px #0B1F442b}
+    header img{width:38px;height:38px;flex:0 0 38px;object-fit:cover;border-radius:11px;background:#FFFFFF;padding:0}
+    .brand{display:grid;gap:2px}.brand b{font-size:13px;letter-spacing:.11em}.brand small{font-size:10px;letter-spacing:.08em;color:#F1F5FC}
+
+    main{max-width:520px;margin:0 auto;padding:16px}
+    .card{position:relative;background:#FFFFFF;border:1px solid #F1F5FC;border-radius:24px;overflow:hidden;box-shadow:0 18px 48px #0B1F441a}
+    .provider-tag{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 11px;border-radius:999px;background:#F1F5FC;color:#155EEF;font-size:11px;font-weight:800}
+    .seller-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:14px}.seller-line .seller{margin:0}.verified-tag{display:inline-grid;place-items:center;width:23px;height:23px;flex:0 0 23px;padding:0;border-radius:50%;background:linear-gradient(135deg,#b77909,#f4c542 52%,#ffe08a);color:#4b2e00;font-size:0;font-weight:800;line-height:1;box-shadow:0 2px 8px rgba(183,121,9,.28)}.verified-tag:before{content:"✓";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#fff8dc;color:#8a5a00;font-size:11px;font-weight:900}
+    .actions .seller{margin:0;background:#F1F5FC;border-radius:12px;padding:11px}
+    .buy{box-shadow:0 8px 18px #155EEF2a}
+    .wa{box-shadow:0 8px 18px #155EEF2a}
+    .share{border-color:#B9D4F8}
+
+    .img{display:block;width:100%;height:auto;max-width:100%;max-height:none;aspect-ratio:auto;object-fit:contain;background:#F1F5FC}
+    .img.hidden{display:none}
+    .body{padding:18px}
+    .cat{display:inline-block;font-size:11px;font-weight:800;color:var(--brand);background:#F1F5FC;border-radius:50px;padding:4px 10px;text-transform:uppercase}
+    h1{font-size:22px;line-height:1.25;margin:10px 0 6px;overflow-wrap:anywhere}
+    .price{font-size:26px;font-weight:900;color:var(--green);margin:6px 0 12px}
+    .desc{color:var(--muted);line-height:1.6;white-space:pre-line;font-size:15px}
+    .seller{margin-top:14px;font-size:14px;color:var(--muted)}
+    .actions{display:grid;gap:10px;margin-top:18px}
+    a.btn,button.btn{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:14px 16px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+    .wa{background:#155EEF;color:#FFFFFF}
+    .buy{background:var(--brand);color:#FFFFFF}
+    .share{background:#FFFFFF;color:var(--brand);border-color:var(--line)}
+    .state{text-align:center;padding:40px 16px;color:var(--muted)}
+    .pay{display:grid;gap:12px;margin-top:16px}
+    .pay label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+    .pay input,.pay select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#FFFFFF;color:var(--ink)}
+    .pay .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .pay .card-fields{display:grid;gap:10px;padding:13px;border:1px solid var(--line);border-radius:15px;background:#F8FBFF}
+    .pay .card-fields[hidden],.card-portal[hidden]{display:none!important}
+    .pay .card-fields .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .privacy-note{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+    .card-portal{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .card-portal iframe{width:100%;min-height:520px;border:0;border-radius:10px;background:#f4f8ff}
+    .card-portal a{display:block;margin-top:10px;text-align:center;color:var(--brand);font-weight:700}
+    .account-cta{background:#fff;color:var(--brand);border-color:var(--line)}
+    .msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#F1F5FC;color:var(--ink);font-size:14px;line-height:1.5}
+    .msg.err{background:#F1F5FC;color:#0B1F44}
+    .done{margin-top:12px;display:grid;gap:8px}
+    .hidden{display:none}
+    footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
+  </style>
+<link rel="stylesheet" href="/site-wide-quality-v76.css?v=20261124-v76-global">
+
+<script src="/safe-ui-messages.js" defer></script>
+<link rel="stylesheet" href="/public-info-v148.css?v=20261129-148"><meta property="og:title" content="Produit — MS Digital Network"><meta property="og:description" content="Produit MSDN, moyens de paiement proposés et informations de livraison."><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="/msdn-modern-2027.css?v=20261209d">
+<link rel="stylesheet" href="/msdn-refonte-2027b.css?v=20261206">
+<link rel="stylesheet" href="/msdn-v2-system.css?v=20261209d"><link rel="stylesheet" href="/msdn-ui-final-20261222.css?v=20261222-final">
+<link rel="stylesheet" href="/msdn-finalisation-20261222.css?v=1">
+</head>
+<body>
+  <header><img src="/logo-msdn.png" width="38" height="38" alt="Logo MS Digital Network" onerror="this.onerror=null;this.src='/favicon-64.png?v=20261209-opt2'" decoding="async"><span class="brand"><b>MS DIGITAL NETWORK</b><small>BOUTIQUE NUMÉRIQUE OFFICIELLE</small></span></header>
+  <main>
+    <div id="state" class="state">Chargement du produit…</div>
+    <article id="product" class="card hidden">
+      <img id="pImg" class="img hidden" alt="" decoding="async" loading="lazy">
+      <div class="body">
+        <span id="pCat" class="cat hidden"></span>
+        <h1 id="pTitle"></h1>
+        <span id="pProvider" class="provider-tag hidden"></span>
+        <div id="pPrice" class="price"></div>
+        <p id="pDesc" class="desc"></p>
+        <div class="seller-line"><p id="pSeller" class="seller"></p><span id="pVerified" class="verified-tag hidden" aria-label="Badge vérifié MSDN" title="Badge vérifié MSDN"></span></div>
+        <div id="pFree" class="actions hidden">
+          <a id="pFreeFile" class="btn buy" target="_blank" rel="noopener noreferrer" download>⬇️ Télécharger l’e-book gratuit</a>
+        </div>
+        <div id="pShopPurchase" class="actions hidden">
+          <a id="pShopBuy" class="btn buy" href="https://msdigitalnetwork.site/shop/">🛒 Acheter sur MS CHOP</a>
+          <p class="privacy-note">Le panier, la commande et le paiement sont gérés sur MS CHOP.</p>
+        </div>
+        <div id="pChariow" class="actions hidden">
+          <form id="pChariowForm" class="pay" autocomplete="on">
+            <p class="seller">Paiement sécurisé sur la boutique Chariow du vendeur. Renseigne tes coordonnées pour continuer.</p>
+            <label>Prénom<input id="cFirst" name="given-name" required maxlength="50" autocomplete="given-name"></label>
+            <label>Nom<input id="cLast" name="family-name" required maxlength="50" autocomplete="family-name"></label>
+            <label>E-mail<input id="cEmail" name="email" type="email" required maxlength="255" autocomplete="email"></label>
+            <label>Pays<select id="cCountry" name="country" required><option value="NE" selected>Niger (+227)</option><option value="BJ">Bénin</option><option value="BF">Burkina Faso</option><option value="CI">Côte d’Ivoire</option><option value="CM">Cameroun</option><option value="TG">Togo</option><option value="SN">Sénégal</option><option value="GH">Ghana</option><option value="NG">Nigeria</option><option value="FR">France</option><option value="US">États-Unis</option></select></label>
+            <label>Téléphone (sans indicatif)<input id="cPhone" name="tel-national" type="tel" required inputmode="tel" maxlength="20" autocomplete="tel-national"></label>
+            <button id="pChariowPay" class="btn buy" type="submit">Continuer vers le paiement Chariow</button>
+            <p id="pChariowMsg" class="msg hidden" role="status" aria-live="polite"></p>
+            <div id="pChariowFiles" class="done hidden"></div>
+          </form>
+          <a id="pChariowLink" class="btn buy hidden" target="_blank" rel="noopener noreferrer">Ouvrir la boutique Chariow ↗</a>
+          <p class="seller">Le règlement et la livraison sont gérés par Chariow selon la configuration du vendeur.</p>
+        </div>
+        <form id="pForm" class="pay hidden" autocomplete="on">
+          <p class="seller"><strong>Achat direct sur MS Digital Network.</strong> Renseigne tes coordonnées, choisis le prestataire et termine le paiement sur sa page sécurisée.</p>
+          <div class="grid2">
+            <label>Prénom<input id="fFirst" name="given-name" required maxlength="60" autocomplete="given-name"></label>
+            <label>Nom<input id="fLast" name="family-name" required maxlength="60" autocomplete="family-name"></label>
+          </div>
+          <label>E-mail pour le reçu<input id="fEmail" name="email" type="email" required maxlength="254" autocomplete="email"></label>
+          <label>Téléphone (+227)<input id="fPhone" name="phone" type="tel" required inputmode="tel" placeholder="+227XXXXXXXX" autocomplete="tel"></label>
+          <label>Moyen de paiement
+            <select id="fMethod" name="method" required>
+              <option value="moneyfusion" selected>Mobile Money · paiement sécurisé</option>
+            </select>
+          </label>
+          <div id="fCardFields" class="card-fields" hidden>
+            <label>Numéro de carte<input id="fCardNumber" name="cc-number" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456"></label>
+            <div class="grid2">
+              <label>Date d’expiration<input id="fCardExpiry" name="cc-exp" inputmode="numeric" autocomplete="cc-exp" maxlength="7" placeholder="MM/AA"></label>
+              <label>CVV<input id="fCardCvv" name="cc-csc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" type="password" placeholder="123"></label>
+            </div>
+            <p class="privacy-note">Les informations de carte sont transmises à KomiPay pour le paiement 3-D Secure. MS Digital Network ne conserve jamais le numéro complet, la date d’expiration ni le CVV. Ne communique jamais ton code PIN ni ton OTP.</p>
+          </div>
+          <p id="fMethodHelp" class="privacy-note">Tu choisis ton opérateur Mobile Money sur la page de paiement sécurisée.</p>
+          <button id="pPay" class="btn buy" type="submit">🔒 Payer par Mobile Money</button>
+        </form>
+        <p id="pMsg" class="msg hidden" role="status" aria-live="polite"></p>
+        <div id="pCardPortal" class="card-portal" hidden>
+          <strong>Authentification bancaire KomiPay</strong>
+          <p class="privacy-note">Termine l’étape 3-D Secure dans le portail bancaire ci-dessous. Ne ferme pas cette page avant le retour de vérification MSDN.</p>
+          <iframe id="pCardPortalFrame" title="Authentification 3-D Secure KomiPay" allow="payment *"></iframe>
+          <a id="pCardPortalFallback" href="#" target="_blank" rel="noopener noreferrer">Ouvrir le portail sécurisé dans un nouvel onglet</a>
+        </div>
+        <a id="pSignup" class="btn account-cta hidden" href="/utilisateur/?mode=signup">Créer mon compte MS Digital Network</a>
+        <div id="pDone" class="done hidden">
+          <a id="pFile" class="btn buy hidden" target="_blank" rel="noopener noreferrer">⬇️ Télécharger mon e-book / fichier</a>
+          <p id="pNoFile" class="muted small hidden">Ton paiement est confirmé. Le vendeur te contactera pour la livraison.</p>
+        </div>
+        <div class="actions">
+          <a id="pWa" class="btn wa hidden" target="_blank" rel="noopener noreferrer">💬 Contacter le vendeur sur WhatsApp</a>
+          <button id="pShare" class="btn share" type="button">🔗 Partager ce produit</button>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer>© MS Digital Network · Paiement sécurisé par le prestataire indiqué sur la fiche. Ne partage jamais ton code PIN ni tes codes de validation.<nav class="public-info-nav" aria-label="Informations MSDN"><a href="/">Accueil</a><a href="/about.html">À propos</a><a href="/terms.html">CGU</a><a href="/privacy.html">Confidentialité</a><a href="/legal.html">Mentions légales</a><a href="/help.html">Aide</a></nav></footer>
+  <script src="/produit/product.js?v=20261129-pay-buttons-v144"></script>
+</body>
+</html>

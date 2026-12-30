@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html = fs.readFileSync('public/index.html', 'utf8');
+assert.match(html, /Les statistiques de comptes et d’abonnements ne sont pas publiées ici/);
+assert.match(html, /Barème Diffuseur\s*:[\s\S]*?1,5 FCFA par vue validée \(Starter\)[\s\S]*?3 FCFA \(VIP\)[\s\S]*?4 FCFA \(Partenaire\)/i);
+assert.match(html, /aucun gain n’est garanti/i);
+assert.match(html, /2 000 FCFA.*deuxième boutique|2 000 FCFA/);
+assert.match(html, /renouvellement est de 4 000 FCFA pour 30 jours/);
+assert.doesNotMatch(html, /5\s*000\s*FCFA/, 'ne pas inventer un prix Pass VIP non confirmé dans le dossier');
+assert.match(html, /chaque campagne conserve son budget, sa durée et ses conditions propres/);
+assert.match(html, /chaque campagne conserve son budget, sa durée et ses conditions propres/);
+assert.match(html, /@media\(max-width:560px\)[\s\S]*\.features,\.plans,\.steps,\.member-stat-grid\{grid-template-columns:minmax\(0,1fr\)!important\}/);
+console.log('Public MSDN: données non vérifiables retirées, prix/barèmes renvoyés vers les conditions réelles, responsive mobile à une colonne : OK');

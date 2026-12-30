@@ -1,0 +1,5 @@
+allowBuilds:
+  '@firebase/util': true
+  protobufjs: true
+minimumReleaseAgeExclude:
+  - '@lovable.dev/ai-gateway@0.2.1'

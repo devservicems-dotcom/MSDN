@@ -1,0 +1,15 @@
+/* MSDN Fondateur — pages d'information et portail de redirection. */
+:root { color-scheme: light; --fp-bg:#f3f7ff; --fp-surface:#fff; --fp-ink:#102a56; --fp-muted:#496487; --fp-line:#b9cbe5; }
+:root[data-theme="dark"] { color-scheme:dark; --fp-bg:#081a38; --fp-surface:#10294f; --fp-ink:#f4f8ff; --fp-muted:#c5d9f6; --fp-line:#6288bb; }
+*,*::before,*::after{box-sizing:border-box}
+html{min-width:320px;scroll-behavior:smooth}
+body{max-width:100%;overflow-x:clip;line-height:1.65;color:var(--fp-ink)!important;background:var(--fp-bg)!important}
+:where(h1,h2,h3,h4){line-height:1.25;text-wrap:balance;overflow-wrap:break-word}
+:where(p,li,dd,dt,small,blockquote){overflow-wrap:anywhere;line-height:1.65}
+:where(main,section,article,nav,footer,.note){min-width:0;max-width:100%}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #5b9bff!important;outline-offset:3px!important}
+:root[data-theme="dark"] :where(.note,main,article,section){background-color:var(--fp-surface)!important;color:var(--fp-ink)!important;border-color:var(--fp-line)!important}
+:root[data-theme="dark"] :where(p,li,small){color:var(--fp-muted)}
+:root[data-theme="dark"] a{color:#9bc5ff}
+@media(max-width:560px){body{padding:16px!important}h1{font-size:clamp(25px,7vw,34px)}:where(.note,main){padding:18px!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

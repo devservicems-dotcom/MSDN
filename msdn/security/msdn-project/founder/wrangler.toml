@@ -1,0 +1,46 @@
+name = "msdn-fondateur"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+keep_vars = true
+routes = [{ pattern = "msdigitalnetwork.site/fondateur*", zone_name = "msdigitalnetwork.site" }]
+workers_dev = true
+preview_urls = true
+
+[vars]
+MSDN_STORAGE_API_URL = "https://storage.msdigitalnetwork.site"
+MSDN_MEMBER_URL = "https://msdn-membres.msdigitalnetwork.workers.dev"
+MSDN_SHOP_URL = "https://msdigitalnetwork.site/shop/"
+MSDN_DELIVERY_URL = "https://msdigitalnetwork.site"
+
+[[r2_buckets]]
+binding = "MSDN_VCF_BUCKET"
+bucket_name = "msdn-vcf-storage"
+
+# Liaison vers le Worker Membres : requête OAuth Gmail sans passer par workers.dev (même compte).
+[[services]]
+binding = "MEMBER"
+service = "msdn-membres"
+environment = "production"
+
+# Déclenche le moteur D1 du Worker Growth depuis le Cron Fondateur déjà actif.
+[[services]]
+binding = "GROWTH"
+service = "msdn-ai-growth"
+environment = "production"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/*"]
+
+[triggers]
+# Règlement automatique des gains cofondateurs : chaque jour à 03:00 UTC.
+# 07:00 UTC : briefing du CEO IA (08 h à Niamey), envoyé seulement si le Fondateur l'a activé.
+crons = ["*/5 * * * *", "0 * * * *", "17 * * * *", "0 3 * * *", "0 7 * * *"]
+
+# MSDN Growth Engine — même base D1 que le Worker Membres
+[[d1_databases]]
+binding = "GROWTH_DB"
+database_name = "msdn-growth-engine"
+database_id = "974c3473-41d5-497f-9b2a-7c538bcf65d7"

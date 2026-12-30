@@ -1,0 +1,35 @@
+/* MSDN Public V75 — cohérence de la page d'accueil dans les deux thèmes. */
+:root[data-msdn-theme="light"]{
+  color-scheme:light;
+  --msdn-home-v75-page:#f3f7ff;--msdn-home-v75-surface:#fff;--msdn-home-v75-soft:#eaf2ff;
+  --msdn-home-v75-ink:#102a56;--msdn-home-v75-muted:#496487;--msdn-home-v75-line:#b9cbe5;
+}
+:root[data-msdn-theme="dark"]{
+  color-scheme:dark;
+  --msdn-home-v75-page:#081a38;--msdn-home-v75-surface:#10294f;--msdn-home-v75-soft:#173968;
+  --msdn-home-v75-ink:#f4f8ff;--msdn-home-v75-muted:#c5d9f6;--msdn-home-v75-line:#6288bb;
+}
+html[data-msdn-theme] body{background:var(--msdn-home-v75-page)!important;color:var(--msdn-home-v75-ink)!important}
+html[data-msdn-theme] .top{background:var(--msdn-home-v75-surface)!important;color:var(--msdn-home-v75-ink)!important;border-color:var(--msdn-home-v75-line)!important}
+html[data-msdn-theme] .top nav a:not(.navbtn),html[data-msdn-theme] .brand b{color:var(--msdn-home-v75-ink)!important}
+html[data-msdn-theme] .brand small,html[data-msdn-theme] .hero p,html[data-msdn-theme] .section p,html[data-msdn-theme] .fine,html[data-msdn-theme] .project-card p{color:var(--msdn-home-v75-muted)!important}
+html[data-msdn-theme] .hero{background:linear-gradient(135deg,var(--msdn-home-v75-soft),var(--msdn-home-v75-page) 75%)!important;color:var(--msdn-home-v75-ink)!important}
+html[data-msdn-theme] .hero h1,html[data-msdn-theme] .section h2,html[data-msdn-theme] .features article,html[data-msdn-theme] .tile h3,html[data-msdn-theme] .plan h3,html[data-msdn-theme] .project-card h3{color:var(--msdn-home-v75-ink)!important}
+html[data-msdn-theme] .hero h1 em,html[data-msdn-theme] .eyebrow,html[data-msdn-theme] .member-stat-card strong,html[data-msdn-theme] .project-card a{color:var(--msdn-home-v75-ink)!important}
+html[data-msdn-theme] .section{background:var(--msdn-home-v75-page)!important;color:var(--msdn-home-v75-ink)!important}
+html[data-msdn-theme] .section.tinted,html[data-msdn-theme] .community-stats{background:var(--msdn-home-v75-soft)!important}
+html[data-msdn-theme] .features article,html[data-msdn-theme] .tile,html[data-msdn-theme] .plan,html[data-msdn-theme] .supportbox,html[data-msdn-theme] .member-stat-card,html[data-msdn-theme] .project-card{background:var(--msdn-home-v75-surface)!important;color:var(--msdn-home-v75-ink)!important;border:1px solid var(--msdn-home-v75-line)!important}
+html[data-msdn-theme] .features article p,html[data-msdn-theme] .tile p,html[data-msdn-theme] .plan p,html[data-msdn-theme] .supportbox p{color:var(--msdn-home-v75-muted)!important}
+html[data-msdn-theme] .secondary{background:var(--msdn-home-v75-surface)!important;color:var(--msdn-home-v75-ink)!important;border:1px solid var(--msdn-home-v75-line)!important}
+html[data-msdn-theme] .navbtn,html[data-msdn-theme] .primary,html[data-msdn-theme] .plan a{background:linear-gradient(135deg,#2168f5,#1049bd)!important;color:#fff!important;border-color:#155eef!important}
+html[data-msdn-theme] .hamb{color:var(--msdn-home-v75-ink)!important}
+html[data-msdn-theme] footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#071a38!important;color:#f4f8ff!important;border-color:#41699f!important}
+html[data-msdn-theme] footer small{color:#c5d9f6!important}
+html[data-msdn-theme] .project-card{min-width:0;overflow-wrap:anywhere}
+html[data-msdn-theme] :focus-visible{outline:3px solid #8ebaff!important;outline-offset:3px!important}
+@media(max-width:800px){html[data-msdn-theme] .top nav{background:var(--msdn-home-v75-surface)!important;border-color:var(--msdn-home-v75-line)!important}}
+@media(max-width:560px){html[data-msdn-theme] .top{flex-wrap:wrap;gap:8px}html[data-msdn-theme] .top nav.open{max-height:calc(100dvh - 72px);overflow-y:auto}html[data-msdn-theme] footer{justify-content:center;text-align:center}}
+html[data-msdn-theme="light"] .hero h1 em{color:#155eef!important}
+html[data-msdn-theme="dark"] .hero h1 em{color:#8ebaff!important}
+html[data-msdn-theme="light"] .eyebrow{color:#155eef!important}
+html[data-msdn-theme="dark"] .eyebrow{color:#9bc5ff!important}

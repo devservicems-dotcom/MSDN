@@ -1,0 +1,54 @@
+/* MSDN Founder Center V120 — mobile topbar controls aligned right */
+@media (max-width: 850px) {
+  html body #app #workspace .main-area > .topbar {
+    width: 100% !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #app #workspace .topbar-left {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+
+  html body #app #workspace .topbar-actions {
+    width: 100% !important;
+    max-width: none !important;
+    align-self: stretch !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Le compteur reste à gauche; les trois contrôles restent groupés à droite. */
+  html body #app #workspace .topbar-actions > #pending-badge:not([hidden]) {
+    margin-right: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  html body #app #workspace .topbar-actions > #theme-toggle,
+  html body #app #workspace .topbar-actions > #refresh-button,
+  html body #app #workspace .topbar-actions > .user-menu {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+  }
+
+  html body #app #workspace .topbar-actions > .user-menu > #user-menu-button {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+}

@@ -1,0 +1,11 @@
+// Liaison Telegram par code à usage unique. Le Bot Token reste dans Cloudflare.
+import { initializeApp, getApps, cert } from 'firebase-admin/app';
+import { getDatabase } from './_cloudflare-database.js';
+const ROOT='msdn/v3';
+function app(){if(getApps().length)return getApps()[0];const raw=String(process.env.FIREBASE_SERVICE_ACCOUNT_JSON||''),databaseURL=String(process.env.FIREBASE_DATABASE_URL||'');if(!raw||!databaseURL)throw new Error('Firebase non configuré');return initializeApp({credential:cert(JSON.parse(raw)),databaseURL})}
+function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}})}
+export default async function handler(req){
+ if(req.method!=='POST')return json({ok:false},405);
+ const secret=String(process.env.TELEGRAM_WEBHOOK_SECRET||'').trim(),provided=String(req.headers.get('x-telegram-bot-api-secret-token')||'');if(!secret||provided!==secret)return json({ok:false},403);
+ try{const update=await req.json(),message=update?.message||update?.edited_message,text=String(message?.text||''),chatId=message?.chat?.id;if(!chatId||!text.startsWith('/start '))return json({ok:true,ignored:true});const code=text.slice(7).trim();if(!/^[A-F0-9]{12,32}$/.test(code))return json({ok:true,ignored:true});const db=getDatabase(app()),ref=db.ref(`${ROOT}/telegramLinkCodes/${code}`),snap=await ref.get(),row=snap.val();if(!row||Number(row.expiresAt)<Date.now())return json({ok:true,expired:true});await db.ref(`${ROOT}/users/${row.uid}/telegramLink`).set({chatId:String(chatId),linkedAt:Date.now(),username:String(message?.from?.username||'').slice(0,80)});await ref.remove();const token=String(process.env.TELEGRAM_BOT_TOKEN||'');if(token)await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({chat_id:chatId,text:'✅ Ton compte Telegram est maintenant lié à MS Digital Network. Tu recevras ici les notifications activées.'})}).catch(()=>{});return json({ok:true,linked:true})}catch(error){console.error('telegram webhook',String(error?.message||error).slice(0,120));return json({ok:false},500)}
+}

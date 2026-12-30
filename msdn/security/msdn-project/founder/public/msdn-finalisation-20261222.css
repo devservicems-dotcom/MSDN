@@ -1,0 +1,43 @@
+/* MS DIGITAL NETWORK — couche de finalisation du 22/12/2026.
+   Identité commune : bleu nuit, bleu MSDN, accents dorés sobres. Zones sûres des téléphones, états, accessibilité.
+   Chargée en dernier sur toutes les pages du Centre Fondateur. */
+:root{--msdn-night:#0B1F44;--msdn-night-deep:#071631;--msdn-night-soft:#12306B;--msdn-blue:#155EEF;--msdn-blue-soft:#EAF1FF;--msdn-gold:#FFB703;--msdn-gold-soft:#FFE08A;--msdn-gold-ink:#3D2A00;--msdn-line:#D9E4F2;--msdn-safe-b:env(safe-area-inset-bottom,0px);--msdn-safe-t:env(safe-area-inset-top,0px);--msdn-nav-h:76px}
+html{-webkit-text-size-adjust:100%}
+:focus-visible{outline:3px solid var(--msdn-gold)!important;outline-offset:2px!important}
+img,video{height:auto}
+
+/* ---------- États communs : chargement, vide, erreur, succès, hors connexion ---------- */
+.msdn-state{display:grid;justify-items:center;gap:8px;padding:28px 18px;border:1px dashed var(--msdn-line);border-radius:18px;background:#F7FAFF;color:var(--msdn-night);text-align:center}
+.msdn-state b{font-size:16px}.msdn-state small{color:#51627D;max-width:46ch;line-height:1.5}
+.msdn-state[data-state=error]{border-color:#F3B4B4;background:#FFF5F5}.msdn-state[data-state=success]{border-color:#A7E3C0;background:#F1FBF5}
+.msdn-state[data-state=loading]::before{content:"";width:28px;height:28px;border-radius:50%;border:3px solid var(--msdn-blue-soft);border-top-color:var(--msdn-blue);animation:msdn-spin .8s linear infinite}
+@keyframes msdn-spin{to{transform:rotate(360deg)}}
+.msdn-offline-bar{position:fixed;left:12px;right:12px;top:calc(8px + var(--msdn-safe-t));z-index:2147483600;padding:10px 14px;border-radius:14px;background:var(--msdn-night);color:#fff;border:1px solid var(--msdn-gold);font:600 13.5px/1.4 Manrope,system-ui,sans-serif;text-align:center;box-shadow:0 14px 34px rgba(7,22,49,.35)}
+.msdn-offline-bar[hidden]{display:none}
+
+/* ---------- Centre Fondateur ---------- */
+html:root body:not(#f1):not(#f2):not(#f3) .topbar{background:linear-gradient(135deg,var(--msdn-night-deep),var(--msdn-night) 58%,var(--msdn-night-soft))!important;border-bottom:1px solid rgba(255,183,3,.38)!important;box-shadow:0 10px 26px rgba(7,22,49,.2)!important;backdrop-filter:none!important;height:auto!important;min-height:64px!important;padding:8px 16px!important;padding-top:calc(8px + var(--msdn-safe-t))!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:nowrap!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar-left{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;flex:1 1 auto!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar-left>div{min-width:0!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar .founder-topbar-logo{position:static!important;transform:none!important;flex:0 0 38px!important;width:38px!important;height:38px!important;margin:0!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar .breadcrumb,html:root body:not(#f1):not(#f2):not(#f3) .topbar .breadcrumb *,html:root body:not(#f1):not(#f2):not(#f3) .topbar .topbar-subtitle,html:root body:not(#f1):not(#f2):not(#f3) .topbar #current-date{color:#DCE7FF!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar .breadcrumb strong,html:root body:not(#f1):not(#f2):not(#f3) .topbar .breadcrumb b,html:root body:not(#f1):not(#f2):not(#f3) .topbar #breadcrumb-current{color:#fff!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar-actions{display:flex!important;align-items:center!important;gap:8px!important;flex:0 0 auto!important;flex-wrap:nowrap!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar .icon-button{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:none!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar .icon-button.topbar-labeled-control{width:auto!important;min-width:58px!important;height:46px!important;min-height:46px!important;padding:4px 8px!important;display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;line-height:1.1!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar .icon-button.topbar-labeled-control small{display:block!important;font-size:10px!important;font-weight:700!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;color:#DCE7FF!important;letter-spacing:0!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar .user-menu-button,html:root body:not(#f1):not(#f2):not(#f3) .topbar #user-menu-button,html:root body:not(#f1):not(#f2):not(#f3) .topbar .user-chip{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,183,3,.45)!important;color:#fff!important}
+html:root body:not(#f1):not(#f2):not(#f3) .topbar .user-menu-button *,html:root body:not(#f1):not(#f2):not(#f3) .topbar #user-menu-button *,html:root body:not(#f1):not(#f2):not(#f3) .topbar .user-chip *{color:#fff!important}
+html:root body:not(#f1):not(#f2):not(#f3) .sidebar .nav-link.active{box-shadow:inset 3px 0 0 var(--msdn-gold)!important}
+html:root body:not(#f1):not(#f2):not(#f3) .page-content{padding-bottom:calc(96px + var(--msdn-safe-b))!important}
+html:root body:not(#f1):not(#f2):not(#f3) .msdn-check-list{display:grid!important;gap:10px!important;margin:4px 0 16px!important}
+html:root body:not(#f1):not(#f2):not(#f3) .msdn-check-row{display:flex!important;align-items:flex-start!important;gap:10px!important;padding:10px 12px!important;border:1px solid var(--msdn-line)!important;border-radius:12px!important;background:#fff!important;cursor:pointer;line-height:1.4!important}
+html:root body:not(#f1):not(#f2):not(#f3) .msdn-check-row input[type=checkbox]{flex:0 0 20px!important;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;margin:1px 0 0!important;padding:0!important;accent-color:var(--msdn-blue)}
+html:root body:not(#f1):not(#f2):not(#f3) .msdn-check-row span{flex:1 1 auto;min-width:0;color:var(--msdn-night)}
+html:root body:not(#f1):not(#f2):not(#f3) .panel .table-wrap,html:root body:not(#f1):not(#f2):not(#f3) .panel .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html:root body:not(#f1):not(#f2):not(#f3) .modal-card,html:root body:not(#f1):not(#f2):not(#f3) .modal{max-height:calc(100dvh - 24px - var(--msdn-safe-t) - var(--msdn-safe-b))!important;overflow-y:auto!important}
+html:root body:not(#f1):not(#f2):not(#f3) .btn,html:root body:not(#f1):not(#f2):not(#f3) .small-btn{min-height:44px}
+html:root body:not(#f1):not(#f2):not(#f3) .toast:empty{display:none!important}
+@media(max-width:700px){html:root body:not(#f1):not(#f2):not(#f3) .topbar #current-date,html:root body:not(#f1):not(#f2):not(#f3) .topbar .topbar-subtitle{display:none!important}html:root body:not(#f1):not(#f2):not(#f3) .topbar .icon-button.topbar-labeled-control{min-width:48px!important;padding:4px 5px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:430px){html:root body:not(#f1):not(#f2):not(#f3) .topbar .icon-button.topbar-labeled-control small{display:none!important}html:root body:not(#f1):not(#f2):not(#f3) .topbar .icon-button.topbar-labeled-control{min-width:44px!important;width:44px!important;height:44px!important;font-size:18px!important}html:root body:not(#f1):not(#f2):not(#f3) .topbar{padding-left:10px!important;padding-right:10px!important;gap:8px!important}}

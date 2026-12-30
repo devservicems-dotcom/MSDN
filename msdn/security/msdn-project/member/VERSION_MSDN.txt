@@ -1,0 +1,62 @@
+MSDN V3 — 3 novembre 2026
+Base : application Membres V63 corrigée + Founder Center V4.18 + compatibilité historique V19.
+Chariow : synchronisation manuelle des ventes via API REST (GET /v1/sales), pagination par curseur et archivage idempotent en un seul PATCH Firebase groupé. Aucune route Pulse/webhook dans cette intégration ; aucune commission ni aucun portefeuille crédité automatiquement.
+Firebase Realtime Database partagé. Aucun fichier .env réel ni secret de production inclus.
+
+2026-11-22 — Authenticator TOTP membre : activation facultative pour connexion, obligatoire côté serveur pour les demandes de retrait.
+UI : correctifs v70 du 23/11/2026 — drawer phone/tablette, contrastes clair/sombre et palette bleue MSDN.
+
+V71 UI POLISH — 2026-11-23
+- Palette claire bleu perle et palette sombre bleu nuit harmonisées.
+- Fenêtres de création, formulaires, états vides et boutons encadrés.
+- Portefeuille : contrôle de visibilité du solde sous forme de sticker icône.
+
+2026-11-24 — V74 interface et thèmes
+- Correctifs du menu mobile Android/WebView et partage média de V73 FIX11 intégrés.
+- Couleurs des pages publiques harmonisées avec le choix clair/sombre enregistré.
+- Préférence de thème conservée après déconnexion.
+- Badge Partenaire vérifié : approbation Statut Pro requise, comme précédemment.
+
+2026-11-24 — V76 audit transversal de l'interface
+- Couche responsive et typographique commune sur les pages publiques, produit, catalogue et suivi de paiement.
+- Couche globale sur les vues dynamiques de l'espace Membres.
+- Règles communes pour formulaires, boutons, tableaux, retours à la ligne, focus clavier et petits écrans.
+- Préférence clair/sombre appliquée aux pages d'information et au suivi de paiement.
+- Règles de badge Partenaire vérifié inchangées : approbation Partenaire et Statut Pro requis.
+- Rapport : RAPPORT_AUDIT_FINAL_UI_V76_2026-11-24.md.
+
+2026-11-26 — V79 audit sécurité et fiabilité
+- Limitation de fréquence sur la création de paiement et la vérification du statut.
+- MoneyFusion : réponse fournisseur non vérifiable conservée en attente, incohérence mise en revue, validation du token, redirections désactivées, webhook limité et re-vérifié auprès du fournisseur.
+- Réglage d'activation/désactivation MoneyFusion exposé au Fondateur principal.
+- Rapport : RAPPORT_AUDIT_SECURITE_ET_CORRECTIONS_V79_2026-11-26.md.
+- Limites : intégration crypto et matrice multi-pays non terminées ; build et essais Sandbox à réaliser avant préproduction.
+
+2026-11-26 — V85 portefeuille FCFA uniquement
+- Retrait de l’affichage du portefeuille USDT et de toutes les mentions de dépôt crypto dans l’interface membre.
+- Conservation du portefeuille FCFA, des dépôts MoneyFusion et des moyens de paiement MSDN actifs. Les anciennes opérations Airtel Money restent consultables dans l’historique, mais aucune nouvelle demande Airtel n’est proposée.
+- Graphique des transactions renommé sans référence à la crypto ; tests de non-régression dédiés.
+
+2026-11-26 — V90 E-books, Marketplace et Marketing
+- E-books : retrait des fiches/checkout Chariow de la bibliothèque MSDN ; nouveaux e-books payants via carte KomiPay Visa/Mastercard 3-D Secure ou MoneyFusion selon activation serveur.
+- E-books : portail KomiPay intégré dans la fiche, URL validée et lien de secours ; suivi automatique auprès du prestataire.
+- E-books : après confirmation réelle du paiement et enregistrement de l'achat, envoi d'un e-mail de livraison via Gmail OAuth MSDN avec lien vers la bibliothèque ; téléchargement PDF toujours protégé par connexion et entitlement côté serveur.
+- E-books : partage de la fiche publique avec couverture, titre et prix ; cartes réorganisées avec couverture à gauche et action/prix en haut à droite.
+- Marketplace : achat direct activé par carte KomiPay ou MoneyFusion ; le vendeur n'est crédité qu'après confirmation serveur ; livraison physique/numérique organisée ensuite avec le vendeur.
+- Marketing : carte KomiPay et MoneyFusion proposés ; 3-D Secure dans la page et suivi automatique ; campagne publiée uniquement après confirmation.
+- Menu mobile : zone tactile ☰ agrandie et contraste renforcé.
+- Tests Membre et Fondateur : réussis ; 13/13 contrôles de sécurité statiques.
+- Limites : pas de test de paiement réel, d'envoi Gmail réel ni de rendu visuel sur appareil ; Gmail OAuth doit être connecté et ses variables serveur configurées. Pré-build réussi ; bundle final non construit car `esbuild` est absent de cet environnement. Aucun Worker de production déployé.
+
+2026-11-28 — Correctif V104 : séparation des prestataires et checkout Chariow partagé
+- E-books Chariow synchronisés réintégrés à la bibliothèque Membres, avec routage explicite `paymentProvider: chariow` et identifiants boutique conservés côté catalogue.
+- Checkout Chariow sécurisé côté Worker pour acheteurs connectés dans l'application et visiteurs depuis une fiche partagée : formulaire prénom, nom, e-mail, pays, téléphone ; clé API du vendeur lue côté serveur ; contrôle du produit publié et du propriétaire ; limitation de fréquence ; validation HTTPS du checkout et des liens de livraison.
+- Les e-books MSDN restent dans le checkout membre : carte Visa/Mastercard via KomiPay 3-D Secure ou MoneyFusion selon sa configuration. Les produits Chariow ne passent pas par le checkout MSDN.
+- Fiche produit publique partagée : choix du fournisseur selon la source du produit ; formulaire Chariow pour les annonces synchronisées ; lien vers l'espace membre pour les e-books MSDN ; ancien formulaire mobile public neutralisé.
+- Badges produits/ebooks : endpoint authentifié qui vérifie le statut partenaire et Statut Pro à partir du profil serveur ; badge bleu « ✓ Partenaire vérifié » dans Marketplace, E-books et fiche partagée.
+- Airtel Money, MyNITA, Amanata, Zamani Cash et Moov Flooz ne sont plus proposés comme moyens de paiement MSDN dans les nouveaux formulaires. Les libellés Airtel historiques sont conservés uniquement pour consulter les anciennes opérations.
+- Contrôles exécutés : 12 routes HTML, 54 CSS et 396 scripts JavaScript ; audits intégrité Membre (232 fichiers) et Fondateur (159 fichiers) ; suites ciblées Chariow, KomiPay, MoneyFusion, E-books, Marketplace, badges, règles Firebase et VCF R2 réussies.
+- Limites : `npm test` complet bloqué par l'absence du paquet `firebase-admin` dans l'environnement ; les builds complets restent bloqués sans dépendances de build (`esbuild`). Aucun paiement réel / Sandbox n'a été déclenché ; aucun rendu complet sur navigateur ou téléphone physique n'a été certifié ; aucun Worker de production n'a été modifié.
+
+2026-11-29 — V147 : accueil et informations publiques alignés sur les fonctions présentes.
+CGU, confidentialité, À propos, mentions légales et aide harmonisés ; identité de l’exploitant et statut de formalisation communiqués intégrés. Paiements et données existants inchangés. Voir RAPPORT_V147.md pour les vérifications et limites.

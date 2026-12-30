@@ -1,0 +1,19 @@
+/* Member Space v62 — dessins vectoriels CSS, transitions rapides et mouvement accessible. */
+@keyframes msdnMemberFloatV62{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+@keyframes msdnMemberOrbitV62{to{transform:rotate(360deg)}}
+@keyframes msdnMemberEnterV62{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes msdnMemberHaloV62{0%,100%{opacity:.18;transform:scale(.96)}50%{opacity:.34;transform:scale(1.04)}}
+.main-inner>.welcome{animation:msdnMemberEnterV62 .32s ease both}
+#pageContent>.panel,#pageContent>.stat-grid,#pageContent>.video-grid{animation:msdnMemberEnterV62 .38s ease both}
+.home-module,.quick,.stat,.plan-card,.video-card,.partner-hero{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.home-module:hover,.quick:hover,.stat:hover,.plan-card:hover,.video-card:hover{transform:translateY(-3px)}
+.partner-hero{isolation:isolate}
+.partner-hero::after{content:"";position:absolute;z-index:-1;width:170px;height:170px;right:-66px;bottom:-80px;border:1px solid rgba(21, 94, 239, .2);border-radius:50%;box-shadow:0 0 0 14px rgba(21, 94, 239, .04),0 0 0 29px rgba(21, 94, 239, .025);pointer-events:none;animation:msdnMemberOrbitV62 32s linear infinite}
+.mpc-card{isolation:isolate}
+.mpc-card::after{content:"";position:absolute;z-index:-1;width:140px;height:140px;right:-38px;top:-78px;border:1px solid rgba(255, 255, 255, .3);border-radius:50%;box-shadow:0 0 0 13px rgba(255, 255, 255, .055),0 0 0 28px rgba(255, 255, 255, .035);pointer-events:none;animation:msdnMemberHaloV62 6s ease-in-out infinite}
+.welcome .avatar{animation:msdnMemberFloatV62 6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .main-inner>.welcome,#pageContent>.panel,#pageContent>.stat-grid,#pageContent>.video-grid,.partner-hero::after,.mpc-card::after,.welcome .avatar{animation:none!important}
+  .home-module,.quick,.stat,.plan-card,.video-card,.partner-hero{transition:none!important}
+  .home-module:hover,.quick:hover,.stat:hover,.plan-card:hover,.video-card:hover{transform:none!important}
+}

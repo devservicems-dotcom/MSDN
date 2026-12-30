@@ -1,0 +1,5 @@
+/* V102 — formulaire de discussion : pièce jointe et saisie sur une ligne, bouton Envoyer pleine largeur dessous, sans chevauchement sur téléphone. */
+.chat-form{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:end;width:100%;box-sizing:border-box}
+.chat-form .chat-attach{width:44px;height:44px;display:grid;place-items:center;border:1px solid #b9d4f8;border-radius:12px;background:#ffffff;cursor:pointer;font-size:20px;box-sizing:border-box}
+.chat-form textarea{width:100%;min-width:0;box-sizing:border-box;resize:vertical;min-height:44px}
+.chat-form .btn{grid-column:1 / -1;width:100%;box-sizing:border-box;min-height:46px;margin:0}

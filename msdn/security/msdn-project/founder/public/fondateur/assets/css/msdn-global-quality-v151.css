@@ -1,0 +1,14 @@
+/* MSDN global quality layer v151 — shared by every Founder Center route */
+:root{--msdn-quality-radius:18px;--msdn-quality-shadow:0 10px 30px rgba(10,32,75,.08)}
+#app{min-width:0;overflow-x:clip}
+#app main,#app .main-content,#app .page-content,#app .workspace-content{min-width:0;max-width:100%}
+#app .panel,#app .card,#app .stat-card,#app .dashboard-card{border-radius:var(--msdn-quality-radius);box-shadow:var(--msdn-quality-shadow)}
+#app input:not([type=checkbox]):not([type=radio]),#app select,#app textarea{max-width:100%;min-height:44px;border-radius:13px}
+#app textarea{min-height:110px}
+#app button,#app .btn{min-height:40px;border-radius:12px;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+#app button:focus-visible,#app a:focus-visible,#app input:focus-visible,#app select:focus-visible,#app textarea:focus-visible{outline:3px solid rgba(37,99,235,.28);outline-offset:2px}
+#app img{max-width:100%}
+#app table{width:100%;border-collapse:separate;border-spacing:0}
+#app .panel-head,#app .card-head{gap:12px;flex-wrap:wrap}
+@media(max-width:760px){#app .panel,#app .card,#app .stat-card,#app .dashboard-card{border-radius:15px}#app .panel-body{min-width:0}#app .heading-actions{flex-wrap:wrap}#app .heading-actions>*{max-width:100%}#app table{display:block;max-width:100%;overflow-x:auto}#app .form-grid,#app .stats-grid,#app .stat-grid{grid-template-columns:minmax(0,1fr)!important}#app h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){#app button,#app .btn{transition:none}}

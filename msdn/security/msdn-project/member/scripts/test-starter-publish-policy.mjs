@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
+const product = read('../server/product-publish.js');
+const ebook = read('../server/ebook-publish.js');
+const chariow = read('../server/my-chariow.js');
+const guest = read('../server/guest-checkout.js');
+const payment = read('../server/payment-initiate.js');
+
+assert.match(product, /VIP_REQUIRED/);
+assert.match(product, /profile\.planStatus === "active" && \/vip\//);
+assert.doesNotMatch(product, /Pass Starter ou VIP actif est requis pour publier/);
+assert.match(ebook, /profile\.planStatus === "active" && \/vip\//);
+assert.match(ebook, /Pass VIP actif est requis pour publier un e-book/);
+assert.match(chariow, /if \(!isFounder\)[\s\S]*VIP_REQUIRED/);
+assert.match(chariow, /Pass VIP actif est requis pour connecter ou synchroniser Chariow/);
+assert.match(chariow, /if \(body\.action === "delete"\)/);
+assert.match(guest, /if \(!p\.isEbook\)/);
+assert.match(guest, /GUEST_EBOOK_ONLY/);
+assert.match(payment, /kind === "marketplace"[\s\S]*marketProductId[\s\S]*sellerUid/);
+console.log('Starter policy OK: browse/buy allowed; Marketplace/e-book publication and Chariow sync require VIP.');

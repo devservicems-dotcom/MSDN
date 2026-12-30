@@ -1,0 +1,5 @@
+/* MSDN v129 : badge produit court, lisible et placé en haut à gauche. */
+#app .vcard,#app .ebook-card2{position:relative!important}
+#app .msdn-product-partner-badge{position:absolute!important;left:9px!important;top:9px!important;z-index:5!important;display:inline-flex!important;align-items:center!important;gap:5px!important;width:max-content!important;max-width:calc(100% - 18px)!important;padding:5px 9px!important;border:1px solid #b9d4ff!important;border-radius:999px!important;background:#155eef!important;color:#fff!important;font-size:10px!important;font-weight:900!important;line-height:1.15!important;box-shadow:0 5px 13px rgba(11,31,68,.2)!important;pointer-events:none!important}
+#app .msdn-product-partner-badge::before{content:'✓';display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#fff;color:#155eef;font-size:10px;font-weight:950}
+@media(max-width:420px){#app .msdn-product-partner-badge{left:7px!important;top:7px!important;padding:4px 7px!important;font-size:9px!important}#app .msdn-product-partner-badge::before{width:13px;height:13px;font-size:9px!important}}

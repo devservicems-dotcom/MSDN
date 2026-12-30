@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+process.chdir(new URL('../../', import.meta.url).pathname);
+const workCredit = fs.readFileSync('founder/server/_work-credit.js', 'utf8');
+const operations = fs.readFileSync('founder/server/founder/msdn-operations.mjs', 'utf8');
+const pending = fs.readFileSync('founder/server/pending-counts.js', 'utf8');
+const member = fs.readFileSync('member/public/utilisateur/app.js', 'utf8');
+assert.match(workCredit, /export async function saveWorkSettings/);
+assert.match(operations, /import \{ saveWorkSettings \} from '..\/\_work-credit\.js'/);
+assert.match(pending, /staffNotifications\/\$\{user\.uid\}/);
+assert.match(pending, /routeCounts\.inbox = \(routeCounts\.inbox \|\| 0\) \+ notifications/);
+assert.match(pending, /ticketMeta\[memberUid\]\?\.status.*closed/);
+assert.doesNotMatch(member, /downloadVcfText\(buildVcfText\(memberData,cr\.user\.email\)/);
+console.log('Founder/member repair regressions: OK');

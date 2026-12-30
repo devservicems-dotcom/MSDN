@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve('public');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'fondateur/manifest.webmanifest'),'utf8'));
+assert.equal(manifest.name,'MS Digital Network — Founder Center');
+assert.equal(manifest.display,'standalone');
+assert.equal(manifest.start_url,'/fondateur/');
+for(const size of ['192x192','512x512']) assert(manifest.icons.some(x=>x.sizes===size),'Icône PWA manquante '+size);
+const html=fs.readFileSync(path.join(root,'fondateur/index.html'),'utf8');
+assert(html.includes('serviceWorker.register("/fondateur/sw.js",{scope:"/fondateur/"'),'Service worker Fondateur non enregistré');
+const app=fs.readFileSync(path.join(root,'fondateur/assets/js/app.js'),'utf8');
+for(const marker of ['data-install-pwa','msdn-google-search','Langue de l’espace','/utilisateur/','/applications/']) assert(app.includes(marker),'Fonction interface manquante: '+marker);
+console.log('Tests interface Fondateur OK : manifeste PWA, service worker, installation, langue, recherche Google et raccourcis.');

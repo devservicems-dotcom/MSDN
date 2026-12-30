@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head><script>(()=>{let mode="light";try{const saved=localStorage.getItem("msdn-theme");if(saved==="dark"||saved==="light")mode=saved;}catch{}document.documentElement.dataset.msdnTheme=mode;document.documentElement.dataset.theme=mode;})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0B1F44">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Suivi du paiement · MS Digital Network</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --pay-page:#f4f7fc; --pay-surface:#ffffff; --pay-surface-soft:#edf3fb;
+      --pay-ink:#142b4d; --pay-muted:#526782; --pay-line:#d5dfec;
+      --pay-brand:#174ea6; --pay-brand-hover:#123f88; --pay-brand-ink:#ffffff;
+      --pay-pending-bg:#fff6df; --pay-pending-line:#e8bd55; --pay-pending-ink:#694b08;
+      --pay-paid-bg:#e8f6ef; --pay-paid-line:#83c5a2; --pay-paid-ink:#145b39;
+      --pay-failed-bg:#fff0f0; --pay-failed-line:#e5a0a0; --pay-failed-ink:#8a2525;
+      --pay-shadow:0 16px 42px rgba(20,43,77,.10);
+    }
+    :root[data-msdn-theme="dark"], :root[data-theme="dark"] {
+      color-scheme:dark;
+      --pay-page:#0b1728; --pay-surface:#14243a; --pay-surface-soft:#1b304c;
+      --pay-ink:#f1f5fb; --pay-muted:#c0cde0; --pay-line:#344b68;
+      --pay-brand:#79aaff; --pay-brand-hover:#a2c3ff; --pay-brand-ink:#10213a;
+      --pay-pending-bg:#3b3018; --pay-pending-line:#987b39; --pay-pending-ink:#ffdf91;
+      --pay-paid-bg:#173b32; --pay-paid-line:#397c67; --pay-paid-ink:#b8f0d5;
+      --pay-failed-bg:#45252c; --pay-failed-line:#92515b; --pay-failed-ink:#ffd0d5;
+      --pay-shadow:0 18px 48px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--pay-page);font-family:Inter,"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--pay-ink);min-height:100vh}
+    .top{min-height:66px;background:#102b50;color:#fff;display:flex;align-items:center;padding:0 max(20px,calc((100vw - 720px)/2));font-weight:800;letter-spacing:.04em}
+    .top span{opacity:.78;font-size:12px;margin-left:8px;letter-spacing:.16em}
+    main{width:min(100% - 28px,620px);margin:34px auto 56px}
+    .card{background:var(--pay-surface);color:var(--pay-ink);border:1px solid var(--pay-line);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:var(--pay-shadow)}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--pay-brand)}
+    h1{font-size:clamp(25px,6vw,36px);line-height:1.15;margin:10px 0 9px;color:var(--pay-ink)}
+    p{line-height:1.6}.muted,.hint{color:var(--pay-muted)}
+    .summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+    .item{background:var(--pay-surface-soft);border:1px solid var(--pay-line);border-radius:13px;padding:13px;min-width:0;color:var(--pay-ink)}
+    .item small{display:block;color:var(--pay-muted);font-size:12px;margin-bottom:5px}
+    .item strong{display:block;overflow-wrap:anywhere}.wide{grid-column:1/-1}
+    .ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+    .notice{border:1px solid var(--pay-line);background:var(--pay-surface-soft);color:var(--pay-ink);border-radius:13px;padding:14px;margin:16px 0}
+    .notice[data-state="pending"]{background:var(--pay-pending-bg);border-color:var(--pay-pending-line);color:var(--pay-pending-ink)}
+    .notice[data-state="paid"]{background:var(--pay-paid-bg);border-color:var(--pay-paid-line);color:var(--pay-paid-ink)}
+    .notice[data-state="failed"]{background:var(--pay-failed-bg);border-color:var(--pay-failed-line);color:var(--pay-failed-ink)}
+    .notice b{display:block;margin-bottom:4px}.actions{display:grid;gap:10px;margin-top:18px}
+    .expiry-box{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;margin:18px 0 8px;padding:15px 16px;border:1px solid var(--pay-pending-line);border-radius:15px;background:var(--pay-pending-bg);color:var(--pay-pending-ink)}
+    .expiry-box span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.expiry-box strong{font-size:25px;font-variant-numeric:tabular-nums}.expiry-box small{grid-column:1/-1;line-height:1.5;opacity:.9}.expiry-box strong.is-ending{color:#b42318}
+    .provider-visual{margin:18px 0 8px;padding:16px;border:1px solid var(--pay-line);border-radius:16px;background:var(--pay-surface-soft)}
+    .provider-visual h2{font-size:14px;letter-spacing:.06em;margin:0 0 5px;color:var(--pay-ink)}
+    .provider-visual p{font-size:12px;color:var(--pay-muted);margin:0 0 14px}
+    .provider-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:stretch}
+    .provider-logo{min-width:0;min-height:76px;border:1px solid var(--pay-line);border-radius:12px;background:var(--pay-surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px 4px;color:var(--pay-ink);font-size:11px;font-weight:800;text-align:center}
+    .provider-logo svg{width:42px;height:30px;display:block;overflow:visible}
+    .provider-logo img{width:100%;max-width:84px;height:34px;object-fit:contain;display:block;border-radius:8px;background:#fff}
+    .provider-logo.card-logo{min-height:82px}
+    .provider-logo.card-logo svg{width:65px;height:38px}
+    .provider-switch{margin:18px 0 8px;padding:16px;border:1px solid var(--pay-pending-line);border-radius:16px;background:var(--pay-pending-bg);color:var(--pay-ink)}
+    .provider-switch h2{font-size:16px;margin:0 0 6px}.provider-switch>p{font-size:13px;line-height:1.55;margin:7px 0 12px}
+    .provider-switch-options{grid-template-columns:repeat(2,minmax(0,1fr));max-width:360px;margin:12px 0}
+    .provider-option{appearance:none;width:100%;cursor:pointer;font:inherit;transition:border-color .16s,box-shadow .16s,transform .16s}
+    .provider-option:hover{border-color:var(--pay-brand);transform:translateY(-1px)}.provider-option.selected{border:2px solid var(--pay-brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--pay-brand) 18%,transparent)}
+    .provider-option:focus-visible,.switch-field input:focus-visible,.switch-confirm input:focus-visible{outline:3px solid #e6a817;outline-offset:2px}
+    .switch-field{display:grid;gap:6px;margin:11px 0;font-size:13px;font-weight:700;color:var(--pay-ink)}
+    .switch-field input{width:100%;min-height:46px;border:1px solid var(--pay-line);border-radius:10px;padding:10px 12px;background:var(--pay-surface);color:var(--pay-ink);font:inherit}
+    .switch-confirm{display:flex;align-items:flex-start;gap:9px;margin:14px 0;font-size:13px;line-height:1.5}.switch-confirm input{margin:3px 0 0;flex:0 0 auto;width:18px;height:18px}
+    @media(max-width:360px){.provider-logos{gap:5px}.provider-logo{font-size:10px;padding:7px 2px}.provider-logo svg{width:36px}}
+    .btn{appearance:none;border:0;border-radius:12px;min-height:50px;padding:13px 17px;font:700 15px inherit;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+    .btn.primary{background:var(--pay-brand);color:var(--pay-brand-ink)}
+    .btn.primary:hover{background:var(--pay-brand-hover)}
+    .btn.outline{background:transparent;border:1px solid var(--pay-line);color:var(--pay-ink)}
+    .btn.outline:hover{background:var(--pay-surface-soft);border-color:var(--pay-brand)}
+    .btn:focus-visible,.footer a:focus-visible{outline:3px solid #e6a817;outline-offset:3px}
+    .btn:disabled{opacity:.6;cursor:wait}.hint{font-size:13px;margin:12px 0}
+    .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .footer a,.notice a{color:var(--pay-brand);font-weight:700;text-decoration:none}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:430px){.top{min-height:60px}.summary{grid-template-columns:1fr}.wide{grid-column:auto}main{margin-top:18px}.card{border-radius:18px;padding:22px}}
+    @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+  </style>
+
+<link rel="stylesheet" href="/site-wide-quality-v76.css?v=20261124-v76-global">
+
+<script src="/safe-ui-messages.js" defer></script>
+<link rel="stylesheet" href="/msdn-modern-2027.css?v=20261209d">
+<link rel="stylesheet" href="/utilisateur/refonte-membre-2027.css?v=20261206">
+<link rel="stylesheet" href="/msdn-refonte-2027b.css?v=20261206">
+<link rel="stylesheet" href="/msdn-v2-system.css?v=20261209d"><link rel="stylesheet" href="/msdn-ui-final-20261222.css?v=20261222-final">
+<link rel="stylesheet" href="/msdn-finalisation-20261222.css?v=1">
+</head>
+<body>
+  <header class="top">MS DIGITAL <span>NETWORK</span></header>
+  <main id="paymentRoot" aria-live="polite">
+    <section class="card"><div class="eyebrow">SUIVI DE COMMANDE · MSDN</div><h1>Préparation de ta commande</h1><p class="muted">Nous récupérons les informations de la demande. N’actualise pas et ne relance pas un paiement déjà envoyé.</p></section>
+  </main>
+  <script type="module" src="./paiement.js?v=20261225-payment-resume-v1"></script>
+</body>
+</html>

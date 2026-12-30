@@ -1,0 +1,12 @@
+/* Stabilité visuelle MSDN : aucun clignotement, aucune animation qui se rejoue à chaque mise à jour temps réel.
+   Le chargement (.loading) reste animé, car il signale une attente réelle. */
+.page-content,.app-content,.main-content{animation:none!important}
+.hm-c,.hm-m,.hm-pc,.hm-hero-ic,.hm-av::before,.orbit-ring,.bal-wallet .coin,.bal-shine,
+.ag-live,.ag-presence i,.wd-method.on .wm-logo,.pay-tile.on .wm-logo,.rq-steps .now i,
+.live-badge,.btn:disabled,button:disabled,.msdn-verified-badge{animation:none!important}
+.btn,.navitem,.nav button,.quick,.home-module{transition:background-color .15s ease,color .15s ease,border-color .15s ease!important}
+html,body{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+/* Cartes et blocs : leur animation d'entrée se rejouait à chaque mise à jour temps réel (effet de clignotement). */
+.panel,.rowitem,.stat,.bal-card,.hm-hero,.landing-card,.home-community,.task-page,.main-inner,
+.modal-backdrop,.modal,.msdn-create-overlay,.msdn-create-sheet,.side-scrim,.greet-overlay,
+.status-ring,.vh-avatar-large,.eb-ribbon,.ag-gift-pop,.ag-heart,.msdn-fab,.msdn-verified-badge{animation:none!important}

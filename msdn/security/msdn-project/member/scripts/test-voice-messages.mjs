@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const app=fs.readFileSync(new URL('../public/utilisateur/app.js',import.meta.url),'utf8');
+const core=fs.readFileSync(new URL('../server/_cloud-core.js',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../public/utilisateur/styles.css',import.meta.url),'utf8');
+const quota=fs.readFileSync(new URL('../server/_quota.js',import.meta.url),'utf8');
+const rules=JSON.parse(fs.readFileSync(new URL('../database.rules.json',import.meta.url),'utf8'));
+assert.match(app,/MediaRecorder/);assert.match(app,/getUserMedia/);assert.match(app,/uploadViaCloud\('voice','video'/);assert.match(app,/audioUrl/);assert.match(app,/data-voice-audio/);assert.match(app,/function bindDmVoicePlayers/);
+assert.match(core,/purpose === "voice"/);assert.match(core,/msdn\/messages-vocaux/);assert.match(quota,/voice: \{ limit: 30/);
+const validator=rules.rules.msdn.v3.dmMessages.$tid.$id['.validate'];assert.match(validator,/audioUrl/);assert.match(validator,/cloudinary/);
+assert.match(css,/\.dm-log,#dmLog\{width:100%;max-width:100%;min-width:0;overflow-x:hidden/);
+assert.match(css,/\.dm-voice-track\{flex:1 1 auto;width:0;min-width:0\}/);
+console.log('Messages vocaux : enregistrement navigateur, upload signé, quota, règles RTDB et responsive mobile présents.');

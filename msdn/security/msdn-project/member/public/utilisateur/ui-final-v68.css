@@ -1,0 +1,82 @@
+/* MSDN Member v68 — couche finale de lisibilité et de cohérence visuelle. */
+:root{
+  --msdn-v68-blue:#155eef;--msdn-v68-navy:#0b1f44;--msdn-v68-ink:#102a56;
+  --msdn-v68-muted:#496487;--msdn-v68-line:#9bb9e6;--msdn-v68-soft:#edf4ff;
+  --msdn-v68-gold:#b86b00;--msdn-v68-green:#087443;
+}
+#app,#app *{box-sizing:border-box}
+#app button,#app a.btn,#app input,#app select,#app textarea{font:inherit}
+#app button,#app a.btn{border-width:1px;border-style:solid;min-height:42px;line-height:1.25;text-shadow:none;opacity:1}
+#app button:not(:disabled),#app a.btn{cursor:pointer}
+#app button:focus-visible,#app a:focus-visible,#app input:focus-visible,#app select:focus-visible,#app textarea:focus-visible{outline:3px solid rgba(21,94,239,.48);outline-offset:2px}
+/* Toute action conserve un cadre visible, y compris les variantes héritées. */
+#app .btn,#app .small-btn,#app .hero-pass,#app .hm-slim-cta,#app .settings-grid button,#app .mobile-bottom-nav>button,#app .navitem{border:1px solid var(--msdn-v68-line)!important}
+#app .btn.primary,#app .btn-primary,#app .btn-pri{background:linear-gradient(135deg,#155eef,#0b45c5)!important;color:#fff!important;border-color:#0b45c5!important;box-shadow:0 6px 16px rgba(21,94,239,.2)}
+#app .btn.outline,#app .btn-secondary,#app .btn-sec,#app .small-btn{background:#fff!important;color:var(--msdn-v68-ink)!important;border-color:#6f98cf!important}
+#app .btn.amber{background:#b86b00!important;color:#fff!important;border-color:#7b4700!important}
+#app .btn.danger,#app .btn-danger{background:#9f1d2d!important;color:#fff!important;border-color:#74111e!important}
+#app .btn:hover:not(:disabled),#app .settings-grid button:hover,#app .hm-slim-cta:hover{filter:brightness(.98);border-color:#155eef!important;transform:translateY(-1px)}
+#app button:disabled{opacity:.58!important}
+/* Sous-textes : bleu ardoise lisible sur blanc, blanc cassé sur fond sombre. */
+#app .muted,#app small,.panel p.muted,.panel small,.hm-slim span,.hm-c small,.hm-hello small{color:var(--msdn-v68-muted)!important;opacity:1!important}
+#app .panel,#app .card,#app .settings-hero,#app .settings-grid button,#app .hm-c,#app .hm-slim,#app .hm-hello,#app .contact-preview,#app article{border-color:#9bb9e6!important}
+#app .panel{box-shadow:0 8px 24px rgba(11,31,68,.09)}
+#app .eyebrow{color:#155eef!important;font-weight:800;letter-spacing:.12em}
+/* Réglages : cartes blanches, icônes visibles, bordures nettes et grille adaptable. */
+#app .settings-grid{gap:12px!important}
+#app .settings-grid button{background:linear-gradient(180deg,#fff,#edf4ff)!important;color:var(--msdn-v68-ink)!important;box-shadow:0 4px 12px rgba(11,31,68,.08);overflow:visible}
+#app .settings-grid button b{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#155eef!important;color:#fff!important;border:2px solid #0b45c5;font-size:23px;filter:none!important;opacity:1!important;text-shadow:none}
+#app .settings-grid button:nth-child(3n+2) b{background:#087fb5!important;border-color:#075a82}
+#app .settings-grid button:nth-child(3n) b{background:#b86b00!important;border-color:#7b4700}
+#app .settings-grid button span{color:var(--msdn-v68-ink)!important;font-weight:900}
+#app .settings-grid button small{color:#496487!important;font-weight:700}
+/* Badges abonnement et marque. */
+#app .msdn-subscription-badge{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:5px 10px;border-radius:999px;background:#155eef!important;color:#fff!important;border:1px solid #0b45c5;font-size:11px;font-weight:900;line-height:1.2;box-shadow:0 4px 12px rgba(21,94,239,.2)}
+#app .msdn-subscription-badge::before{content:'✓';display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#fff;color:#155eef;font-size:11px}
+#app .msdn-subscription-badge[data-tier="vip"]{background:#1747b8!important;border-color:#0b2f8c}
+#app .msdn-subscription-badge[data-tier="partner"]{background:#087fb5!important;border-color:#075a82}
+#app .msdn-subscription-badge[data-tier="none"]{background:#496487!important;border-color:#344c6b}
+#app .hm-hello{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px!important;background:linear-gradient(135deg,#fff,#edf4ff)!important}
+#app .hm-hello>div{min-width:0;flex:1 1 180px}
+#app .hm-hello .msdn-subscription-badge{flex:0 0 auto}
+#app .hm-av{border:3px solid #155eef!important;box-shadow:0 0 0 3px #d5e5ff;overflow:hidden;opacity:1!important}
+#app .hm-av img{display:block;width:100%;height:100%;object-fit:cover;opacity:1;filter:none}
+#app .msdn-brand-line{display:block;color:#155eef!important;font-size:10px;font-weight:900;letter-spacing:.12em;margin-top:4px}
+#app .profile-preview,#app .contact-preview{border:2px solid #155eef!important;box-shadow:0 6px 18px rgba(21,94,239,.12)}
+/* Formations et modules : couleur visible par niveau, sans ombre qui noie le texte. */
+#app .formation-card,#app .formation-item,#app .formation-badge,.formation-card,#app .video-card{border:1px solid #8eadd8!important}
+#app .formation-card:nth-child(3n+1),#app .formation-item:nth-child(3n+1){border-top:4px solid #155eef!important}
+#app .formation-card:nth-child(3n+2),#app .formation-item:nth-child(3n+2){border-top:4px solid #087fb5!important}
+#app .formation-card:nth-child(3n),#app .formation-item:nth-child(3n){border-top:4px solid #b86b00!important}
+#app .formation-badge{background:#155eef!important;color:#fff!important;border-color:#0b45c5!important}
+#app .hm-c{background:linear-gradient(145deg,#fff,#edf4ff)!important;box-shadow:0 5px 15px rgba(11,31,68,.08)}
+#app .hm-c i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#155eef!important;color:#fff!important;font-style:normal;opacity:1!important;filter:none!important}
+#app .hm-c:nth-child(3n+2) i{background:#087fb5!important}
+#app .hm-c:nth-child(3n) i{background:#b86b00!important}
+#app .hm-c b{color:var(--msdn-v68-ink)!important}
+/* Navigation basse : 6 colonnes, cadre continu, libellés non tronqués par contraste. */
+#app .mobile-bottom-nav{background:#fff!important;border:1px solid #6f98cf!important;box-shadow:0 8px 24px rgba(11,31,68,.18)!important;border-radius:18px 18px 0 0}
+#app .mobile-bottom-nav>button{background:#f7faff!important;color:#18345f!important;border-radius:10px!important}
+#app .mobile-bottom-nav>button.active:not(.mobile-nav-create){background:#dceaff!important;color:#0b45c5!important;border-color:#155eef!important}
+#app .mobile-bottom-nav>button span,#app .mobile-bottom-nav>button small{color:inherit!important;opacity:1!important;font-weight:800}
+#app .mobile-bottom-nav .mobile-nav-create{background:#155eef!important;color:#fff!important;border:2px solid #0b45c5!important;border-radius:50%!important}
+/* Messages : marque et vérification restent visibles dans les lignes et le fil. */
+#app .dm-list-head{border-bottom:1px solid #9bb9e6;padding-bottom:12px}
+#app .dm-list-head::after{content:'MS DIGITAL NETWORK';display:block;color:#155eef;font-size:10px;font-weight:900;letter-spacing:.12em}
+#app .dm-top{border:1px solid #9bb9e6!important;border-radius:14px;padding:10px!important;background:#edf4ff!important;color:var(--msdn-v68-ink)!important;flex-wrap:wrap}
+#app .dm-top::after{content:'MS DIGITAL NETWORK';width:100%;color:#155eef;font-size:9px;font-weight:900;letter-spacing:.1em}
+#app .dm-item,#app .dm-directory-user{border:1px solid #9bb9e6!important;background:#fff!important;color:var(--msdn-v68-ink)!important}
+#app .dm-item small,#app .dm-directory-user small{color:#496487!important}
+#app .dm-verified,.dm-top-verify.verified{color:#087443!important;font-weight:900}
+#app .dm-msg{border:1px solid #9bb9e6!important;box-shadow:0 3px 9px rgba(11,31,68,.06)}
+#app .dm-msg.me{background:#dceaff!important;color:#102a56!important;border-color:#6f98cf!important}
+#app .dm-msg.them{background:#fff!important;color:#102a56!important}
+/* Mode sombre sans texte bleu pâle noyé dans les cartes. */
+html[data-msdn-theme="dark"] #app .panel,html[data-msdn-theme="dark"] #app .settings-grid button,html[data-msdn-theme="dark"] #app .hm-c,html[data-msdn-theme="dark"] #app .hm-slim,html[data-msdn-theme="dark"] #app .hm-hello{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .muted,html[data-msdn-theme="dark"] #app small,html[data-msdn-theme="dark"] #app .hm-slim span,html[data-msdn-theme="dark"] #app .hm-c small,html[data-msdn-theme="dark"] #app .hm-hello small{color:#d6e6ff!important}
+html[data-msdn-theme="dark"] #app .settings-grid button span,html[data-msdn-theme="dark"] #app .hm-c b{color:#fff!important}
+html[data-msdn-theme="dark"] #app .settings-grid button small{color:#d6e6ff!important}
+html[data-msdn-theme="dark"] #app .btn.outline,html[data-msdn-theme="dark"] #app .small-btn{background:#173968!important;color:#fff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] #app .dm-item,html[data-msdn-theme="dark"] #app .dm-directory-user,html[data-msdn-theme="dark"] #app .dm-msg.them{background:#173968!important;color:#fff!important;border-color:#9bb9e6!important}
+@media(max-width:650px){#app .settings-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}#app .settings-grid button{min-height:118px!important;padding:10px 5px!important}#app .settings-grid button b{width:38px;height:38px;font-size:20px}#app .settings-grid button span{font-size:11px}#app .settings-grid button small{font-size:10px;line-height:1.25}#app .hm-hello{align-items:flex-start}#app .msdn-subscription-badge{font-size:10px}}
+@media(max-width:390px){#app .settings-grid{gap:6px!important}#app .settings-grid button{min-height:108px!important}#app .settings-grid button b{width:34px;height:34px;font-size:18px}#app .settings-grid button span{font-size:10px}}

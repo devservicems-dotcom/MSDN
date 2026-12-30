@@ -1,0 +1,16 @@
+/* MSDN NEXUS AI Manager V64 — finitions globales sur les 21 rubriques. */
+#app, #app * { box-sizing:border-box; }
+#app { min-width:0; max-width:100%; overflow-x:clip; }
+#app :where(main,header,nav,footer,section,article,aside,form,fieldset,label,.panel,.content,.layout,.data-visual) { min-width:0; max-width:100%; }
+#app :where(h1,h2,h3,h4,h5,h6) { max-width:100%; line-height:1.24; text-wrap:balance; overflow-wrap:break-word; }
+#app :where(p,li,dd,dt,label,small,summary,figcaption,.muted,.small,.data-footnote) { overflow-wrap:anywhere; line-height:1.55; }
+#app :where(img,video,canvas,iframe,svg) { max-width:100%; }
+#app :where(button,input,select,textarea,[role="button"]) { max-width:100%; min-width:0; font:inherit; }
+#app :where(button,[role="button"]) { min-height:44px; line-height:1.3; white-space:normal; overflow-wrap:anywhere; }
+#app :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { min-width:0; width:100%; }
+#app :where(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--cyan)!important; outline-offset:3px!important; }
+#app :where(pre,code) { max-width:100%; overflow-wrap:anywhere; white-space:pre-wrap; }
+#app :where(.data-table-wrap,.table-wrap,.overflow-x-auto) { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+#app :where(.actions,.top-actions,.sectionhead) { min-width:0; flex-wrap:wrap; }
+@media(max-width:560px){#app :where(.two,.formrow,.form-grid){grid-template-columns:minmax(0,1fr)!important}#app :where(.actions,.top-actions)>*{min-width:0;max-width:100%}#app :where(input,select,textarea){font-size:16px}}
+@media(prefers-reduced-motion:reduce){#app *,#app *::before,#app *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

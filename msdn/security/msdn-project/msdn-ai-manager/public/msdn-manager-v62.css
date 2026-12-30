@@ -1,0 +1,117 @@
+/* MSDN NEXUS AI Manager v62 — palette bleue commune aux trois espaces. */
+:root{
+ color-scheme:light;
+ --bg:#f2f6fc;--panel:#fff;--panel2:#f7faff;--line:#dce7f5;
+ --txt:#122441;--muted:#667995;--blue:#1769e8;--cyan:#25b7dc;
+ --red:#c94f65;--green:#17815e;
+}
+html{background:#f2f6fc;scroll-behavior:smooth}
+body{
+ background:radial-gradient(ellipse at 88% 0%,rgba(37,183,220,.10),transparent 28%),#f2f6fc;
+ color:#122441;
+}
+.shell{max-width:1440px}
+.top .brand strong{color:#0b2454;letter-spacing:-.025em}
+.top .small,.muted,.small{color:#667995}
+.panel,.nav.panel,.content>.panel{
+ background:rgba(255,255,255,.96);
+ border:1px solid #dce7f5;
+ color:#122441;
+ box-shadow:0 12px 34px rgba(9,37,84,.065);
+}
+.panel h1,.panel h2,.panel h3{color:#0b2454}
+.nav-group{border-color:#e6edf7}
+.nav-group-title,.nav-group summary{color:#667995}
+.nav-group summary::after{color:#1769e8}
+.nav-group button{
+ color:#425875;
+ background:transparent;
+ border-color:transparent;
+}
+.nav-group button:hover{background:#f2f7ff;color:#1552b8}
+.nav-group button.active{
+ background:#e7f2ff;
+ border-color:#c8defd;
+ color:#0b3f9f;
+}
+button.secondary{
+ background:#eff6ff;
+ border-color:#c8defd;
+ color:#1552b8;
+}
+button.secondary:hover{background:#dcecff}
+input,textarea,select{
+ background:#f8fbff;
+ color:#122441;
+ border-color:#d5e2f3;
+}
+input::placeholder,textarea::placeholder{color:#91a2bb}
+label{color:#536987}
+.metric{
+ background:linear-gradient(155deg,#fff,#f8fbff);
+ border-color:#e0e9f5;
+ color:#122441;
+ box-shadow:0 8px 22px rgba(9,37,84,.035);
+}
+.metric span{color:#667995}
+.metric strong{color:#0b2454}
+.pre{
+ background:#f5f8fd;
+ border-color:#dce7f5;
+ color:#29415f;
+}
+.pill{
+ background:#f3f7fd;
+ border-color:#dce7f5;
+ color:#526987;
+}
+.status{
+ background:#eaf7f2;
+ border-color:#c8e8dc;
+ color:#176b50;
+}
+.footer{color:#8293aa}
+.login{background:#fff}
+@media(max-width:820px){
+ .nav{background:transparent;border:0;box-shadow:none}
+ .nav-group{background:#fff;border-color:#dce7f5;box-shadow:0 6px 16px rgba(9,37,84,.04)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+}
+
+
+/* MSDN Manager v63 — structured operational data views */
+.data-visual{display:grid;gap:14px;min-width:0;margin-top:14px}
+.data-empty{padding:22px;border:1px dashed #cbd9eb;border-radius:12px;background:#f7faff;color:#667995;text-align:center;line-height:1.6}
+.data-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:0;padding:8px 14px;border:1px solid #dce7f5;border-radius:13px;background:#fbfdff}
+.data-facts dt,.data-facts dd{margin:0;padding:10px 4px;border-bottom:1px solid #eaf0f7;min-width:0;overflow-wrap:anywhere}
+.data-facts dt{color:#667995;font-size:12px;font-weight:700}
+.data-facts dd{color:#122441;font-size:13px;text-align:right}
+.data-facts.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.data-group{min-width:0;padding:15px;border:1px solid #dce7f5;border-radius:14px;background:#fff}
+.data-group h3{margin:0 0 12px;color:#0b2454;font-size:14px}
+.data-table-wrap{width:100%;min-width:0;overflow:auto;border:1px solid #dce7f5;border-radius:12px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.data-table{width:100%;border-collapse:collapse;min-width:560px}
+.data-table th,.data-table td{padding:11px 13px;border-bottom:1px solid #eaf0f7;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.data-table th{position:sticky;top:0;background:#f2f7ff;color:#526987;font-size:11px;letter-spacing:.04em}
+.data-table td{color:#29415f;font-size:12px;line-height:1.5}
+.data-table tr:last-child td{border-bottom:0}
+.data-table tbody tr:hover{background:#f8fbff}
+.data-footnote{margin:0;color:#8293aa;font-size:11px;line-height:1.5}
+.raw-data{margin-top:14px;border:1px solid #dce7f5;border-radius:12px;background:#f8fbff;overflow:hidden}
+.raw-data summary{padding:12px 14px;color:#35577f;font-size:12px;font-weight:700;cursor:pointer}
+.raw-data[open] summary{border-bottom:1px solid #dce7f5}
+.raw-data .pre{margin:12px;max-height:420px}
+@media(max-width:600px){
+ .data-facts,.data-facts.compact{grid-template-columns:minmax(0,1fr)}
+ .data-facts dd{text-align:left;padding-top:0}
+ .data-group{padding:12px}
+ .data-table{min-width:520px}
+}
+@media(prefers-reduced-motion:reduce){.data-table tbody tr{transition:none}}
+
+.data-value-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.data-value-list li{padding:10px 12px;border:1px solid #e6edf7;border-radius:10px;background:#fbfdff;color:#29415f;font-size:12px;overflow-wrap:anywhere}
+
+.data-status{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #d5e5fb;border-radius:999px;background:#eef5ff;color:#245a9e;font-size:11px;font-weight:700;white-space:nowrap}

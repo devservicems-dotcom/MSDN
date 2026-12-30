@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const provider = read('../src/lib/payment-providers.server.ts');
+const payments = read('../src/lib/shop-payments.server.ts');
+const logic = read('../src/lib/payment-logic.ts');
+const settlement = read('../src/lib/payment-settlement.ts');
+assert.match(provider, /\{ reference_transaction: rawProviderRef \}, \{ reference_externe: payment\.id \}/, 'la référence externe doit servir de repli');
+assert.match(provider, /if \(!komiStatusLookupMiss\(d\)\) break/, 'un statut lisible met fin aux recherches supplémentaires');
+assert.match(provider, /const confirmedReply = httpOk && d\.statut === true && codeOk/, 'un succès exige une réponse HTTP et une confirmation explicites');
+assert.match(provider, /const returnedRef = extractKomiReference\(d\) \|\| matchedReference/, 'le token de preuve correspond à la référence effectivement interrogée');
+assert.match(logic, /"rejected"[\s\S]*"echec"[\s\S]*"annule"/, 'les échecs anglais/français sont normalisés');
+assert.match(payments, /if \(evidenceIsFailed\(evidence\)\)/, 'l’échec KomiPay est transmis à la fonction de clôture');
+assert.match(payments, /const providerName = payment\.provider === "moneyfusion" \? "MoneyFusion" : "KomiPay"/, 'le message mentionne le bon prestataire');
+assert.match(settlement, /export function failPayment[\s\S]*payment\.status = "failed"[\s\S]*releaseCheckoutLock[\s\S]*releasePromotionReservation/, 'un échec confirmé libère les réservations');
+assert.doesNotMatch(payments, /if \(payment\.provider === "moneyfusion" && evidenceIsFailed/, 'les échecs KomiPay ne sont pas ignorés');
+console.log('test-komipay-status-fallback Shop: OK');

@@ -1,0 +1,6 @@
+# Redirections permanentes de chemins. Les hôtes workers.dev et netlify.app sont conservés comme
+# accès de secours ; les balises canonical gardent https://msdigitalnetwork.site comme URL SEO principale.
+/blog /conseils/ 301
+/blog/* /conseils/ 301
+/guides /conseils/ 301
+/index.html / 301

@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const app = fs.readFileSync(new URL('../public/utilisateur/app.js', import.meta.url), 'utf8');
+const config = fs.readFileSync(new URL('../public/utilisateur/firebase-config.js', import.meta.url), 'utf8');
+const rules = JSON.parse(fs.readFileSync(new URL('../database.rules.json', import.meta.url), 'utf8'));
+assert.match(config, /projectId:\s*['\"]ms-digital-network['\"]/);
+assert.match(config, /DB_ROOT\s*=\s*['\"]msdn\/v3['\"]/);
+assert.match(app, /get\(ref\(db,'users\/'\+current\.uid\)\)/, 'Le secours doit relire le profil sous msdn/v3/users/{uid}.');
+assert.match(app, /profileRepairView\(\)/, 'Un profil absent doit afficher le parcours de réparation.');
+assert.match(app, /Firebase ne répond pas correctement à la lecture de ton profil/, 'Le délai doit afficher une cause diagnostiquable.');
+assert.equal(rules.rules.msdn.v3.users['$uid']['.read'].includes('auth.uid === $uid'), true);
+console.log('Secours de chargement du profil Firebase : OK');

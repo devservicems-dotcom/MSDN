@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071b3a">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portail de paiement sécurisé · MS Digital Network</title>
+  <link rel="stylesheet" href="/msdn-modern-2027.css?v=20261209d">
+  <link rel="stylesheet" href="./portail-paiement.css?v=20261219">
+<link rel="stylesheet" href="/msdn-ui-final-20261222.css?v=20261222-final">
+<link rel="stylesheet" href="/msdn-finalisation-20261222.css?v=1">
+</head>
+<body>
+  <header class="pay-top"><a href="/utilisateur/" class="brand">MS DIGITAL <span>NETWORK</span></a><span class="secure">PORTAIL DE PAIEMENT SÉCURISÉ</span></header>
+  <main class="pay-shell" id="paymentPortal" aria-live="polite">
+    <section class="hero"><p class="kicker">APPRENDRE · ENTREPRENDRE · COLLABORER</p><h1>Choisissez votre abonnement</h1><p>Vos compétences. Vos projets. Votre réseau.</p></section>
+    <section class="plans" aria-label="Abonnements MSDN">
+      <article class="plan-card"><div class="plan-badge">ESSENTIEL</div><h2>STARTER</h2><strong class="plan-price">2 300 <small>FCFA</small></strong><ul><li>Annuaire professionnel</li><li>Réseau VCF</li><li>Missions de base</li></ul><button class="action choose-plan" data-plan="starter">CHOISIR UN MOYEN DE PAIEMENT</button></article>
+      <article class="plan-card vip"><div class="plan-badge">COMPLET</div><h2>VIP</h2><strong class="plan-price">5 750 <small>FCFA</small></strong><ul><li>Formations spécialisées</li><li>Marketplace</li><li>Contenus numériques</li></ul><button class="action choose-plan" data-plan="vip">CHOISIR UN MOYEN DE PAIEMENT</button></article>
+    </section>
+    <section class="checkout" id="checkout" hidden>
+      <div class="checkout-head"><div><p class="kicker">ÉTAPE 2 · PAIEMENT</p><h2>Choisissez votre moyen de paiement</h2><p id="selectedPlanText"></p></div><button class="close" id="closeCheckout" type="button" aria-label="Fermer">×</button></div>
+      <div class="provider-grid">
+        <article class="provider-card" data-provider-card="moneyfusion"><div class="provider-title"><span class="provider-icon fusion">M</span><div><h3>MOBILE MONEY</h3><p>Paiement sur une page sécurisée</p></div></div><div class="logos four"><span><img src="./logos/airtel-money.webp" alt="Logo Airtel Money">Airtel Money</span><span><img src="./logos/mtn-momo.webp" alt="Logo MTN MoMo">MTN MoMo</span><span><img src="./logos/moov-money.webp" alt="Logo Moov Money">Moov Money</span><span><img src="./logos/orange-money.webp" alt="Logo Orange Money">Orange Money</span><span><img src="./logos/wave.webp" alt="Logo Wave">Wave</span><span><img src="./logos/mixx-by-yas.webp" alt="Logo Mixx by Yas">Mixx by Yas</span><span><img src="./logos/usdt-tether.webp" alt="Logo USDT Tether">USDT</span><span><img src="./logos/bitcoin-crypto.webp" alt="Logo Bitcoin Crypto">Crypto</span></div><button class="action provider-action" data-provider="moneyfusion" type="button">PAYER PAR MOBILE MONEY</button></article>
+        
+      </div>
+      <form class="payer" id="payerForm" autocomplete="off" novalidate><h3>Informations du payeur</h3><div class="form-grid"><label>Nom et prénom<input id="payerName" autocomplete="name" required maxlength="120"></label><label>Pays et indicatif<select id="dialCode"><option value="227">Niger (+227)</option><option value="225">Côte d’Ivoire (+225)</option><option value="221">Sénégal (+221)</option><option value="226">Burkina Faso (+226)</option><option value="233">Ghana (+233)</option><option value="237">Cameroun (+237)</option></select></label><label>Numéro de téléphone<input id="payerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="90 00 00 00" required></label></div><fieldset id="cardFields" hidden><legend>Carte Visa / Mastercard · KomiPay</legend><div class="form-grid"><label>Numéro de carte<input id="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23"></label><label>Expiration<input id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5"></label><label>CVV<input id="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4"></label></div><small>Les données bancaires sont transmises temporairement à KomiPay et ne sont jamais enregistrées dans MSDN.</small></fieldset><p class="feedback" id="feedback" role="status"></p><button class="action primary" id="submitPayment" type="submit" disabled>Choisis d’abord un moyen de paiement</button></form>
+      <p class="safety">🔒 Le Pass est activé uniquement après confirmation officielle côté serveur. Une redirection ou un retour OTP seul ne constitue jamais une preuve de paiement.</p>
+    </section>
+    <section class="status-card" id="statusCard" hidden><p class="kicker">SUIVI DE VOTRE COMMANDE</p><h2 id="statusTitle">Paiement en attente</h2><p id="statusText"></p><dl><div><dt>Référence MSDN</dt><dd id="statusReference">—</dd></div><div><dt>Montant à payer</dt><dd id="statusAmount">—</dd></div><div><dt>Prestataire sélectionné</dt><dd id="statusProvider">—</dd></div><div><dt>Création</dt><dd id="statusCreated">—</dd></div></dl><div class="status-actions"><a class="action primary" id="resumePayment" target="_blank" rel="noopener noreferrer" hidden>REPRENDRE MON PAIEMENT</a><button class="action secondary" id="refreshStatus" type="button">ACTUALISER LE STATUT</button></div><a class="back-link" href="/utilisateur/">Retour à mon espace MSDN</a></section>
+  </main>
+  <script type="module" src="./portail-paiement.js?v=20261222-finalisation-v1"></script>
+</body>
+</html>

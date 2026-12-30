@@ -1,0 +1,6 @@
+/* Keep the access status in the mobile app bar, not over the page title. */
+@media (max-width: 760px) {
+  #app .main-inner > .welcome > .welcome-right > .locked-header-note {
+    display: none !important;
+  }
+}

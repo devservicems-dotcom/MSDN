@@ -1,0 +1,64 @@
+/* MS Digital Network Founder Center V72 — réparations Chariow, contraste et boutons responsives. */
+#page-content,#page-content *{box-sizing:border-box}
+#page-content{min-width:0;max-width:100%;overflow-x:clip}
+#page-content :is(.panel,.panel-head,.panel-body,.form-grid,.field,.modal-actions){min-width:0;max-width:100%}
+#page-content :is(button,.btn,a.btn){max-width:100%;min-width:0;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#page-content :is(.actions,.modal-actions,.heading-actions,.service-actions,.pc-actions){display:flex;flex-wrap:wrap;align-items:stretch;gap:9px}
+#page-content :is(.actions,.modal-actions,.heading-actions,.service-actions,.pc-actions)>:is(button,a,.btn){flex:0 1 auto;min-width:0;max-width:100%;min-height:44px;justify-content:center}
+#page-content :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}
+#page-content :is(button,a,.btn):focus-visible{outline:3px solid rgba(80,145,255,.62)!important;outline-offset:2px!important}
+
+/* Carte d'intégration commerciale Chariow : contraste garanti en mode clair et sombre. */
+#page-content #personalChariow{width:100%;max-width:100%;margin-top:14px!important;overflow:hidden;border-radius:18px!important}
+:root[data-theme="light"] #page-content #personalChariow{background:linear-gradient(145deg,#f8fbff,#e8f1ff)!important;color:#142d55!important;border:1px solid #9db9df!important}
+:root[data-theme="dark"] #page-content #personalChariow{background:linear-gradient(145deg,#14345f,#0d2448)!important;color:#f4f8ff!important;border:1px solid #6288bb!important}
+#page-content #personalChariow .panel-head{display:flex;align-items:flex-start;gap:12px;min-width:0;flex-wrap:wrap;border-bottom:1px solid var(--fc-line)!important}
+:root[data-theme="light"] #page-content #personalChariow .panel-head{background:linear-gradient(105deg,#eaf2ff,#f7faff)!important}
+:root[data-theme="dark"] #page-content #personalChariow .panel-head{background:linear-gradient(105deg,#193e6b,#122c52)!important}
+#page-content #personalChariow .panel-head>div{flex:1 1 240px;min-width:0}
+#page-content #personalChariow .panel-head h3{margin:0 0 7px;color:var(--fc-card-title)!important;font-size:clamp(15px,2vw,18px)!important;line-height:1.3;overflow-wrap:anywhere}
+#page-content #personalChariow .panel-head p,
+#page-content #personalChariow :is(.muted,.field-hint,#pcStatus,#pcMsg,#pcApiStatus){color:var(--fc-muted)!important;line-height:1.55;overflow-wrap:anywhere}
+#page-content #personalChariow .panel-body{background:transparent!important;color:var(--fc-ink)!important;padding:16px!important}
+#page-content #personalChariow .chariow-sales-panel{margin-top:16px!important;border:1px solid var(--fc-line)!important;border-radius:15px!important;overflow:hidden;background:var(--fc-surface)!important;box-shadow:none!important}
+#page-content #personalChariow .chariow-sales-panel .panel-head{border-bottom:1px solid var(--fc-line)!important}
+:root[data-theme="light"] #page-content #personalChariow .chariow-sales-panel .panel-head{background:#eaf2ff!important}
+:root[data-theme="dark"] #page-content #personalChariow .chariow-sales-panel .panel-head{background:#173760!important}
+#page-content #personalChariow .chariow-sales-panel .panel-body{background:transparent!important}
+#page-content #personalChariow .field-hint{display:block;margin:8px 0;font-size:13px}
+#page-content #personalChariow form{width:100%;max-width:100%;margin-top:12px!important}
+#page-content #personalChariow .form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+#page-content #personalChariow .field.full{grid-column:1/-1;width:100%;min-width:0}
+#page-content #personalChariow label{display:block;margin:0 0 7px;color:var(--fc-ink)!important;font-size:13px;font-weight:800;line-height:1.35}
+#page-content #personalChariow input{background:var(--fc-control)!important;color:var(--fc-ink)!important;border:1px solid var(--fc-line)!important;border-radius:12px!important;padding:12px 14px!important}
+#page-content #personalChariow input::placeholder{color:var(--fc-muted)!important;opacity:1}
+#page-content #personalChariow .modal-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+#page-content #personalChariow .modal-actions .btn{flex:1 1 170px;min-height:44px}
+#page-content #personalChariow :is(#pcStatus,#pcMsg,#pcApiStatus){min-height:18px;font-size:13px}
+#page-content #personalChariow #pcProducts{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#page-content #personalChariow #pcProducts article,
+#page-content #personalChariow #pcApiSales article{min-width:0;max-width:100%;border:1px solid var(--fc-line)!important;border-radius:13px!important;background:var(--fc-surface-raised)!important;color:var(--fc-ink)!important;overflow-wrap:anywhere}
+#page-content #personalChariow #pcProducts article b,
+#page-content #personalChariow #pcApiSales article b{display:block;color:var(--fc-card-title)!important;line-height:1.35;overflow-wrap:anywhere}
+#page-content #personalChariow #pcProducts article small,
+#page-content #personalChariow #pcApiSales article small,
+#page-content #personalChariow #pcApiSales article .muted{color:var(--fc-muted)!important}
+#page-content #personalChariow #pcProducts article a{color:#2168f5!important;font-weight:750}
+:root[data-theme="dark"] #page-content #personalChariow #pcProducts article a{color:#a9ccff!important}
+#page-content #personalChariow #pcProducts img{display:block;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+#page-content #personalChariow #pcApiSales{display:grid;gap:8px;min-width:0}
+#page-content #personalChariow #pcApiSync{min-height:44px;max-width:100%;white-space:normal}
+
+/* Adaptation téléphone : aucune action ne déborde ni ne se chevauche. */
+@media(max-width:650px){
+  #page-content :is(.actions,.modal-actions,.heading-actions,.service-actions,.pc-actions)>:is(button,a,.btn){flex:1 1 100%;width:100%}
+  #page-content #personalChariow .panel-head{padding:14px!important}
+  #page-content #personalChariow .panel-body{padding:13px!important}
+  #page-content #personalChariow .modal-actions .btn{flex-basis:100%;width:100%}
+  #page-content #personalChariow .chariow-sales-panel{margin-top:12px!important}
+}
+@media(max-width:380px){
+  #page-content #personalChariow .panel-head h3{font-size:15px!important}
+  #page-content #personalChariow .panel-body{padding:11px!important}
+}
+@media(prefers-reduced-motion:reduce){#page-content *{animation-duration:.01ms!important;transition-duration:.01ms!important}}

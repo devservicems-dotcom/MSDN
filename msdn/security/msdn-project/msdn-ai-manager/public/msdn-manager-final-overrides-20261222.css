@@ -1,0 +1,15 @@
+/* MSDN AI Manager final UI consistency layer */
+:root{--msdn-final-blue:#2a68ed;--msdn-final-line:rgba(130,165,220,.24);--msdn-final-radius:18px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{min-width:320px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;max-width:100%}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--msdn-final-blue) 75%,white);outline-offset:3px}
+.shell{width:min(100% - 24px,1480px);margin-inline:auto}
+.panel,.card,.section,.workspace,.dialog,.modal{border-radius:var(--msdn-final-radius)}
+.panel,.card,.section,.workspace{min-width:0;overflow-wrap:anywhere}
+input,select,textarea{min-width:0}
+.table-wrap,.table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){.shell{width:min(100% - 14px,1480px)}.top{gap:12px;flex-wrap:wrap}.nav,.tabs{max-width:100%;overflow-x:auto}.grid,.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.card,.section{padding:14px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation-duration:.01ms!important}}

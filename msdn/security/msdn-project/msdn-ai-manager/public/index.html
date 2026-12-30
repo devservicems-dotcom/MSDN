@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7ff" id="managerThemeColor">
+<link rel="manifest" href="/ia/manifest.webmanifest"><link rel="icon" href="/ia/icons/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="/ia/icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MSDN AI Manager">
+<script>(()=>{let mode="light";try{const saved=localStorage.getItem("msdn-theme");if(saved==="dark"||saved==="light")mode=saved;}catch{}document.documentElement.dataset.theme=mode;})();</script>
+<title>MSDN AI MANAGER</title>
+<style>
+:root{color-scheme:dark;--bg:#071329;--panel:#101f3c;--panel2:#142849;--line:#294366;--txt:#f4f7ff;--muted:#a9bad6;--blue:#3987ff;--cyan:#54d7dd;--red:#f17c8c;--green:#54d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#132a50 0,transparent 36%),var(--bg);color:var(--txt);font:15px Inter,system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #3d70ac;background:linear-gradient(135deg,#2675ef,#1858bb);color:white;border-radius:11px;padding:11px 15px;font-weight:700}button.secondary{background:#172c4d;border-color:#355071}button.danger{background:#592b3b;border-color:#8c4d5d}button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;background:#09162c;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}textarea{resize:vertical;min-height:120px}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+.shell{max-width:1240px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#3987ff,#43d4d5);display:grid;place-items:center;font-weight:900;color:#071329}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.panel{background:linear-gradient(150deg,rgba(19,39,72,.96),rgba(12,28,53,.97));border:1px solid var(--line);border-radius:17px;padding:19px;margin:14px 0;box-shadow:0 12px 30px #0002}.login{max-width:430px;margin:9vh auto}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;margin-top:22px}.nav{position:sticky;top:12px;align-self:start}.nav button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;border-color:transparent;color:#c5d4eb}.nav button.active,.nav button:hover{background:#183760;border-color:#315985;color:white}.content{min-width:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{background:#0c1a32;border:1px solid var(--line);border-radius:14px;padding:16px}.metric strong{display:block;font-size:25px;margin-top:5px}.metric span{font-size:12px;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sectionhead h2{margin:0}.pre{white-space:pre-wrap;word-break:break-word;background:#08152a;border:1px solid #243e62;border-radius:12px;padding:14px;max-height:480px;overflow:auto;font:12px ui-monospace,monospace;color:#d9e6fb}.status{padding:10px 12px;border-radius:10px;background:#102a36;border:1px solid #2b6b69;color:#a8eee1;margin:10px 0}.hidden{display:none!important}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer{padding:15px 0;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow:auto;gap:5px}.nav button{width:auto;white-space:nowrap;margin:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.shell{padding:12px}.panel{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.formrow{grid-template-columns:1fr}.metric strong{font-size:21px}}
+
+/* MSDN Manager v62 — navigation groupée, mouvement léger et accessible. */
+@keyframes msdnManagerOrbitV62{to{transform:rotate(360deg)}}
+@keyframes msdnManagerEnterV62{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.logo{position:relative;isolation:isolate}
+.brand .logo{object-fit:contain;padding:4px}
+.logo::after{content:"";position:absolute;inset:-5px;border:1.5px solid rgba(84,215,221,.55);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;pointer-events:none;animation:msdnManagerOrbitV62 10s linear infinite}
+.nav{max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}
+.nav-group{display:block;min-width:0;padding:4px 0 8px;border-bottom:1px solid rgba(91,125,170,.18)}
+.nav-group:last-child{border-bottom:0}
+.nav-group-title,.nav-group summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;color:#91a9c9;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;list-style:none;cursor:pointer}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group summary::after{content:"+";font-size:15px;color:#54d7dd;transition:transform .18s ease}
+.nav-group[open] summary::after{content:"−"}
+.nav-group button{border-radius:10px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.nav-group button:hover{transform:translateX(3px)}
+.nav-group button.active{background:#183760;border-color:#315985;color:#fff}
+.panel{transition:border-color .2s ease,box-shadow .2s ease}
+.metric{animation:msdnManagerEnterV62 .35s ease both}
+.metric:hover{border-color:#3d70ac;box-shadow:0 12px 26px #0003}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #54d7dd;outline-offset:2px}
+@media(max-width:820px){
+ .nav{max-height:260px;display:flex;flex-flow:row wrap;align-items:flex-start;gap:6px;overflow:auto}
+ .nav-group{flex:1 1 145px;border:1px solid rgba(91,125,170,.24);border-radius:12px;padding:3px;min-width:0}
+ .nav-overview{flex:1 1 100%}
+ .nav-group button{width:100%;text-align:left;margin:3px 0;padding:9px 10px}
+ .nav-group summary,.nav-group-title{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .logo::after,.metric{animation:none!important}
+ .nav-group summary::after,.nav-group button{transition:none!important}
+ .nav-group button:hover{transform:none!important}
+}
+
+</style>
+<link rel="stylesheet" href="/ia/msdn-manager-bundle-20261211.css?v=20261211">
+<script src="/ia/safe-ui-messages.js" defer></script>
+<meta name="robots" content="noindex,nofollow">
+
+<link rel="stylesheet" href="/ia/msdn-manager-redesign-2027.css?v=20261222-final">
+<link rel="stylesheet" href="/ia/msdn-manager-ultimate-v1.css?v=20261222-ultimate">
+<link rel="stylesheet" href="/ia/msdn-manager-final-v150.css?v=20261222-v150"><link rel="stylesheet" href="/ia/msdn-manager-final-overrides-20261222.css?v=20261222">
+</head>
+<body>
+<main class="shell">
+<header class="top">
+<div class="brand"><img class="logo" src="/ia/icons/msdn-ai-manager-logo.png" alt="Logo officiel MSDN AI Manager" width="48" height="48" fetchpriority="high" decoding="async"><div><strong>MS DIGITAL NETWORK</strong><div class="small">MSDN AI MANAGER · PILOTAGE CENTRAL</div></div></div>
+<div class="row top-actions" style="flex:0 1 auto"><button id="managerThemeToggle" class="secondary" type="button" aria-label="Passer au mode sombre" aria-pressed="false">🌙 Mode sombre</button><span id="identity" class="pill">Non connecté</span><button id="logout" class="secondary hidden">Déconnexion</button></div>
+</header>
+
+<section id="login" class="panel login">
+<h1>Connexion Fondateur</h1>
+<p class="muted">Connecte-toi avec ton compte Firebase Fondateur. Les accès et permissions sont vérifiés par le service sécurisé MSDN.</p>
+<form id="loginForm">
+<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
+<button style="width:100%;margin-top:16px">Se connecter</button>
+</form><div id="loginMessage" class="small"></div>
+</section>
+
+<section id="app" class="hidden">
+<div class="panel sectionhead">
+<div><h1 style="margin:0">Centre de contrôle</h1><div class="muted">Pilotage central · services MSDN connectés · journal d’audit</div></div>
+<div class="actions"><button id="refresh" class="secondary">Actualiser</button><span id="systemState" class="pill">Vérification…</span></div>
+</div>
+<div class="layout">
+<nav id="nav" class="nav panel" aria-label="Navigation du Manager">
+<div class="nav-group nav-overview">
+<span class="nav-group-title">Vue générale</span>
+<button class="active" data-section="overview">Vue d'ensemble</button>
+</div>
+<details class="nav-group" open>
+<summary>Gestion</summary>
+<button data-section="members">Membres</button>
+<button data-section="tasks">Tâches</button>
+<button data-section="payments">Paiements</button>
+<button data-section="subscriptions">Abonnements</button>
+<button data-section="withdrawals">Retraits</button>
+<button data-section="wallet">Portefeuille</button>
+</details>
+<details class="nav-group">
+<summary>Développement</summary>
+<button data-section="content">Formations & contenus</button>
+<button data-section="marketplace">Marketplace</button>
+<button data-section="marketing">Campagnes</button>
+<button data-section="opportunities">Opportunités</button>
+<button data-section="community">Communauté</button>
+</details>
+<details class="nav-group">
+<summary>Communication</summary>
+<button data-section="support">Support</button>
+<button data-section="notifications">Notifications</button>
+<button data-section="telegram"><img src="/ia/icons/platform-logos/telegram.svg" alt="" width="18" height="18" style="vertical-align:middle;margin-right:6px">Telegram</button>
+<button data-section="drive">Google Drive</button>
+</details>
+<details class="nav-group">
+<summary>Pilotage & IA</summary>
+<button data-section="activity">Activité</button>
+<button data-section="logs">Journaux MSDN</button>
+<button data-section="assistant">Assistant IA</button>
+<button data-section="autonomy">Fondateur IA</button>
+<button data-section="ceo">CEO IA</button>
+<button data-section="audit">Audit du Manager</button>
+</details>
+</nav>
+<script>(()=>{const open=()=>{if(window.matchMedia("(max-width:820px)").matches)document.querySelectorAll("#nav details.nav-group").forEach(d=>{d.open=true})};open();window.addEventListener("resize",open)})()</script>
+<div class="content">
+<section id="view-overview" class="panel">
+<div class="sectionhead"><h2>Vue d'ensemble</h2><span class="small" id="sampledAt"></span></div>
+<div class="grid" style="margin-top:15px">
+<div class="metric"><span>Membres</span><strong id="mMembers">—</strong></div>
+<div class="metric"><span>Paiements enregistrés</span><strong id="mPayments">—</strong></div>
+<div class="metric"><span>Tâches à examiner</span><strong id="mTasks">—</strong></div>
+<div class="metric"><span>Retraits en attente</span><strong id="mWithdrawals">—</strong></div>
+</div>
+<div class="two">
+<div class="panel"><h3>Encaissements confirmés</h3><strong id="mPaid" style="font-size:26px">—</strong><div class="small">Montant déclaré par le service MSDN · FCFA</div></div>
+<div class="panel"><h3>État des connexions</h3><div id="connections" class="muted">Chargement…</div></div>
+</div>
+<div id="overviewMessage" class="small"></div>
+</section>
+
+<section id="view-section" class="panel hidden"><div class="sectionhead"><div><h2 id="sectionTitle">Données MSDN</h2><p class="muted">Vue structurée des données autorisées, avec détails techniques consultables à la demande.</p></div><button class="secondary" id="reloadSection">Recharger</button></div><div id="sectionVisual" class="data-visual" aria-live="polite"><div class="data-empty">Choisis une rubrique pour afficher ses données.</div></div><details class="raw-data"><summary>Afficher les données JSON techniques</summary><pre id="sectionData" class="pre">Choisis une rubrique.</pre></details></section>
+
+<section id="view-assistant" class="panel hidden">
+<h2 data-ai-sticker="🚀">MS NEXUS AI</h2><p class="muted">Analyse, plans d'action, rédaction de formations, ebooks, annonces et campagnes. L'assistant prépare des propositions, il n'exécute pas les opérations sensibles.</p>
+<label for="prompt">Ta demande</label><textarea id="prompt" placeholder="Exemple : prépare un guide détaillé sur le marketing numérique pour nos membres, sans quiz."></textarea>
+<div class="actions"><button id="askAI">Demander à l'IA</button><button id="clearAI" class="secondary">Effacer</button></div>
+<label>Réponse de l'assistant</label><pre id="aiResponse" class="pre">Les réponses apparaîtront ici.</pre>
+</section>
+
+<section id="view-autonomy" class="panel hidden">
+<div class="sectionhead"><h2>MS NEXUS AI · Fondateur autonome</h2><button id="autonomyRefresh" class="secondary">Actualiser</button></div>
+<p class="muted">Le Worker Fondateur examine les preuves de tâches toutes les 5 minutes, même lorsque ton téléphone est fermé. Seules les preuves photographiques clairement vérifiables peuvent être approuvées ou refusées automatiquement.</p>
+<div id="autonomyStatus" class="status">Chargement de la configuration…</div>
+<div class="two">
+  <div class="panel">
+    <h3>Règles automatiques</h3>
+    <label style="display:flex;align-items:center;gap:10px;color:var(--txt)"><input id="autonomyEnabled" type="checkbox" style="width:auto"> Activer le Fondateur IA</label>
+    <label style="display:flex;align-items:center;gap:10px;color:var(--txt)"><input id="autonomyApprove" type="checkbox" style="width:auto"> Approuver les preuves conformes</label>
+    <label style="display:flex;align-items:center;gap:10px;color:var(--txt)"><input id="autonomyReject" type="checkbox" style="width:auto"> Refuser les preuves clairement non conformes</label>
+    <label for="autonomyTaskCap">Récompense maximale par tâche (FCFA)</label><input id="autonomyTaskCap" type="number" min="0" max="10000" step="100">
+    <label for="autonomyDailyCap">Plafond total automatique par jour (FCFA)</label><input id="autonomyDailyCap" type="number" min="0" max="50000" step="500">
+    <div class="actions" style="margin-top:14px"><button id="autonomySave">Enregistrer les règles</button><button id="autonomyRun" class="secondary">Exécuter maintenant</button></div>
+  </div>
+  <div class="panel">
+    <h3>Dernière exécution</h3>
+    <div id="autonomyLastRun" class="muted">Aucune exécution enregistrée.</div>
+    <pre id="autonomyActivity" class="pre" style="margin-top:12px">Les résultats apparaîtront ici.</pre>
+  </div>
+</div>
+<p class="small">Protection : les vidéos, liens externes, tâches à vues, images illisibles et preuves ambiguës restent en attente d’un examen humain. Les validations de tâches ajoutent une récompense au solde tâches : le plafond par tâche et le plafond quotidien s’appliquent. Le système ne traite jamais les retraits, transferts, paiements, soldes ou commissions.</p>
+</section>
+
+<section id="view-ceo" class="panel hidden">
+<div class="sectionhead"><h2>CEO IA · Briefing et automatisations</h2><button id="ceoRefresh" class="secondary">Actualiser</button></div>
+<p class="muted">Tout est désactivé par défaut. Le CEO IA analyse l’activité réelle, prépare un rapport et propose des idées. Il ne publie aucune formation et n’envoie aucune leçon : ces actions restent manuelles.</p>
+<div id="ceoStatus" class="status">Chargement…</div>
+<div class="panel" style="margin-top:14px">
+  <label style="display:flex;align-items:center;gap:10px;color:var(--txt)"><input id="ceoBriefing" type="checkbox" style="width:auto"> Préparer un briefing chaque jour à 08 h (heure de Niamey)</label>
+  <label style="display:flex;align-items:center;gap:10px;color:var(--txt)"><img src="/ia/icons/platform-logos/telegram.svg" alt="" width="22" height="22"><input id="ceoTelegram" type="checkbox" style="width:auto"> Envoyer ce briefing sur le canal Telegram par défaut</label>
+  <label style="display:flex;align-items:center;gap:10px;color:var(--txt)"><input id="ceoDrafts" type="checkbox" style="width:auto"> Proposer chaque heure un brouillon d’idée ou de publication (à relire)</label>
+  <div class="actions" style="margin-top:14px"><button id="ceoSave">Enregistrer</button><button id="ceoRun" class="secondary">Préparer un briefing maintenant</button></div>
+</div>
+<h3>Derniers briefings</h3><pre id="ceoBriefings" class="pre">Aucun briefing pour le moment.</pre>
+</section>
+
+<section id="view-telegram" class="panel hidden">
+<div class="sectionhead"><h2><img src="/ia/icons/platform-logos/telegram.svg" alt="" width="26" height="26" style="vertical-align:middle;margin-right:8px">Intégration Telegram</h2><button id="telegramRefresh" class="secondary">Actualiser l'état</button></div>
+<p class="muted">Bot API Telegram. Les clés API_ID et API_HASH de my.telegram.org ne sont pas nécessaires pour envoyer des messages avec un bot.</p>
+<div id="telegramStatus" class="status">Chargement…</div>
+<div class="actions"><button id="telegramSetup">Configurer le webhook</button><button id="telegramTest" class="secondary">Envoyer un test</button></div>
+<label for="chatId">Chat ID (facultatif : le chat par défaut est utilisé si vide)</label><input id="chatId" placeholder="-1001234567890">
+<label for="telegramText">Message à publier</label><textarea id="telegramText" placeholder="Écris le message à envoyer dans le canal ou groupe autorisé."></textarea>
+<button id="telegramSend">Confirmer et publier sur Telegram</button>
+<h3>Chats connus du bot</h3>
+<p class="small">Seuls les chats autorisés (is_active = 1) peuvent recevoir une publication. Colle l’identifiant d’un chat connu pour l’autoriser ou le retirer.</p>
+<div class="actions"><input id="chatAllowId" placeholder="-1001234567890" aria-label="Identifiant du chat"><button id="chatAllow" class="secondary">Autoriser</button><button id="chatRevoke" class="secondary">Retirer</button></div>
+<pre id="telegramChats" class="pre">Aucun chat chargé.</pre>
+<h3>Dernières publications</h3><pre id="telegramPosts" class="pre">Aucune publication chargée.</pre>
+</section>
+
+<section id="view-drive" class="panel hidden">
+<h2>Google Drive</h2><p class="muted">Envoie un document texte, Markdown ou HTML dans le dossier partagé avec le compte de service configuré.</p>
+<label for="driveName">Nom du fichier</label><input id="driveName" value="MSDN-formation.md">
+<label for="driveContent">Contenu du document</label><textarea id="driveContent" placeholder="Colle ou rédige ici le contenu à enregistrer dans Drive."></textarea>
+<div class="actions"><button id="driveUpload">Confirmer l'envoi dans Drive</button><span id="driveStatus" class="small"></span></div>
+</section>
+
+<section id="view-audit" class="panel hidden"><h2>Journal du Manager</h2><button id="auditRefresh" class="secondary">Actualiser</button><pre id="auditData" class="pre">Aucune entrée.</pre></section>
+</div>
+</div>
+</section>
+<div id="toast" class="status hidden" role="status" aria-live="polite"></div>
+<style>.msdn-eco{max-width:1120px;margin:28px auto;padding:22px 16px;font-family:inherit;color:inherit;text-align:left}.msdn-eco h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);line-height:1.2}.msdn-eco>p{margin:0 0 16px;opacity:.82;font-size:14px;line-height:1.6}.msdn-eco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.msdn-eco-card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;border:1px solid rgba(21,94,239,.28);background:rgba(21,94,239,.07);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.msdn-eco-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,68,.16);border-color:rgba(21,94,239,.6)}.msdn-eco-card b{font-size:15px;line-height:1.3}.msdn-eco-card span.d{font-size:13px;line-height:1.55;opacity:.85;flex:1}.msdn-eco-ico{font-size:24px;line-height:1}.msdn-eco-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#155EEF);color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important;border:0}.msdn-eco-btn:hover{filter:brightness(1.08)}.msdn-eco-card.priv .msdn-eco-btn{background:transparent;color:inherit!important;border:1px solid rgba(21,94,239,.55)}.msdn-eco-tag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(39,197,217,.18);border:1px solid rgba(39,197,217,.5)}.msdn-eco-card.here{border-style:dashed}@media(prefers-reduced-motion:reduce){.msdn-eco-card{transition:none}.msdn-eco-card:hover{transform:none}}</style><section class="msdn-eco" id="ecosysteme-msdn" aria-label="Applications MS Digital Network"><h2>Applications MS Digital Network</h2><p>Un seul écosystème, plusieurs applications reliées entre elles. Domaine officiel unique : msdigitalnetwork.site.</p><div class="msdn-eco-grid"><article class="msdn-eco-card"><span class="msdn-eco-ico" aria-hidden="true">👤</span><b>MS Digital Network · Espace Membres</b><span class="d">Votre compte, vos Pass, formations, e-books, réseau, messages et portefeuille.</span><a class="msdn-eco-btn" href="https://msdigitalnetwork.site/utilisateur/" rel="noopener">Ouvrir mon espace →</a></article><article class="msdn-eco-card"><span class="msdn-eco-ico" aria-hidden="true">🛍️</span><b>MS CHOP · La boutique</b><span class="d">Achetez et vendez e-books, formations, services et produits. Paiement protégé par Mobile Money, MyNITA et AmanaTa.</span><a class="msdn-eco-btn" href="https://msdigitalnetwork.site/shop/" rel="noopener">Ouvrir MS CHOP →</a></article><article class="msdn-eco-card"><span class="msdn-eco-ico" aria-hidden="true">&lt;/&gt;</span><b>MSDN Web Builder</b><span class="d">Créez, hébergez et mettez à jour vos sites et applications web depuis votre compte MSDN.</span><a class="msdn-eco-btn" href="https://msdigitalnetwork.site/builder/" rel="noopener">Ouvrir Web Builder →</a></article><article class="msdn-eco-card"><span class="msdn-eco-ico" aria-hidden="true">📰</span><b>Conseils & actualités</b><span class="d">Guides pratiques pour lancer et développer un business en ligne au Niger et en Afrique.</span><a class="msdn-eco-btn" href="https://msdigitalnetwork.site/conseils/" rel="noopener">Lire les guides →</a></article><article class="msdn-eco-card"><span class="msdn-eco-ico" aria-hidden="true">📲</span><b>Applications & projets</b><span class="d">Les applications et projets publiés par l’équipe MS Digital Network.</span><a class="msdn-eco-btn" href="https://msdigitalnetwork.site/applications/" rel="noopener">Voir les applications →</a></article><article class="msdn-eco-card"><span class="msdn-eco-ico" aria-hidden="true">IA</span><b>Connecteur Claude (IA)</b><span class="d">Vendeurs : reliez l’assistant Claude à votre boutique depuis « Ma boutique → Connecter Claude ».</span><a class="msdn-eco-btn" href="https://msdigitalnetwork.site/shop/" rel="noopener">Configurer dans MS CHOP →</a></article><article class="msdn-eco-card priv"><span class="msdn-eco-ico" aria-hidden="true">🏛️</span><b>Centre Fondateur</b><span class="msdn-eco-tag">Réservé à la direction</span><span class="d">Pilotage, validations, finances et Growth Engine. Réservé au Fondateur et à l’équipe.</span><a class="msdn-eco-btn" href="https://msdn-fondateur.msdigitalnetwork.workers.dev/fondateur/" rel="nofollow noopener">Accès direction →</a></article><article class="msdn-eco-card priv here"><span class="msdn-eco-ico" aria-hidden="true">IA</span><b>MSDN AI Manager</b><span class="msdn-eco-tag">Vous êtes ici</span><span class="d">Centre de contrôle assisté par IA. Réservé au Fondateur.</span></article></div></section><footer class="footer">MS DIGITAL NETWORK · MS NEXUS AI MANAGER · Les retraits, paiements et opérations financières restent soumis à validation humaine.</footer>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseApp = initializeApp({
+  apiKey: "AIzaSyB70zb-CVp5PY6cOKdb-2zbpg42TCW7Qhk",
+  authDomain: "ms-digital-network.firebaseapp.com",
+  databaseURL: "https://ms-digital-network-default-rtdb.firebaseio.com",
+  projectId: "ms-digital-network",
+  appId: "1:299448754481:web:9f75de7dfe88bb21a39010"
+});
+const auth = getAuth(firebaseApp);
+const $ = id => document.getElementById(id);
+function setManagerTheme(mode){
+  const next=mode==='dark'?'dark':'light';
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem('msdn-theme',next)}catch{}
+  const meta=$('managerThemeColor');if(meta)meta.content=next==='dark'?'#081a38':'#f3f7ff';
+  const toggle=$('managerThemeToggle');if(toggle){toggle.textContent=next==='dark'?'☀️ Mode clair':'🌙 Mode sombre';toggle.setAttribute('aria-label',next==='dark'?'Passer au mode clair':'Passer au mode sombre');toggle.setAttribute('aria-pressed',String(next==='dark'));}
+}
+$('managerThemeToggle')?.addEventListener('click',()=>setManagerTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+const sectionLabels = {
+  members:"Membres",tasks:"Tâches",payments:"Paiements",subscriptions:"Abonnements",
+  withdrawals:"Retraits",passes:"Passes",settings:"Paramètres",media:"Médias",
+  content:"Formations & contenus",marketplace:"Marketplace",marketing:"Campagnes",
+  opportunities:"Opportunités",live:"Direct",community:"Communauté",
+  notifications:"Notifications",applications:"Candidatures",logs:"Journaux MSDN",
+  wallet:"Portefeuille",support:"Support",messages:"Messages",rewards:"Récompenses",
+  activity:"Activité",ai:"Intelligence artificielle"
+};
+let activeSection = "overview";
+let lastOverview = null;
+
+function toast(message, error = false) {
+  $("toast").textContent = message;
+  $("toast").classList.remove("hidden");
+  $("toast").style.borderColor = error ? "#a94c60" : "#2b6b69";
+  $("toast").style.background = error ? "#361b2a" : "#102a36";
+  window.setTimeout(() => $("toast").classList.add("hidden"), 6000);
+}
+
+async function api(path, options = {}) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Session expirée. Reconnecte-toi.");
+  const token = await user.getIdToken();
+  const headers = Object.assign({}, options.headers || {}, { Authorization: "Bearer " + token });
+  if (options.body !== undefined) headers["content-type"] = "application/json";
+  let response;
+  try {
+    response = await fetch("/ia" + path, Object.assign({}, options, {
+      headers,
+      cache: "no-store",
+      signal: options.signal || AbortSignal.timeout(15000)
+    }));
+  } catch (error) {
+    if (error?.name === "TimeoutError" || error?.name === "AbortError") {
+      throw new Error("Le service MSDN met trop de temps à répondre. Vérifie ta connexion puis réessaie.");
+    }
+    throw new Error("Connexion au service MSDN impossible. Vérifie Internet puis réessaie.");
+  }
+  const raw = await response.text();
+  let data;
+  try { data = raw ? JSON.parse(raw) : {}; }
+  catch { throw new Error("Le service MSDN a renvoyé une réponse illisible (HTTP " + response.status + ")."); }
+  if (!response.ok || data.ok === false) {
+    throw new Error(data.message || data.error || "Erreur du service MSDN (HTTP " + response.status + ").");
+  }
+  return data;
+}
+
+function money(value) {
+  return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Number(value || 0)) + " FCFA";
+}
+function pretty(value) {
+  return JSON.stringify(value, null, 2);
+}
+
+const fieldLabels = {
+  id:"Identifiant",uid:"UID",name:"Nom",email:"E-mail",phone:"Téléphone",status:"Statut",
+  role:"Rôle",type:"Type",title:"Titre",description:"Description",amount:"Montant",
+  price:"Prix",currency:"Devise",created_at:"Créé le",createdAt:"Créé le",
+  updated_at:"Mis à jour le",updatedAt:"Mis à jour le",date:"Date",due_date:"Échéance",
+  member_id:"Membre",user_id:"Utilisateur",task_id:"Tâche",payment_id:"Paiement",
+  subscription_id:"Abonnement",reference:"Référence",method:"Méthode",provider:"Fournisseur",
+  category:"Catégorie",message:"Message",reason:"Motif",notes:"Notes",is_active:"Actif",
+  enabled:"Activé",approved:"Approuvé",paid:"Payé",pending:"En attente",
+  // Libellés en français pour les champs les plus fréquents des services MSDN.
+  planId:"Pass",planName:"Pass",planStatus:"État du Pass",autoExpired:"Expiré automatiquement",
+  baseAmount:"Montant de base",cardBrand:"Carte",records:"Enregistrements",payments:"Paiements",
+  announcements:"Annonces",pushKeysConfigured:"Clés d’alerte configurées",pushConfigured:"Alertes configurées",
+  memberAppUrl:"Adresse de l’espace Membres",active:"Actif",audience:"Public visé",failed:"Échecs",kind:"Type",
+  country:"Pays",city:"Ville",balance:"Solde",userUid:"Membre",userEmail:"E-mail",userName:"Nom",
+  verifiedAt:"Confirmé le",paidAt:"Payé le",expiresAt:"Expire le",fee:"Frais",net:"Net",orderId:"Commande",
+  referenceExterne:"Référence",total:"Total",count:"Nombre",members:"Membres",tasks:"Tâches",
+  withdrawals:"Retraits",subscriptions:"Abonnements",wallet:"Portefeuille",reward:"Récompense",sent:"Envoyées",
+  read:"Lu",url:"Lien",photo:"Photo",devise:"Devise",desc:"Description",banned:"Bloqué",code:"Code"
+};
+function fieldLabel(key) {
+  return fieldLabels[key] || String(key).replace(/([A-Z])/g," $1").replace(/[_-]+/g," ").replace(/^./,c=>c.toUpperCase());
+}
+function valueLabel(value) {
+  if(value===null||value===undefined||value==="") return "—";
+  if(typeof value==="boolean") return value ? "Oui" : "Non";
+  // Un horodatage (millisecondes) s'affiche comme une date, pas comme un nombre à 13 chiffres.
+  if(typeof value==="number"&&value>=946684800000&&value<4102444800000) return new Date(value).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
+  if(typeof value==="number") return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(value);
+  if(Array.isArray(value)) return value.length+" élément(s)";
+  if(typeof value==="object") return Object.keys(value).length+" champ(s)";
+  return String(value);
+}
+function visualNode(tag,className,text) {
+  const node=document.createElement(tag);
+  if(className) node.className=className;
+  if(text!==undefined) node.textContent=String(text);
+  return node;
+}
+function renderRecordTable(records, parent) {
+  if(!records.length) { parent.append(visualNode("p","data-empty","Aucune donnée à afficher.")); return; }
+  const objectRecords=records.filter(item=>item&&typeof item==="object"&&!Array.isArray(item));
+  if(!objectRecords.length) {
+    const list=visualNode("ul","data-value-list");
+    records.slice(0,100).forEach(item=>list.append(visualNode("li","",valueLabel(item))));
+    parent.append(list);
+    if(records.length>100) parent.append(visualNode("p","data-footnote","100 premiers éléments affichés sur "+records.length+"."));
+    return;
+  }
+  const keys=[...new Set(objectRecords.slice(0,50).flatMap(item=>Object.keys(item)))].slice(0,8);
+  if(!keys.length) { parent.append(visualNode("p","data-empty","Aucune donnée à afficher.")); return; }
+  const wrap=visualNode("div","data-table-wrap"),table=visualNode("table","data-table");
+  const thead=visualNode("thead"),head=visualNode("tr");
+  keys.forEach(key=>head.append(visualNode("th","",fieldLabel(key))));
+  thead.append(head);table.append(thead);
+  const tbody=visualNode("tbody");
+  records.slice(0,50).forEach(record=>{
+    const tr=visualNode("tr");
+    keys.forEach(key=>{
+      const td=visualNode("td");
+      const value=record&&typeof record==="object"?record[key]:record;
+      if(key==="status"||key==="state") td.append(visualNode("span","data-status",valueLabel(value)));
+      else td.textContent=valueLabel(value);
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  table.append(tbody);wrap.append(table);parent.append(wrap);
+  if(records.length>50) parent.append(visualNode("p","data-footnote","50 premières lignes affichées sur "+records.length+". Le JSON technique contient la réponse complète."));
+}
+function renderSectionVisual(value) {
+  const root=$("sectionVisual");
+  if(!root) return;
+  root.replaceChildren();
+  if(Array.isArray(value)) { renderRecordTable(value,root); return; }
+  if(value&&typeof value==="object") {
+    const entries=Object.entries(value);
+    if(!entries.length) { root.append(visualNode("p","data-empty","Aucune donnée disponible pour cette rubrique.")); return; }
+    const scalar=entries.filter(([,v])=>v===null||["string","number","boolean"].includes(typeof v));
+    if(scalar.length) {
+      const facts=visualNode("dl","data-facts");
+      scalar.forEach(([key,val])=>{
+        facts.append(visualNode("dt","",fieldLabel(key)),visualNode("dd","",valueLabel(val)));
+      });
+      root.append(facts);
+    }
+    entries.filter(([,v])=>v&&typeof v==="object").forEach(([key,val])=>{
+      const group=visualNode("section","data-group");
+      group.append(visualNode("h3","",fieldLabel(key)));
+      if(Array.isArray(val)) renderRecordTable(val,group);
+      else {
+        const nested=Object.entries(val);
+        if(nested.length) {
+          const facts=visualNode("dl","data-facts compact");
+          nested.slice(0,40).forEach(([k,v])=>facts.append(visualNode("dt","",fieldLabel(k)),visualNode("dd","",valueLabel(v))));
+          group.append(facts);
+        } else group.append(visualNode("p","data-empty","Aucun élément."));
+      }
+      root.append(group);
+    });
+    return;
+  }
+  root.append(visualNode("p","data-empty",valueLabel(value)));
+}
+
+async function loadOverview() {
+  $("systemState").textContent = "Connexion aux services…";
+  const [overview, status] = await Promise.all([
+    api("/api/platform/overview"),
+    api("/api/integrations/status")
+  ]);
+  lastOverview = overview;
+  const s = overview.stats || {};
+  const p = overview.pending || {};
+  $("mMembers").textContent = s.members ?? "—";
+  $("mPayments").textContent = s.payments?.total ?? "—";
+  $("mTasks").textContent = p.tasks ?? "—";
+  $("mWithdrawals").textContent = p.withdrawals ?? "—";
+  $("mPaid").textContent = money(s.payments?.paidAmount);
+  $("sampledAt").textContent = "Mis à jour : " + new Date().toLocaleString("fr-FR");
+  const i = status.integrations || {};
+  $("connections").textContent =
+    "Fondateur : connecté\n" +
+    "Membres : " + (i.memberServiceConfigured ? "service relié" : "binding absent") + "\n" +
+    "IA : " + (i.aiConfigured ? "disponible" : "non configurée") + "\n" +
+    "Base D1 : " + (i.databaseConfigured ? "reliée" : "absente") + "\n" +
+    "Telegram Bot : " + (i.botTokenConfigured ? "variable présente" : "variable à ajouter") + "\n" +
+    "Google Drive : " + (i.driveConfigured ? "configuré" : "variables à ajouter");
+  $("systemState").textContent = "Services MSDN accessibles";
+  $("overviewMessage").textContent = "Les chiffres sont lus depuis les services MSDN existants. Aucune opération financière n'est déclenchée ici.";
+}
+
+function showView(name) {
+  ["overview","section","assistant","autonomy","ceo","telegram","drive","audit"].forEach(key => {
+    $("view-" + key).classList.toggle("hidden", key !== name);
+  });
+}
+async function openSection(section) {
+  activeSection = section;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.section === section));
+  if (section === "overview") { showView("overview"); await loadOverview(); return; }
+  if (section === "assistant") { showView("assistant"); return; }
+  if (section === "autonomy") { showView("autonomy"); await loadAutonomy(); return; }
+  if (section === "ceo") { showView("ceo"); await loadCeo(); return; }
+  if (section === "telegram") { showView("telegram"); await loadTelegram(); return; }
+  if (section === "drive") { showView("drive"); return; }
+  if (section === "audit") { showView("audit"); await loadAudit(); return; }
+  if (section === "logs") { showView("section"); $("sectionTitle").textContent = "Journaux MSDN"; await loadSection("logs"); return; }
+  showView("section");
+  $("sectionTitle").textContent = sectionLabels[section] || section;
+  await loadSection(section);
+}
+async function loadSection(section) {
+  $("sectionData").textContent = "Chargement des données autorisées…";
+  $("sectionVisual").replaceChildren(visualNode("p","data-empty","Chargement des données autorisées…"));
+  const data = await api("/api/platform/section?name=" + encodeURIComponent(section));
+  const payload = data.data ?? data;
+  $("sectionData").textContent = pretty(payload);
+  renderSectionVisual(payload);
+}
+async function loadTelegram() {
+  const data = await api("/api/integrations/status");
+  const i = data.integrations || {};
+  $("telegramStatus").textContent =
+    "Bot token : " + (i.botTokenConfigured ? "configuré" : "manquant") + " · " +
+    "Secret webhook : " + (i.webhookSecretConfigured ? "configuré" : "manquant") + " · " +
+    "Chat par défaut : " + (i.defaultChatConfigured ? "configuré" : "manquant");
+  $("telegramChats").textContent = pretty(i.chats || []);
+  $("telegramPosts").textContent = pretty(i.publications || []);
+}
+async function loadCeo() {
+  $("ceoStatus").textContent = "Chargement…";
+  const data = await api("/api/ceo/status");
+  const s = data.settings || {};
+  const c = data.configured || {};
+  $("ceoBriefing").checked = s.dailyBriefing === true;
+  $("ceoTelegram").checked = s.briefingToTelegram === true;
+  $("ceoDrafts").checked = s.hourlyDrafts === true;
+  $("ceoStatus").textContent =
+    "Briefing quotidien : " + (s.dailyBriefing ? "activé" : "désactivé") + " · " +
+    "Moteur IA : " + (c.ai ? "configuré" : "clé à ajouter") + " · " +
+    "Telegram : " + (c.telegram ? "configuré" : "bot ou canal à configurer");
+  const list = data.briefings || [];
+  $("ceoBriefings").textContent = list.length
+    ? list.map(b => new Date(b.createdAt).toLocaleString("fr-FR") + (b.telegramSent ? " · envoyé sur Telegram" : b.telegramError ? " · Telegram : " + b.telegramError : "") + "\n" + b.text).join("\n\n———\n\n")
+    : "Aucun briefing pour le moment.";
+}
+async function setChat(active) {
+  const id = $("chatAllowId").value.trim();
+  if (!id) return toast("Colle d'abord l'identifiant du chat.", true);
+  if (active && !window.confirm("Autoriser ce chat à recevoir des publications ?")) return;
+  try {
+    await api("/api/integrations/telegram/chat", { method: "POST", body: JSON.stringify({ chat_id: id, active }) });
+    toast(active ? "Chat autorisé." : "Chat retiré.");
+    await loadTelegram();
+  } catch (e) { toast(e.message, true); }
+}
+async function loadAudit() {
+  const data = await api("/api/manager/audit");
+  $("auditData").textContent = pretty(data.records || []);
+}
+
+async function loadAutonomy() {
+  $("autonomyStatus").textContent = "Chargement…";
+  const data = await api("/api/autonomy/status");
+  const c = data.config || {};
+  const state = data.state || {};
+  $("autonomyEnabled").checked = c.enabled === true;
+  $("autonomyApprove").checked = c.autoApprove !== false;
+  $("autonomyReject").checked = c.autoReject !== false;
+  $("autonomyTaskCap").value = Number(c.maxRewardPerTask ?? 1000);
+  $("autonomyDailyCap").value = Number(c.dailyRewardCap ?? 5000);
+  $("autonomyStatus").textContent = c.enabled
+    ? "Actif · contrôle automatique toutes les 5 minutes"
+    : "Désactivé · aucun traitement automatique";
+  const last = state.lastRun || null;
+  $("autonomyLastRun").textContent = state.lastRunAt
+    ? "Dernier contrôle : " + new Date(state.lastRunAt).toLocaleString("fr-FR")
+    : "Aucune exécution enregistrée.";
+  $("autonomyActivity").textContent = last ? pretty(last) : "Aucun résultat pour le moment.";
+}
+
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("loginForm").querySelector("button[type='submit'],button:not([type])");
+  if (button) { button.disabled = true; button.textContent = "Connexion en cours…"; }
+  $("loginMessage").textContent = "Contact du serveur Firebase…";
+  const timeout = new Promise((_, reject) => window.setTimeout(
+    () => reject(new Error("Délai dépassé : Firebase ne répond pas. Vérifie ta connexion Internet, puis réessaie. Si le problème continue, l'authentification Firebase du projet doit être vérifiée.")),
+    15000
+  ));
+  try {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const credential = await Promise.race([signInWithEmailAndPassword(auth, email, password), timeout]);
+    $("password").value = "";
+    // Explicitly reveal the Manager after Firebase confirms the credentials;
+    // do not rely solely on the asynchronous auth-state observer.
+    $("login").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("logout").classList.remove("hidden");
+    $("identity").textContent = credential.user.email || "Session Firebase";
+    $("systemState").textContent = "Compte Firebase reconnu · vérification MSDN…";
+    $("loginMessage").textContent = "";
+    try {
+      await openSection("overview");
+    } catch (managerError) {
+      $("systemState").textContent = "Firebase connecté · accès MSDN à vérifier";
+      $("overviewMessage").textContent = "Connexion Firebase réussie, mais le service Fondateur n'a pas répondu correctement : " + managerError.message;
+      toast("Session ouverte. Erreur du service MSDN : " + managerError.message, true);
+    }
+  } catch (error) {
+    const messages = {
+      "auth/invalid-credential": "Adresse e-mail ou mot de passe incorrect.",
+      "auth/user-not-found": "Aucun compte ne correspond à cette adresse.",
+      "auth/wrong-password": "Mot de passe incorrect.",
+      "auth/too-many-requests": "Trop de tentatives. Attends quelques minutes.",
+      "auth/network-request-failed": "Connexion réseau impossible vers Firebase. Vérifie Internet et réessaie.",
+      "auth/operation-not-allowed": "La connexion par e-mail et mot de passe n'est pas activée dans Firebase Authentication.",
+      "auth/invalid-api-key": "La clé Firebase du projet est invalide."
+    };
+    $("loginMessage").textContent = messages[error.code] || error.message || "Échec de connexion.";
+  } finally {
+    if (button) { button.disabled = false; button.textContent = "Se connecter"; }
+  }
+});
+$("logout").addEventListener("click", () => signOut(auth));
+$("refresh").addEventListener("click", () => openSection("overview").catch(e => toast(e.message, true)));
+$("nav").addEventListener("click", event => {
+  const button = event.target.closest("button[data-section]");
+  if (!button) return;
+  openSection(button.dataset.section).catch(e => toast(e.message, true));
+});
+$("reloadSection").addEventListener("click", () => loadSection(activeSection).catch(e => toast(e.message, true)));
+$("askAI").addEventListener("click", async () => {
+  const prompt = $("prompt").value.trim();
+  if (!prompt) return toast("Écris ta demande à l'assistant.", true);
+  $("aiResponse").textContent = "Analyse en cours…";
+  try {
+    const result = await api("/api/platform/assistant", { method: "POST", body: JSON.stringify({ prompt }) });
+    const value = result.result?.response || result.result?.output || result.result;
+    $("aiResponse").textContent = typeof value === "string" ? value : pretty(value);
+  } catch (error) {
+    $("aiResponse").textContent = error.message;
+  }
+});
+$("clearAI").addEventListener("click", () => { $("prompt").value = ""; $("aiResponse").textContent = "Les réponses apparaîtront ici."; });
+$("prepareDrive")?.addEventListener("click", () => { const text = $("aiResponse").textContent.trim(); if (!text || text === "Les réponses apparaîtront ici.") return toast("Aucun texte IA à transférer.", true); $("driveContent").value = text; $("driveName").value = "MSDN-contenu-" + new Date().toISOString().slice(0,10) + ".md"; openSection("drive").catch(e => toast(e.message, true)); });
+$("prepareTelegram")?.addEventListener("click", () => { const text = $("aiResponse").textContent.trim(); if (!text || text === "Les réponses apparaîtront ici.") return toast("Aucun texte IA à transférer.", true); $("telegramText").value = text.slice(0,4096); openSection("telegram").catch(e => toast(e.message, true)); });
+$("telegramRefresh").addEventListener("click", () => loadTelegram().catch(e => toast(e.message, true)));
+$("telegramSetup").addEventListener("click", async () => {
+  if (!window.confirm("Configurer le webhook Telegram sur ce Worker ?")) return;
+  try { const r = await api("/api/integrations/telegram/setup", { method: "POST", body: "{}" }); toast("Webhook Telegram configuré : " + r.webhookUrl); await loadTelegram(); }
+  catch (e) { toast(e.message, true); }
+});
+$("telegramTest").addEventListener("click", async () => {
+  if (!window.confirm("Envoyer un message de test au chat Telegram par défaut ?")) return;
+  try { await api("/api/integrations/telegram/test", { method: "POST", body: "{}" }); toast("Message de test envoyé."); await loadTelegram(); }
+  catch (e) { toast(e.message, true); }
+});
+$("telegramSend").addEventListener("click", async () => {
+  const text = $("telegramText").value.trim();
+  if (!text) return toast("Écris d'abord le message.", true);
+  if (!window.confirm("Confirmer la publication de ce message sur Telegram ?")) return;
+  try {
+    await api("/api/integrations/telegram/send", {
+      method: "POST",
+      body: JSON.stringify({ chat_id: $("chatId").value.trim() || null, text, confirm: true })
+    });
+    $("telegramText").value = "";
+    toast("Publication Telegram envoyée.");
+    await loadTelegram();
+  } catch (e) { toast(e.message, true); }
+});
+$("driveUpload").addEventListener("click", async () => {
+  const name = $("driveName").value.trim();
+  const content = $("driveContent").value;
+  if (!name || !content.trim()) return toast("Nom et contenu requis.", true);
+  if (!window.confirm("Envoyer ce document dans le dossier Google Drive configuré ?")) return;
+  $("driveStatus").textContent = "Envoi en cours…";
+  try {
+    const r = await api("/api/integrations/drive/upload", {
+      method: "POST",
+      body: JSON.stringify({ name, content, mimeType: "text/markdown", confirm: true })
+    });
+    $("driveStatus").textContent = "Document ajouté : " + (r.file.webViewLink || r.file.name);
+    toast("Document enregistré dans Google Drive.");
+  } catch (e) { $("driveStatus").textContent = e.message; toast(e.message, true); }
+});
+$("chatAllow").addEventListener("click", () => setChat(true));
+$("chatRevoke").addEventListener("click", () => setChat(false));
+$("ceoRefresh").addEventListener("click", () => loadCeo().catch(e => toast(e.message, true)));
+$("ceoSave").addEventListener("click", async () => {
+  try {
+    await api("/api/ceo/config", { method: "POST", body: JSON.stringify({
+      dailyBriefing: $("ceoBriefing").checked,
+      briefingToTelegram: $("ceoTelegram").checked,
+      hourlyDrafts: $("ceoDrafts").checked
+    }) });
+    toast("Réglages du CEO IA enregistrés.");
+    await loadCeo();
+  } catch (e) { toast(e.message, true); }
+});
+$("ceoRun").addEventListener("click", async () => {
+  if (!window.confirm("Préparer un briefing maintenant ? Il sera envoyé sur Telegram seulement si l'envoi est activé.")) return;
+  $("ceoStatus").textContent = "Préparation du briefing…";
+  try {
+    await api("/api/ceo/run", { method: "POST", body: "{}" });
+    toast("Briefing préparé.");
+    await loadCeo();
+  } catch (e) { $("ceoStatus").textContent = e.message; toast(e.message, true); }
+});
+$("auditRefresh").addEventListener("click", () => loadAudit().catch(e => toast(e.message, true)));
+$("autonomyRefresh").addEventListener("click", () => loadAutonomy().catch(e => toast(e.message, true)));
+$("autonomySave").addEventListener("click", async () => {
+  const maxTask = Number($("autonomyTaskCap").value);
+  const maxDaily = Number($("autonomyDailyCap").value);
+  if (!Number.isInteger(maxTask) || maxTask < 0 || maxTask > 10000) return toast("Le plafond par tâche doit être entre 0 et 10 000 FCFA.", true);
+  if (!Number.isInteger(maxDaily) || maxDaily < 0 || maxDaily > 50000) return toast("Le plafond quotidien doit être entre 0 et 50 000 FCFA.", true);
+  try {
+    await api("/api/autonomy/config", { method: "POST", body: JSON.stringify({
+      action: "save",
+      enabled: $("autonomyEnabled").checked,
+      autoApprove: $("autonomyApprove").checked,
+      autoReject: $("autonomyReject").checked,
+      maxRewardPerTask: maxTask,
+      dailyRewardCap: maxDaily,
+      maxPerRun: 5
+    }) });
+    toast("Règles du Fondateur IA enregistrées.");
+    await loadAutonomy();
+  } catch (e) { toast(e.message, true); }
+});
+$("autonomyRun").addEventListener("click", async () => {
+  if (!window.confirm("Lancer maintenant l’examen des preuves en attente ? Les limites configurées restent appliquées.")) return;
+  $("autonomyActivity").textContent = "Examen en cours…";
+  try {
+    const result = await api("/api/autonomy/run", { method: "POST", body: JSON.stringify({ action: "run" }) });
+    $("autonomyActivity").textContent = pretty(result.result || result);
+    toast("Examen terminé.");
+    await loadAutonomy();
+  } catch (e) { $("autonomyActivity").textContent = e.message; toast(e.message, true); }
+});
+
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    $("login").classList.remove("hidden");
+    $("app").classList.add("hidden");
+    $("logout").classList.add("hidden");
+    $("identity").textContent = "Non connecté";
+    return;
+  }
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
+  $("identity").textContent = user.email || "Session Firebase";
+  try {
+    await openSection("overview");
+    $("loginMessage").textContent = "";
+  } catch (error) {
+    // Keep the Firebase session: the password may already be valid while the
+    // Founder service authorization or its API route is failing.
+    $("systemState").textContent = "Compte connecté · accès MSDN à vérifier";
+    $("overviewMessage").textContent = "Firebase a ouvert la session, mais le service MSDN a refusé ou n'a pas répondu : " + error.message;
+    toast("Compte Firebase connecté, mais vérification MSDN impossible : " + error.message, true);
+  }
+});
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/ia/sw.js",{scope:"/ia/",updateViaCache:"none"}).catch(()=>{}));}</script>
+</body>
+</html>

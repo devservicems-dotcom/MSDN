@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (relativePath) => readFileSync(resolve(appRoot, relativePath), "utf8");
+const route = read("src/routes/index.tsx");
+const seo = read("src/lib/shop-seo.ts");
+const server = read("src/server.ts");
+const catalogue = read("src/lib/public-catalogue.server.ts");
+assert.doesNotMatch(route, /ssr:\s*false/, "La page Boutique doit conserver le rendu serveur.");
+assert.match(route, /SHOP_TITLE/);
+assert.match(route, /SHOP_DESCRIPTION/);
+assert.match(route, /SHOP_JSON_LD/);
+assert.match(route, /type: "application\/ld\+json"/);
+assert.match(seo, /MS CHOP — La marketplace de toute l’Afrique/);
+assert.match(server, /\/shop\/catalogue/);
+assert.match(catalogue, /<h1/);
+console.log("Test SEO Boutique OK : métadonnées SSR, JSON-LD et catalogue public indexable.");

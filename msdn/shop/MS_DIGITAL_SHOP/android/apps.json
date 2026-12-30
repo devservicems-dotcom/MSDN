@@ -1,0 +1,8 @@
+[
+  {"id": "shop", "file": "MS-CHOP-Boutique", "pkg": "site.msdigitalnetwork.shop", "name": "MS CHOP", "url": "https://msdigitalnetwork.site/shop/", "color": "#0B122E", "icon": "../shop/MS_DIGITAL_SHOP/public/icons/icon-512.png"},
+  {"id": "livreur", "file": "MSDN-Delivery-Livreur", "pkg": "site.msdigitalnetwork.delivery", "name": "MSDN Delivery", "url": "https://msdigitalnetwork.site/shop/livreur", "color": "#0B122E", "icon": "../shop/MS_DIGITAL_SHOP/public/icons/icon-512.png", "badge": "🛵"},
+  {"id": "membres", "file": "MSDN-Membres", "pkg": "site.msdigitalnetwork.membres", "name": "MS Digital Network", "url": "https://msdigitalnetwork.site/utilisateur/", "color": "#0B1F44", "icon": "../security/msdn-project/member/public/icons/msdn-member-logo.png"},
+  {"id": "fondateur", "file": "MSDN-Fondateur", "pkg": "site.msdigitalnetwork.fondateur", "name": "MSDN Fondateur", "url": "https://msdigitalnetwork.site/fondateur/", "color": "#0B1F44", "icon": "../security/msdn-project/founder/public/fondateur/assets/icons/icon-512.png"},
+  {"id": "studio", "file": "MS-Agent-Studio", "pkg": "site.msdigitalnetwork.agentstudio", "name": "MS Agent Studio", "url": "https://ms-agent-studio.msdigitalnetwork.workers.dev/", "color": "#0B1437", "icon": "../shop/MS_DIGITAL_SHOP/agent-studio/public/icons/icon-512.png"},
+  {"id": "ia", "file": "MSDN-Gestionnaire-IA", "pkg": "site.msdigitalnetwork.gestionnaireia", "name": "MSDN Gestionnaire IA", "url": "https://msdigitalnetwork.site/ia/", "color": "#050D2C", "icon": "../security/msdn-project/msdn-ai-manager/public/icon-512.png"}
+]

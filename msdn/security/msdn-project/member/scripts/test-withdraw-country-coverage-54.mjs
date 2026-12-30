@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const ui = readFileSync("public/utilisateur/app.js", "utf8");
+const server = readFileSync("server/withdrawal-action.js", "utf8");
+const helper = readFileSync("server/_withdrawal.js", "utf8");
+const founder = readFileSync("../founder/server/founder/msdn-operations.mjs", "utf8");
+const uiBlock = ui.match(/const WD_COUNTRIES=\[(.*?)\];\s*const WD_COUNTRY_NAMES/s)?.[1] ?? "";
+const uiCodes = [...uiBlock.matchAll(/\['([A-Z]{2})','/g)].map(x => x[1]);
+const serverBlock = server.match(/const WD_COUNTRY_CODES = new Set\('([^']+)'\.split/)?.[1] ?? "";
+const serverCodes = serverBlock.split(/\s+/).filter(Boolean);
+assert.equal(uiCodes.length, 54, "L’écran doit proposer les 54 pays africains.");
+assert.deepEqual([...new Set(uiCodes)].sort(), [...serverCodes].sort(), "L’interface et le serveur doivent partager la même liste ISO2.");
+assert.match(server, /countryCode === "NE" \? 2000 : UEMOA_COUNTRIES\.has\(countryCode\) \? 2000 : 3000/u, "Les seuils doivent être appliqués côté serveur (Niger et UEMOA 2 000, autres pays africains 3 000 FCFA).");
+assert.match(ui, /countryCode==='NE'\?2000:WD_UEMOA\.has\(countryCode\)\?2000:WD_DEFAULT_MIN/u, "Les seuils affichés doivent suivre la règle Niger/UEMOA à 2 000 FCFA.");
+assert.match(helper, /minimum = WD_MIN/u, "La validation métier doit accepter un seuil défini par pays.");
+assert.match(founder, /const wmCountries = \[\.\.\.new Set\(requestedCountries/u, "Le Centre Fondateur doit enregistrer les pays autorisés par méthode.");
+assert.match(founder, /WD_COUNTRY_CODES\.has\(code\)/u, "Le Centre Fondateur doit rejeter les codes pays inconnus.");
+console.log("Couverture retrait : liste 54 pays cohérente et validation serveur : OK.");

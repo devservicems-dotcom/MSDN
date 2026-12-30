@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ms-agent-studio",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-12-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "assets": { "directory": "./dist/client", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ms-agent-studio-db", "database_id": "8942cf6d-fbfc-476b-bdfd-e7dfceb07f34", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "ms-agent-studio-files" }
+  ],
+  "services": [
+    { "binding": "MEMBER", "service": "msdn-membres", "environment": "production" }
+  ],
+  "vars": {
+    "MSDN_STORAGE_API_URL": "https://storage.msdigitalnetwork.site",
+    "APP_ORIGIN": "https://ms-agent-studio.msdigitalnetwork.workers.dev",
+    "MSDN_FIREBASE_PROJECT_ID": "ms-digital-network"
+  }
+}

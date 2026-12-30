@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read = p => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+const app = read('../public/utilisateur/app.js');
+const initiate = read('../server/payment-initiate.js');
+const worker = read('../src/worker.js');
+const html = read('../public/utilisateur/index.html');
+// Pass/Partner Visa-Mastercard payments must use KomiPay PI, not Guichet-KomiPay.
+assert.match(app, /const endpoint='\/fn\/payment-initiate';const requestBody=payload/);
+assert.doesNotMatch(app, /gatewayMode|payment-gateway|msdnGatewayEmbed|msdnGatewayFrame/i);
+assert.doesNotMatch(app, /id=\"msdnGatewayEmbed\"|id=\"msdnGatewayFrame\"/);
+assert.match(app, /mobileMoney:activeMethod,payerName,payerPhone,dialCode,\.\.\.\(cardData\?\{card:cardData,browserInfo:/);
+assert.match(app, /cardFields\.hidden=!isCard/);
+assert.match(app, /i\.disabled=!isCard;i\.required=isCard/);
+assert.doesNotMatch(app, /Payer par carte Visa \/ Mastercard/, 'La carte bancaire est retirée des écrans membres.');
+assert.match(initiate, /mobile_money: "bank_card"/);
+assert.match(initiate, /crypt-cvv/);
+assert.match(initiate, /b2c_standard/);
+assert.match(initiate, /requestHeaders\.keypass/);
+assert.match(initiate, /numero_carte_bancaire: cardNumber/);
+assert.match(initiate, /cvv_number: encryptedCvv/);
+assert.match(initiate, /referenceTransaction, providerReferenceExterne, referenceMissing: !hasVerificationReference/);
+assert.match(worker, /'payment-initiate': h_payment_initiate/);
+assert.match(html, /app\.js\?v=[^"']+/);
+console.log('KomiPay direct PI card routing tests: OK (GK disabled for Pass, card fields, CVV encryption, B2C Standard)');

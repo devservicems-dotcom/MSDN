@@ -1,0 +1,239 @@
+{
+  "msdn_v3_shop_node": {
+    "profiles": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.child('uid').val() === $uid"
+      }
+    },
+    "stores": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && (auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43' || (newData.child('ownerUid').val() === auth.uid && root.child('msdn/v3/users/'+auth.uid+'/banned').val() !== true && (data.child('ownerUid').val() === auth.uid || (!data.exists() && $uid === auth.uid && !root.child('msdn/v3/shop/stores/'+auth.uid).exists()) || (root.child('msdn/v3/users/'+auth.uid+'/planStatus').val() === 'active' && root.child('msdn/v3/users/'+auth.uid+'/planId').isString() && root.child('msdn/v3/users/'+auth.uid+'/planId').val().matches(/(?i).*vip.*/)) || root.child('msdn/v3/shop/entitlements/'+auth.uid+'/shopCreation/status').val() === 'paid')))",
+        ".validate": "!newData.exists() || (newData.child('ownerUid').isString() && newData.child('ownerUid').val().length > 0 && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (newData.child('status').val() === 'draft' || newData.child('status').val() === 'published' || newData.child('status').val() === 'paused'))"
+      }
+    },
+    "products": {
+      ".read": true,
+      ".indexOn": [
+        "sellerUid"
+      ],
+      "$id": {
+        ".write": "auth != null && (auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43' || (root.child('msdn/v3/users/'+auth.uid+'/banned').val() !== true && (((!newData.child('storeId').exists() && root.child('msdn/v3/shop/stores/'+auth.uid+'/ownerUid').val() === auth.uid) || (newData.child('storeId').exists() && root.child('msdn/v3/shop/stores/'+newData.child('storeId').val()+'/ownerUid').val() === auth.uid)) && data.child('moderationStatus').val() !== 'blocked' && (!data.exists() || data.child('sellerUid').val() === auth.uid) && (!newData.exists() || newData.child('sellerUid').val() === auth.uid) && newData.child('moderationStatus').val() === data.child('moderationStatus').val()))",
+        ".validate": "!newData.exists() || (newData.child('id').val() === $id && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 120 && newData.child('price').isNumber() && newData.child('price').val() >= 0)"
+      }
+    },
+    "productFiles": {
+      "$id": {
+        ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43' || (auth != null && data.child('sellerUid').val() === auth.uid)",
+        ".write": "auth != null && (auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43' || (root.child('msdn/v3/users/'+auth.uid+'/banned').val() !== true && root.child('msdn/v3/shop/products/'+$id+'/sellerUid').val() === auth.uid && ((root.child('msdn/v3/shop/products/'+$id+'/storeId').exists() && root.child('msdn/v3/shop/stores/'+root.child('msdn/v3/shop/products/'+$id+'/storeId').val()+'/ownerUid').val() === auth.uid) || (!root.child('msdn/v3/shop/products/'+$id+'/storeId').exists() && root.child('msdn/v3/shop/stores/'+auth.uid+'/ownerUid').val() === auth.uid)) && (!data.exists() || data.child('sellerUid').val() === auth.uid) && newData.child('sellerUid').val() === auth.uid))",
+        ".validate": "!newData.exists() || (newData.child('sellerUid').isString() && newData.child('storagePath').isString() && newData.child('storagePath').val().beginsWith('shop/'+newData.child('sellerUid').val()+'/products/'+$id+'/file-') && !newData.child('url').exists())"
+      }
+    },
+    "library": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "false"
+      }
+    },
+    "buyerOrders": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        "$id": {
+          ".write": "false",
+          "status": {
+            ".write": "auth != null && data.parent().child('sellerUid').val() === auth.uid && data.val() === 'paid' && newData.val() === 'delivered'"
+          }
+        }
+      },
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'"
+    },
+    "sellerOrders": {
+      "$seller": {
+        ".read": "auth != null && (auth.uid === $seller || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        "$id": {
+          ".write": "false",
+          "status": {
+            ".write": "auth != null && auth.uid === $seller && data.val() === 'paid' && newData.val() === 'delivered'"
+          }
+        }
+      },
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'"
+    },
+    "entitlements": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid || auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+        ".write": "false"
+      }
+    },
+    "payments": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid || auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+        ".write": "false"
+      }
+    },
+    "badges": {
+      ".read": true,
+      ".write": "false"
+    },
+    "favorites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$id": {
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "support": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid || auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+        "$id": {
+          ".write": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43' || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'open')",
+          ".validate": "newData.child('id').val() === $id && newData.child('subject').isString() && newData.child('subject').val().length > 0 && newData.child('subject').val().length <= 120 && newData.child('message').isString() && newData.child('message').val().length > 0 && newData.child('message').val().length <= 2000"
+        }
+      }
+    },
+    "reviews": {
+      "$product": {
+        ".read": true,
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && root.child('msdn/v3/shop/library/'+$uid+'/'+$product+'/active').val() === true",
+          ".validate": "newData.child('uid').val() === $uid && newData.child('rating').isNumber() && newData.child('rating').val() >= 1 && newData.child('rating').val() <= 5 && newData.child('text').isString() && newData.child('text').val().length <= 1000"
+        }
+      }
+    },
+    "notifications": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "false",
+        "$id": {
+          "read": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    },
+    "audit": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      ".write": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'"
+    },
+    "inventory": {
+      ".read": "false",
+      ".write": "false"
+    },
+    "checkoutLocks": {
+      ".read": "false",
+      ".write": "false"
+    },
+    "promotions": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid || auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+        ".write": "auth != null && (auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43' || (newData.child('ownerUid').val() === auth.uid && root.child('msdn/v3/users/'+auth.uid+'/banned').val() !== true && (data.child('ownerUid').val() === auth.uid || (!data.exists() && $uid === auth.uid && !root.child('msdn/v3/shop/stores/'+auth.uid).exists()) || (root.child('msdn/v3/users/'+auth.uid+'/planStatus').val() === 'active' && root.child('msdn/v3/users/'+auth.uid+'/planId').isString() && root.child('msdn/v3/users/'+auth.uid+'/planId').val().matches(/(?i).*vip.*/)) || root.child('msdn/v3/shop/entitlements/'+auth.uid+'/shopCreation/status').val() === 'paid')))",
+        "$id": {
+          ".validate": "newData.child('id').val() === $id && newData.child('sellerUid').val() === $uid && newData.child('code').isString() && newData.child('code').val().matches(/^[A-Z0-9_-]{3,30}$/) && newData.child('percent').isNumber() && newData.child('percent').val() >= 1 && newData.child('percent').val() <= 100 && newData.child('maxUses').isNumber() && newData.child('maxUses').val() >= 0 && newData.child('startsAt').isNumber() && newData.child('endsAt').isNumber() && newData.child('endsAt').val() > newData.child('startsAt').val() && newData.child('active').isBoolean()"
+        }
+      }
+    },
+    "promotionUses": {
+      ".write": "false",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "promotionReservations": {
+      ".read": "false",
+      ".write": "false"
+    },
+    "avatars": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 2000)"
+      }
+    },
+    "reports": {
+      ".read": "auth != null && (auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43' || root.child('msdn/v3/shop/staff/'+auth.uid+'/role').val() === 'moderator')",
+      "$id": {
+        ".write": "auth != null && (auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43' || (data.exists() && root.child('msdn/v3/shop/staff/'+auth.uid+'/role').val() === 'moderator') || (!data.exists() && newData.child('reporterUid').val() === auth.uid && newData.child('status').val() === 'open'))",
+        ".validate": "!newData.exists() || (newData.hasChildren(['id','type','targetId','targetUid','reason','status','createdAt','reporterUid']) && newData.child('id').val() === $id && (newData.child('type').val() === 'product' || newData.child('type').val() === 'store') && newData.child('reason').isString() && newData.child('reason').val().length <= 200 && (!newData.child('details').exists() || newData.child('details').val().length <= 1000))"
+      }
+    },
+    "staff": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".write": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+        ".validate": "!newData.exists() || (newData.child('uid').val() === $uid && (newData.child('role').val() === 'moderator' || newData.child('role').val() === 'support'))",
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')"
+      }
+    },
+    "refundRequests": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "false",
+        "$id": {
+          ".write": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+          ".validate": "!newData.exists() || newData.hasChildren(['id','uid','orderId','amount','status','createdAt'])"
+        }
+      }
+    },
+    "withdrawalRequests": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "false",
+        "$id": {
+          ".write": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+          ".validate": "!newData.exists() || newData.hasChildren(['id','uid','amount','status','createdAt'])"
+        }
+      }
+    },
+    "affiliates": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "false"
+      }
+    },
+    "affiliateCodes": {
+      ".read": "false",
+      ".write": "false"
+    },
+    "affiliateCommissions": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "false"
+      }
+    },
+    "affiliateWithdrawalRequests": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "false",
+        "$id": {
+          ".write": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+          ".validate": "!newData.exists() || newData.hasChildren(['id','uid','kind','amount','status','createdAt'])"
+        }
+      }
+    },
+    "affiliateClickStats": {
+      ".read": "auth != null && auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "false"
+      }
+    },
+    "motionDesigns": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === '8hq8VLvE3VXVPNANM6kyuWmw4k43')",
+        ".write": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+/* MSDN « Simple 2027 » (AI Manager) — chargé en dernier. Présentation uniquement.
+   Sur téléphone, l'en-tête, le bloc « Centre de contrôle » et le menu occupaient tout le premier écran :
+   ils tiennent maintenant en trois lignes et le contenu apparaît tout de suite. */
+@media (max-width:820px){
+  /* En-tête sur une ligne */
+  html body .shell>.top{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:8px 10px!important;margin:0 0 8px!important}
+  html body .shell>.top .brand{min-width:0!important;flex:1 1 auto!important;gap:8px!important}
+  html body .shell>.top .brand strong{display:block;font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .shell>.top .brand .small{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .shell>.top .brand .logo{width:38px!important;height:38px!important;flex:0 0 38px!important;font-size:13px!important}
+  html body .shell>.top .top-actions{flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important;width:auto!important}
+  html body .shell>.top #identity{display:none!important}
+  html body .shell>.top #managerThemeToggle{width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;padding:0!important;font-size:0!important;border-radius:14px!important;display:grid!important;place-items:center!important}
+  html body .shell>.top #managerThemeToggle::before{content:"🌙";font-size:18px;line-height:1}
+  html body .shell>.top #managerThemeToggle[aria-pressed="true"]::before{content:"☀️"}
+  html body .shell>.top #logout{width:auto!important;min-width:0!important;height:42px!important;padding:0 12px!important;font-size:12.5px!important;border-radius:14px!important;margin:0!important}
+
+  /* « Centre de contrôle » : une ligne, sans texte d'explication */
+  html body #app>.sectionhead{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:10px 12px!important;margin:0 0 8px!important;border-radius:16px!important}
+  html body #app>.sectionhead>div:first-child{flex:1 1 auto!important;min-width:0!important}
+  html body #app>.sectionhead h1{font-size:17px!important;line-height:1.2!important;white-space:nowrap}
+  html body #app>.sectionhead .muted{display:none!important}
+  html body #app>.sectionhead .actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;width:auto!important;margin:0!important}
+  html body #app>.sectionhead #refresh{width:auto!important;min-width:0!important;height:38px!important;padding:0 12px!important;font-size:12.5px!important;margin:0!important}
+  html body #app>.sectionhead #systemState{max-width:120px!important;width:auto!important;font-size:10.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important}
+
+  /* Menu : une rangée qui défile, toujours visible en haut */
+  html body #app .layout{display:block!important}
+  html body #app #nav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;height:auto!important;padding:8px!important;margin:0 0 10px!important;border-radius:16px!important;position:sticky!important;top:6px!important;z-index:30!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  html body #app #nav::-webkit-scrollbar{display:none}
+  html body #app #nav .nav-group{display:block!important;flex:0 0 auto!important;white-space:nowrap!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;max-height:none!important;overflow:visible!important;width:auto!important;min-width:0!important}
+  html body #app #nav .nav-group>summary,html body #app #nav .nav-group-title{display:none!important}
+  html body #app #nav button[data-section]{display:inline-block!important;width:auto!important;min-width:0!important;height:38px!important;min-height:38px!important;padding:0 13px!important;margin:0 3px 0 0!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important;border:1px solid rgba(37,99,235,.18)!important;text-align:center!important}
+  html body #app #nav button[data-section].active{background:linear-gradient(135deg,#1d4ed8,#0ea5e9)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 16px -8px rgba(29,78,216,.7)!important}
+
+  /* Contenu */
+  html body #app .content>.panel{border-radius:18px!important;padding:14px!important}
+  html body #app .content>.panel h2{font-size:20px!important;margin-top:0!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  html body #app .content>.panel:not(.hidden){animation:msdnMgrIn .34s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes msdnMgrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+/* Tableaux : sur téléphone ils défilent sur le côté au lieu d'écraser les colonnes lettre par lettre. */
+@media (max-width:820px){
+  html body #app .content table{display:block!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  html body #app .content table th,html body #app .content table td{min-width:108px!important;word-break:normal!important;overflow-wrap:normal!important;white-space:normal!important;vertical-align:top!important}
+}

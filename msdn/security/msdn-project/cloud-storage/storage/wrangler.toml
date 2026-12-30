@@ -1,0 +1,45 @@
+name = "msdn-storage-api"
+main = "worker.js"
+compatibility_date = "2026-12-25"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+MSDN_STORAGE_API_URL = "https://storage.msdigitalnetwork.site"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "msdn-storage-catalog"
+database_id = "a9c2de0f-8219-482f-88b5-b2f710600c88"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "msdn-media-storage"
+[[r2_buckets]]
+binding = "STUDIO"
+bucket_name = "ms-agent-studio-files"
+[[r2_buckets]]
+binding = "CODE"
+bucket_name = "ms-code-ai-uploads"
+[[r2_buckets]]
+binding = "MANGA"
+bucket_name = "ms-manga-media"
+[[r2_buckets]]
+binding = "DELIVERY"
+bucket_name = "msdn-delivery-evidence"
+[[r2_buckets]]
+binding = "GROWTH"
+bucket_name = "msdn-growth-assets"
+[[r2_buckets]]
+binding = "VCF"
+bucket_name = "msdn-vcf-storage"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
+head_sampling_rate = 1

@@ -1,0 +1,18 @@
+/* MSDN Founder Center — final dashboard visual v150 */
+:root{--fn-ink:#0b1f44;--fn-navy:#071a36;--fn-blue:#1769e8;--fn-line:rgba(20,68,130,.14)}
+html,body{background:#f3f6fc;color:var(--fn-ink);font-family:Manrope,"DM Sans",system-ui,sans-serif}
+body{font-feature-settings:"ss01" on,"cv11" on;text-rendering:optimizeLegibility}
+main,#app,.founder-app,.fn-workspace{max-width:100%;min-width:0}
+main .panel,#app .panel,.card,.dashboard-card,.stat-card,.metric-card,.workspace-card,.content-card{border:1px solid var(--fn-line)!important;border-radius:20px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 12px 34px rgba(10,42,89,.055)!important}
+header,.topbar,.fn-topbar{background:rgba(255,255,255,.9)!important;border-bottom:1px solid var(--fn-line)!important;backdrop-filter:blur(18px)}
+aside,.sidebar,.fn-sidebar{background:linear-gradient(180deg,#071a36,#0c3260)!important;color:#eaf3ff!important;border-right:1px solid #ffffff18!important}
+aside a,.sidebar a,.fn-sidebar a{border-radius:12px;transition:background .16s ease,transform .16s ease}
+aside a:hover,.sidebar a:hover,.fn-sidebar a:hover{background:#ffffff15!important;transform:translateX(2px)}
+h1,h2,h3{letter-spacing:-.035em;color:var(--fn-ink)}
+button,.btn,a.button{border-radius:12px;font-weight:800;transition:transform .15s ease,box-shadow .15s ease}
+button:active,.btn:active{transform:translateY(1px)}
+button.primary,.btn-primary,.btn.primary{background:linear-gradient(120deg,#155bd0,#2485f2)!important;box-shadow:0 8px 18px rgba(23,105,232,.18)}
+input,select,textarea{border:1px solid rgba(26,79,147,.2)!important;border-radius:12px!important;min-height:42px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(23,105,232,.14)!important;border-color:#4489e8!important}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px}th{background:#eaf2ff;color:#18365e;font-weight:850}td,th{border-bottom:1px solid rgba(20,68,130,.1);padding:11px 13px}
+@media(max-width:760px){.dashboard-grid,.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.main-content,.content{padding:12px!important}.card,.dashboard-card,.content-card{border-radius:16px!important}}

@@ -1,0 +1,29 @@
+/* V79 — actions de carte dans un menu compact à trois points. */
+.content-menu-wrap{position:relative;display:flex;justify-content:flex-end;align-items:center;min-height:42px;padding:6px 8px;box-sizing:border-box}
+.content-menu-trigger{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #b9d4f8;border-radius:12px;background:#fff;color:#0b1f44;font-size:25px;font-weight:900;line-height:1;cursor:pointer;touch-action:manipulation}
+.content-menu-trigger:hover,.content-menu-trigger:focus-visible{background:#f1f5fc;border-color:#155eef;outline:none;box-shadow:0 0 0 3px #155eef33}
+.content-menu{display:grid;gap:6px;min-width:218px;padding:9px;border:1px solid #b9d4f8;border-radius:14px;background:#fff;box-shadow:0 14px 36px #0b1f4430}
+.content-menu[hidden]{display:none!important}
+.content-menu .cab-btn{min-height:42px;width:100%;box-sizing:border-box;border:1px solid #b9d4f8;border-radius:10px;background:#fff;color:#0b1f44;font:inherit;font-size:13px;font-weight:800;line-height:1.2;padding:9px 12px;cursor:pointer;text-align:left;touch-action:manipulation}
+.content-menu .cab-btn:hover,.content-menu .cab-btn:focus-visible{background:#f1f5fc;border-color:#155eef;outline:none}
+.content-menu .cab-btn.cab-danger{color:#b42318;border-color:#f5c2bd}
+.content-menu .cab-btn:disabled{opacity:.5;cursor:default}
+.content-menu-portal{display:grid!important;gap:6px!important;min-width:218px!important;padding:9px!important;border:1px solid #b9d4f8!important;border-radius:14px!important;background:#fff!important;box-shadow:0 14px 36px #0b1f4430!important}
+html[data-msdn-theme="dark"] .content-menu-trigger{background:#102a56;color:#f7faff;border-color:#6f98cf}
+html[data-msdn-theme="dark"] .content-menu,html[data-msdn-theme="dark"] .content-menu-portal{background:#102a56!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] .content-menu .cab-btn{background:#173968;color:#f7faff;border-color:#6f98cf}
+html[data-msdn-theme="dark"] .content-menu .cab-btn.cab-danger{color:#ffb4ad;border-color:#b42318}
+/* Les cartes e-books adoptent la grille Marketplace, y compris sur mobile. */
+.ebook-library-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch}
+.ebook-library-grid .ebook-owned-wrap{position:relative;display:flex;flex-direction:column;min-width:0;width:100%;height:100%}
+.ebook-library-grid .ebook-owned-wrap>.ebook-card2{flex:1 1 auto;min-width:0}
+.ebook-library-grid .content-menu-wrap{margin-top:auto;border:1px solid #e4edf9;border-radius:0 0 15px 15px;background:#fff}
+.ebook-library-grid .ebook-card2{min-width:0}
+.ebook-library-grid .ebook-card2 .ebook-cover{aspect-ratio:4/3;object-fit:cover}
+@media(max-width:360px){.ebook-library-grid{gap:8px!important}.ebook-library-grid .ebook-card2 .ebook-body{padding:9px!important}.ebook-library-grid .ebook-card2 .ebook-card-buy{font-size:12px!important;white-space:normal!important}}
+
+/* Navigation portefeuille : compatibilite Android/WebView et superposition explicite. */
+@media (max-width: 850px){
+  #app .mobile-bottom-nav{z-index:2147483640!important;pointer-events:auto!important;touch-action:manipulation!important;}
+  #app .mobile-bottom-nav>button{pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:rgba(21,94,239,.18);}
+}

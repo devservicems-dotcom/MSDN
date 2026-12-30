@@ -1,0 +1,16 @@
+/* MSDN v127 : identité persistante et badge Partenaire bleu type vérification. */
+#app .msdn-partner-badge{display:inline-flex;align-items:center;gap:5px;max-width:100%;width:max-content;padding:4px 9px;border:1px solid #b9d4ff;border-radius:999px;background:linear-gradient(135deg,#155eef,#1d75f2);color:#fff!important;font-size:11px;font-weight:850;line-height:1.15;vertical-align:middle;white-space:normal;overflow-wrap:anywhere;box-shadow:0 4px 12px rgba(21,94,239,.2)}
+#app .msdn-partner-badge.compact{padding:2px 6px;font-size:10px;gap:3px;box-shadow:none}
+#app .msdn-partner-badge-mark{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#fff;color:#155eef;font-size:11px;font-weight:950;flex:0 0 auto}
+#app .msdn-partner-badge.compact .msdn-partner-badge-mark{width:13px;height:13px;font-size:9px}
+#app .msdn-product-verified-badge{display:inline-flex!important;align-items:center;gap:5px;width:max-content;max-width:100%;margin-top:7px;padding:4px 9px;border:1px solid #b9d4ff;border-radius:999px;background:#155eef;color:#fff!important;font-size:10px;font-weight:850;line-height:1.2;overflow-wrap:anywhere}
+#app .msdn-product-verified-badge::before{content:'✓';display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#fff;color:#155eef;font-weight:950}
+#app .msdn-brand-line,.brand,.brand span{min-width:0;max-width:100%;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
+#app .brand{display:flex;align-items:center;gap:8px;flex:1 1 auto}
+#app .brand b,#app .brand small{display:block;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;line-height:1.05}
+#app .brand b{font-size:clamp(12px,2.8vw,18px)}
+#app .brand small{font-size:clamp(10px,2.2vw,13px);letter-spacing:.12em}
+#app .msdn-brand-line{display:inline-block;letter-spacing:.08em;font-size:clamp(10px,2.2vw,13px);font-weight:850;line-height:1.25}
+#app .dm-top{flex-wrap:wrap}
+#app .dm-top .msdn-brand-line{flex-basis:100%;margin-left:38px}
+@media(max-width:520px){#app .msdn-partner-badge:not(.compact){font-size:10px;padding:4px 7px}#app .dm-top .msdn-brand-line{margin-left:0}#app .dm-top>b{max-width:calc(100% - 100px);overflow-wrap:anywhere}}

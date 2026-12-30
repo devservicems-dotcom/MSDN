@@ -1,0 +1,11 @@
+/* Portefeuille : contraste lisible et titre centré */
+#app .wl-hero .wl-top span,#app .wl-hero .wl-amount,#app .wl-hero .wl-grid small,#app .wl-hero .wl-grid b,#app .wl-hero .wl-note{color:#ffffff!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+#app .wl-hero .wl-grid small{opacity:.9!important}
+#app .wl-hero .wl-grid>div{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.28)!important}
+#app .welcome.wallet-head{text-align:center;padding:22px 64px 22px 64px;min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#app .welcome.wallet-head>div:first-child{width:100%}
+#app .welcome.wallet-head .eyebrow,#app .welcome.wallet-head h1{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+#app .welcome.wallet-head .welcome-right{position:absolute;top:12px;right:12px}
+#app .welcome.wallet-head .welcome-right .avatar{width:44px;height:44px}
+#app .wd-logo{width:28px;height:28px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 28px}
+#app .wd-method{display:flex;align-items:center;gap:8px}

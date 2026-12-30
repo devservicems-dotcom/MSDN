@@ -1,0 +1,43 @@
+/* MSDN « Simple 2027 » (Centre Fondateur, après connexion) — chargé en dernier.
+   Présentation uniquement : aucune fonction, aucun droit, aucun paiement modifié. */
+
+/* 1. Titre de page : plus de grand vide avant le contenu (l'ancien bloc réservait 260 px). */
+html body #app #workspace #page-content .page-heading{min-height:0!important;height:auto!important;margin:2px 0 12px!important;align-items:flex-start!important}
+html body #app #workspace #page-content .page-heading>div:first-child,
+html body #app #workspace #page-content .page-heading .page-heading-main{flex:0 1 auto!important;min-height:0!important;height:auto!important}
+html body #app #workspace #page-content .page-heading h1{letter-spacing:-.02em!important;margin:6px 0 4px!important}
+html body #app #workspace #page-content .page-heading p{font-size:13px!important;line-height:1.5!important;color:#47607f!important}
+
+/* 2. Carte « Solde retirable » : tout le texte lisible sur le fond bleu. */
+html body #app #workspace .earn-hero,html body #app #workspace .earn-hero .earn-amount,html body #app #workspace .earn-hero b,html body #app #workspace .earn-hero strong{color:#fff!important}
+html body #app #workspace .earn-hero .earn-kicker,html body #app #workspace .earn-hero .earn-sub,html body #app #workspace .earn-hero small{color:rgba(255,255,255,.84)!important;opacity:1!important}
+html body #app #workspace .earn-hero .earn-hero-side>div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px}
+
+/* 3. Téléphone : barre du haut sur une seule ligne, bas d'écran dégagé. */
+@media (max-width:760px){
+  html body #app #workspace .main-area > .topbar{flex-direction:row!important;justify-content:space-between!important;flex-wrap:nowrap!important;min-height:58px!important;padding:8px 10px!important;gap:8px!important;align-items:center!important}
+  html body #app #workspace .main-area > .topbar .topbar-left{min-width:0!important;flex:1 1 auto!important;width:auto!important}
+  html body #app #workspace .main-area > .topbar .topbar-left>div{min-width:0!important}
+  html body #app #workspace .main-area > .topbar .breadcrumb{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:14px!important}
+  html body #app #workspace .main-area > .topbar .breadcrumb>span,html body #app #workspace .main-area > .topbar .topbar-subtitle{display:none!important}
+  html body #app #workspace .main-area > .topbar .topbar-actions{flex:0 0 auto!important;width:auto!important;gap:6px!important;flex-wrap:nowrap!important}
+  html body #app #workspace .main-area > .topbar .topbar-actions .icon-button{width:40px!important;height:40px!important;min-width:40px!important}
+  html body #app #workspace .main-area > .topbar .user-chip-text,html body #app #workspace .main-area > .topbar .chevron{display:none!important}
+  html body #app #workspace #page-content{padding-bottom:120px!important}
+  /* L'invitation aux alertes passe au-dessus des deux boutons flottants au lieu de les recouvrir. */
+  html body #pushBanner.push-banner{bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+  html body #toast-root.toast-root{bottom:calc(142px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* 4. Cartes : même arrondi et même respiration partout. */
+html body #app #workspace #page-content .panel{border-radius:20px!important}
+html body #app #workspace #page-content .stat-card{border-radius:18px!important}
+html body #app #workspace #page-content .info-banner{border-radius:16px!important}
+
+/* 5. Entrée douce du contenu. */
+@media (prefers-reduced-motion:no-preference){
+  html body #app #workspace #page-content>*{animation:msdnFounderIn .36s cubic-bezier(.2,.7,.2,1) both}
+  html body #app #workspace #page-content>*:nth-child(2){animation-delay:.05s}
+  html body #app #workspace #page-content>*:nth-child(n+3){animation-delay:.1s}
+  @keyframes msdnFounderIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}

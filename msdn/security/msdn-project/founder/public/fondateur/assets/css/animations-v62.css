@@ -1,0 +1,18 @@
+/* Founder Center v62 — mouvement léger, décor vectoriel CSS et accessibilité. */
+@keyframes msdnFounderFloatV62{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+@keyframes msdnFounderOrbitV62{to{transform:rotate(360deg)}}
+@keyframes msdnFounderGlowV62{0%,100%{opacity:.22}50%{opacity:.52}}
+@keyframes msdnFounderEnterV62{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.auth-lottie,.auth-mobile-animation{animation:msdnFounderFloatV62 7s ease-in-out infinite;will-change:transform}
+.lottie-mini{animation:msdnFounderOrbitV62 24s linear infinite;transform-origin:center}
+.auth-decoration{animation:msdnFounderFloatV62 9s ease-in-out infinite}
+.auth-decoration.decor-two{animation-delay:-4s}
+.auth-visual::after{content:"";position:absolute;width:260px;height:260px;right:-110px;bottom:-120px;border:1px solid rgba(185, 212, 248, .35);border-radius:50%;box-shadow:0 0 0 18px rgba(185, 212, 248, .045),0 0 0 38px rgba(185, 212, 248, .035);pointer-events:none;animation:msdnFounderOrbitV62 34s linear infinite}
+.page-content>.panel,.page-content>.stat-grid,.page-content>.grid{animation:msdnFounderEnterV62 .38s ease both}
+.page-content .panel{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.page-content .panel:hover{transform:translateY(-2px)}
+.main-nav .nav-link{transition:transform .18s ease,background .18s ease,color .18s ease}
+.main-nav .nav-link:hover{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){
+  .auth-lottie,.auth-mobile-animation,.lottie-mini,.auth-decoration,.auth-visual::after,.page-content>.panel,.page-content>.stat-grid,.page-content>.grid,.main-nav .nav-link{animation:none!important;transition:none!important;transform:none!important}
+}

@@ -1,0 +1,58 @@
+/* MSDN « Simple 2027 » (Membres, après connexion) — chargé en dernier.
+   But : moins de répétitions, le contenu tout de suite sous le titre, statuts lisibles.
+   Ne change aucune fonction : uniquement de la présentation. */
+
+/* 1. Titre de page compact : plus de grand vide entre le titre et le contenu. */
+html body #app .main .main-inner .welcome{min-height:0!important;padding:4px 2px 2px!important;margin:0 0 12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;text-align:left!important}
+html body #app .main .main-inner .welcome>div:first-child{padding:0!important;text-align:left!important;min-width:0!important;flex:1 1 auto!important}
+html body #app .main .main-inner .welcome .eyebrow{display:none!important}
+html body #app .main .main-inner .welcome h1{margin:0!important;text-align:left!important;font-size:clamp(24px,6.6vw,30px)!important;line-height:1.15!important;font-weight:800!important;letter-spacing:-.02em!important}
+html body #app .main .main-inner .welcome p.muted:empty{display:none!important}
+html body #app .main .main-inner .welcome p.muted{text-align:left!important;margin:4px 0 0!important;font-size:13.5px!important}
+html body #app .main .main-inner .welcome .welcome-right{position:static!important;inset:auto!important;flex:0 0 auto!important;transform:none!important}
+html body #app .main .main-inner .welcome .welcome-right .bell{display:none!important}
+html body #app .main .main-inner .welcome #avatarShortcut{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;overflow:hidden!important;padding:0!important;box-shadow:0 0 0 2px rgba(37,99,235,.35),0 6px 16px rgba(15,35,95,.18)!important}
+html body #app .main .main-inner .welcome #avatarShortcut img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+
+/* 2. Le nom de la marque est déjà dans la barre du haut : on ne le répète plus dans chaque carte. */
+html body #app #pageContent .msdn-brand-line{display:none!important}
+
+/* 3. Cartes : même rythme partout. */
+html body #app #pageContent>.panel,html body #app #pageContent>section.panel{border-radius:22px!important;margin-bottom:12px!important}
+html body #app #pageContent .panel>p.muted,html body #app #pageContent .panel>p{font-size:14px!important;line-height:1.55!important}
+html body #app #pageContent .panel>h2,html body #app #pageContent .panel>h3{letter-spacing:-.01em!important}
+
+/* 4. Lignes d'historique et statuts : une couleur par état, texte en français côté application. */
+html body #app #pageContent .rowitem{gap:12px!important;align-items:center!important;border-radius:16px!important}
+html body #app #pageContent .rowitem>div{min-width:0!important}
+html body #app #pageContent .rowitem b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+html body #app #pageContent .status{display:inline-block!important;white-space:nowrap!important;border-radius:999px!important;padding:5px 11px!important;font-size:12px!important;font-weight:700!important;line-height:1.2!important;border:1px solid transparent!important}
+html body #app #pageContent .status::first-letter{text-transform:uppercase}
+html body #app #pageContent .status.paid,html body #app #pageContent .status.approved,html body #app #pageContent .status.verified,html body #app #pageContent .status.completed,html body #app #pageContent .status.active{background:rgba(22,163,74,.12)!important;color:#15803d!important;border-color:rgba(22,163,74,.28)!important}
+html body #app #pageContent .status.pending,html body #app #pageContent .status.processing,html body #app #pageContent .status.initiated,html body #app #pageContent .status.submitted,html body #app #pageContent .status.under_review{background:rgba(245,158,11,.14)!important;color:#b45309!important;border-color:rgba(245,158,11,.32)!important}
+html body #app #pageContent .status.rejected,html body #app #pageContent .status.failed{background:rgba(220,38,38,.1)!important;color:#b91c1c!important;border-color:rgba(220,38,38,.26)!important}
+html body #app #pageContent .status.expired,html body #app #pageContent .status.cancelled,html body #app #pageContent .status.canceled{background:rgba(100,116,139,.12)!important;color:#475569!important;border-color:rgba(100,116,139,.26)!important}
+
+/* 5. Encart publicitaire discret : il ne coupe plus la lecture. */
+html body #app #pageContent .msdn-universal-ad{padding:10px 14px!important;border-radius:16px!important;margin-top:4px!important;opacity:.85}
+html body #app #pageContent .msdn-universal-ad small{display:none!important}
+html body #app #pageContent .msdn-universal-ad div{font-size:13px!important}
+
+/* 6. Entrée douce du contenu à chaque changement de page. */
+@media (prefers-reduced-motion:no-preference){
+  html body #app #pageContent>*{animation:msdnSimpleIn .38s cubic-bezier(.2,.7,.2,1) both}
+  html body #app #pageContent>*:nth-child(2){animation-delay:.05s}
+  html body #app #pageContent>*:nth-child(3){animation-delay:.1s}
+  html body #app #pageContent>*:nth-child(n+4){animation-delay:.14s}
+  @keyframes msdnSimpleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* 7. Boutons : zone de toucher confortable, un seul style de survol. */
+html body #app #pageContent .btn{min-height:46px}
+html body #app #pageContent .btn.small{min-height:38px}
+html body #app #pageContent .btn:active{transform:scale(.98)}
+
+/* 8. Champ « fichier » : bouton aux couleurs de la marque. */
+html body #app #pageContent input[type=file]::file-selector-button{border:0;border-radius:12px;padding:9px 14px;margin-right:10px;font-weight:700;background:#2563eb;color:#fff;cursor:pointer}
+html body #app .dm-list-head::after,html body #app .dm-top::after{content:none!important;display:none!important}
+html body #app .main .main-inner .welcome::before,html body #app .main .main-inner .welcome::after{display:none!important}

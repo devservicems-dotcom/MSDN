@@ -1,0 +1,49 @@
+/* MSDN Founder Center v110: hidden state must win against component display rules */
+#auth-screen.hidden,
+#workspace.hidden,
+#signup-form.hidden,
+#login-form.hidden,
+#user-dropdown.hidden,
+#mobile-overlay.hidden,
+.hidden { display: none !important; }
+
+/* Prevent mobile browser scaling/desktop-width overflow and oversized founder UI */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+#workspace, #workspace .main-area, #workspace .page-content { min-width: 0; max-width: 100%; }
+#workspace .page-content { width: 100%; }
+#workspace img, #workspace video, #workspace canvas { max-width: 100%; height: auto; }
+#workspace table { max-width: 100%; }
+#workspace .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 850px) {
+  #auth-screen:not(.hidden) { display: block; min-height: 100dvh; }
+  #auth-screen .auth-visual { display: none; }
+  #auth-screen .auth-panel { min-height: 100dvh; width: 100%; padding: max(20px,env(safe-area-inset-top)) 20px max(22px,env(safe-area-inset-bottom)); align-items: flex-start; }
+  #auth-screen .auth-form-wrap { width: 100%; max-width: 460px; margin: 0 auto; padding-top: 18px; }
+  #auth-screen .auth-mobile-brand { display: flex; margin-bottom: 22px; }
+  #auth-screen .auth-mobile-animation { max-height: 100px; overflow: hidden; }
+  #auth-screen .auth-form-wrap h2 { font-size: clamp(26px,7vw,34px); }
+  #auth-screen .auth-legal { margin-top: 20px; padding-top: 12px; font-size: 10px; }
+  #workspace:not(.hidden) { display: flex; min-height: 100dvh; width: 100%; }
+  #workspace .main-area { margin-left: 0; width: 100%; }
+  #workspace .topbar { height: auto; min-height: 62px; padding: 10px 14px; gap: 10px; flex-wrap: wrap; }
+  #workspace .topbar-actions { gap: 6px; max-width: 100%; }
+  #workspace .page-content { padding: 16px 14px 24px; }
+  #workspace .main-footer { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+  #workspace .page-heading { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  #workspace .stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  #workspace .dashboard-grid { grid-template-columns: minmax(0,1fr); }
+  #workspace .quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #workspace .form-grid { grid-template-columns: minmax(0,1fr); }
+  #workspace .permission-grid { grid-template-columns: minmax(0,1fr); }
+  #workspace .panel-head, #workspace .panel-body { padding: 13px; }
+  #workspace .panel-head { align-items: flex-start; flex-direction: column; }
+  #workspace .modal-card { width: 100%; max-width: 100%; max-height: 90dvh; }
+  #workspace .modal-backdrop { padding: 10px; }
+}
+@media (max-width: 420px) {
+  #workspace .stat-grid { grid-template-columns: minmax(0,1fr); }
+  #workspace .quick-grid { grid-template-columns: minmax(0,1fr); }
+  #workspace .user-chip-text { display: none; }
+  #workspace .topbar { align-items: flex-start; }
+}

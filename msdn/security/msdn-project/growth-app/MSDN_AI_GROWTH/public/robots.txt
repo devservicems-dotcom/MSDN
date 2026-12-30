@@ -1,0 +1,4 @@
+# MSDN AI Growth est un espace privé de gestion et de génération.
+# Ne pas indexer les formations privées, paramètres, documents ni pages authentifiées.
+User-agent: *
+Disallow: /

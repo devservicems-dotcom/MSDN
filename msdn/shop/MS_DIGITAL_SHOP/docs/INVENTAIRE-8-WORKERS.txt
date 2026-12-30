@@ -1,0 +1,14 @@
+MS DIGITAL NETWORK — inventaire des huit Workers inclus
+
+1. ms-chop — shop/MS_DIGITAL_SHOP/wrangler.toml
+2. ms-agent-studio — shop/MS_DIGITAL_SHOP/agent-studio/wrangler.jsonc
+3. msdn-delivery — security/msdn-project/delivery/wrangler.toml
+4. msdn-founder-mcp — security/msdn-project/founder-mcp/wrangler.toml
+5. msdn-fondateur — security/msdn-project/founder/wrangler.toml
+6. msdn-ai-growth — security/msdn-project/growth-app/MSDN_AI_GROWTH/wrangler.toml
+7. msdn-membres — security/msdn-project/member/wrangler.toml
+8. msdn-ai-manager — security/msdn-project/msdn-ai-manager/wrangler.toml
+
+L’archive comprend les sources et configurations de ces huit Workers, l’application MS CHOP, les corrections déjà intégrées, les applications associées, Android, les documents et rapports disponibles. Les dépendances installées, caches, artefacts compilés et secrets locaux sont exclus.
+
+Cette archive contient les sources consolidées des huit Workers. Elle ne déclenche aucun déploiement Cloudflare et ne prouve pas l’état de la version en production. Après installation des dépendances, appliquer les migrations D1 et règles Firebase indiquées dans les rapports, puis déployer chaque Worker séparément sans écraser les variables/secrets existants.

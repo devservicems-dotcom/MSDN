@@ -1,0 +1,15 @@
+/* MSDN V87 — thème clair permanent pour l’espace Membre uniquement. */
+html,html[data-msdn-theme],html[data-theme]{color-scheme:light!important;background:#f1f5fc!important}
+html[data-msdn-theme="light"] body,html[data-msdn-theme="light"] #app,html[data-theme="light"] body,html[data-theme="light"] #app{background:#f1f5fc!important;color:#102a56!important}
+html[data-msdn-theme="light"] #app .panel,html[data-msdn-theme="light"] #app .card,html[data-msdn-theme="light"] #app .mini-card,html[data-msdn-theme="light"] #app .rowitem,html[data-msdn-theme="light"] #app .settings-card,html[data-msdn-theme="light"] #app .social-card,html[data-msdn-theme="light"] #app .video-card,html[data-msdn-theme="light"] #app .ebook-card2,html[data-msdn-theme="light"] #app .vcard,html[data-msdn-theme="light"] #app .dm-item,html[data-msdn-theme="light"] #app .profile-card,html[data-msdn-theme="light"] #app .quick,html[data-msdn-theme="light"] #app .stat,html[data-msdn-theme="light"] #app .home-module{background:#fff!important;color:#102a56!important;border-color:#c5d5ed!important}
+html[data-msdn-theme="light"] #app h1,html[data-msdn-theme="light"] #app h2,html[data-msdn-theme="light"] #app h3,html[data-msdn-theme="light"] #app h4,html[data-msdn-theme="light"] #app b,html[data-msdn-theme="light"] #app strong{color:#102a56}
+html[data-msdn-theme="light"] #app p,html[data-msdn-theme="light"] #app small,html[data-msdn-theme="light"] #app .muted,html[data-msdn-theme="light"] #app .hint,html[data-msdn-theme="light"] #app label{color:#425b7e}
+html[data-msdn-theme="light"] #app input,html[data-msdn-theme="light"] #app select,html[data-msdn-theme="light"] #app textarea{background:#fff!important;color:#102a56!important;border:1px solid #9bb9e6!important;color-scheme:light!important}
+html[data-msdn-theme="light"] #app input::placeholder,html[data-msdn-theme="light"] #app textarea::placeholder{color:#667f9f!important;opacity:1}
+html[data-msdn-theme="light"] #app table th{background:#eaf1fb!important;color:#173968!important}
+html[data-msdn-theme="light"] #app table td{color:#243f66}
+html[data-msdn-theme="light"] #app .msdn-payment-method{background:#fff!important;color:#102a56!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] #app .msdn-payment-method small{color:#425b7e!important}
+html[data-msdn-theme="light"] #app .msdn-payment-modal{background:#fff!important;color:#102a56!important}
+html[data-msdn-theme="light"] #app .msdn-card-fields{background:#f7faff!important;color:#102a56!important;border-color:#9bb9e6!important}
+#app #memberThemeToggle{display:none!important}

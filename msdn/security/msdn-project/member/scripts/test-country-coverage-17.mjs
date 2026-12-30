@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const app=fs.readFileSync(new URL('../public/utilisateur/app.js', import.meta.url),'utf8');
+const expected=['Kenya','Ghana','Centrafrique','Guinée-Bissau','Tchad','Guinée-Conakry','Niger','Gabon','Congo RDC','Cameroun','Congo Brazzaville','Bénin','Burkina Faso','Togo','Sénégal','Côte d’Ivoire','Autres'];
+const block=app.match(/const MSDN_COUNTRIES = Object\.freeze\(\[([\s\S]*?)\]\);/);
+assert.ok(block,'Liste MSDN_COUNTRIES absente');
+const actual=[...block[1].matchAll(/'([^']+)'/g)].map(x=>x[1]);
+assert.deepEqual(actual,expected,'La liste doit contenir exactement les 17 choix demandés, dans l’ordre défini');
+assert.ok(app.includes("msdnCountryOptions('Niger')"),'Inscription et réparation doivent utiliser la liste commune');
+assert.ok(app.includes('msdnCountryOptions(profile?.country||\'Niger\')'),'Profil doit utiliser la liste commune');
+assert.ok(app.includes("if(!MSDN_COUNTRIES.includes(country))return notify('Choisis un pays dans la liste MSDN.')"),'Les enregistrements profil/VCF doivent valider le pays');
+console.log('OK — 17 choix pays MSDN, formulaires inscription/réparation/profil/VCF reliés à la liste commune.');

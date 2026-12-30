@@ -1,0 +1,310 @@
+/* MS DIGITAL NETWORK — V71
+   Harmonisation visuelle complète des pages Membres : surfaces bleues nuancées,
+   fenêtres dynamiques, formulaires, navigation, boutons et portefeuille. */
+:root{
+  --msdn71-blue:#155eef;--msdn71-blue-deep:#1049bd;--msdn71-navy:#0b1f44;
+  --msdn71-focus:#79aaff;--msdn71-radius:18px;
+}
+html[data-msdn-theme="light"]{
+  color-scheme:light;
+  --msdn71-page:#eaf1ff;--msdn71-page-deep:#dfeaff;
+  --msdn71-surface:#f7faff;--msdn71-raised:#edf4ff;--msdn71-soft:#e3eeff;
+  --msdn71-ink:#142d55;--msdn71-muted:#4d6689;--msdn71-line:#9db9df;
+  --msdn71-shadow:0 12px 30px rgba(27,67,132,.10);
+}
+html[data-msdn-theme="dark"]{
+  color-scheme:dark;
+  --msdn71-page:#081a38;--msdn71-page-deep:#06142e;
+  --msdn71-surface:#10294f;--msdn71-raised:#173760;--msdn71-soft:#1d416f;
+  --msdn71-ink:#f4f8ff;--msdn71-muted:#c5d9f6;--msdn71-line:#6288bb;
+  --msdn71-shadow:0 14px 34px rgba(0,0,0,.25);
+}
+html,body,#app{min-height:100%;background:var(--msdn71-page)!important;color:var(--msdn71-ink)!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,rgba(21,94,239,.09),transparent 42%),linear-gradient(180deg,var(--msdn71-page),var(--msdn71-page-deep))!important}
+#app .app-shell,#app .main,#app .main-inner{background:transparent!important;color:var(--msdn71-ink)!important}
+#app .main-inner{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+
+/* Cartes et panneaux : le clair est bleu perle, le sombre reste bleu nuit. */
+html[data-msdn-theme="light"] #app :is(.panel,.card,.mini-card,.rowitem,.settings-card,.social-card,.video-card,.ebook-card2,.vcard,.dm-item,.dm-directory-user,.profile-card,.quick,.stat,.home-module,.ws-card,.wl-card,.empty,.empty-state,.task-card,.formation-card,.product-card,.market-card,.status-card,.status-feed-intro,.profile-row,.about-legal-grid article){
+  background:linear-gradient(145deg,var(--msdn71-surface),var(--msdn71-raised))!important;color:var(--msdn71-ink)!important;border-color:var(--msdn71-line)!important;box-shadow:var(--msdn71-shadow)!important
+}
+html[data-msdn-theme="dark"] #app :is(.panel,.card,.mini-card,.rowitem,.settings-card,.social-card,.video-card,.ebook-card2,.vcard,.dm-item,.dm-directory-user,.profile-card,.quick,.stat,.home-module,.ws-card,.wl-card,.empty,.empty-state,.task-card,.formation-card,.product-card,.market-card,.status-card,.status-feed-intro,.profile-row,.about-legal-grid article){
+  background:linear-gradient(145deg,#112c55,#0d2448)!important;color:var(--msdn71-ink)!important;border-color:var(--msdn71-line)!important;box-shadow:var(--msdn71-shadow)!important
+}
+#app :is(.panel,.card,.mini-card,.settings-card,.social-card,.video-card,.ebook-card2,.vcard,.dm-item,.profile-card,.home-module,.ws-card,.wl-card,.formation-card,.product-card,.market-card){border-radius:var(--msdn71-radius)!important}
+#app :is(.panel,.card,.mini-card,.settings-card,.social-card,.video-card,.ebook-card2,.vcard,.dm-item,.profile-card,.home-module,.ws-card,.wl-card,.formation-card,.product-card,.market-card) :is(h1,h2,h3,h4,b,strong,label,legend){color:var(--msdn71-ink)!important}
+#app :is(.panel,.card,.mini-card,.settings-card,.social-card,.video-card,.ebook-card2,.vcard,.dm-item,.profile-card,.home-module,.ws-card,.wl-card,.formation-card,.product-card,.market-card) :is(p,small,.muted,.subline,.hint,.field-hint){color:var(--msdn71-muted)!important}
+html[data-msdn-theme="dark"] #app :is(.panel,.card,.mini-card,.settings-card,.social-card,.video-card,.ebook-card2,.vcard,.dm-item,.profile-card,.home-module,.ws-card,.wl-card,.formation-card,.product-card,.market-card) :is(h1,h2,h3,h4,b,strong,label,legend){color:#f4f8ff!important}
+html[data-msdn-theme="dark"] #app :is(.panel,.card,.mini-card,.settings-card,.social-card,.video-card,.ebook-card2,.vcard,.dm-item,.profile-card,.home-module,.ws-card,.wl-card,.formation-card,.product-card,.market-card) :is(p,small,.muted,.subline,.hint,.field-hint){color:#c5d9f6!important}
+#app .panel-head{background:linear-gradient(100deg,var(--msdn71-soft),var(--msdn71-raised))!important;border-color:var(--msdn71-line)!important}
+html[data-msdn-theme="dark"] #app .panel-head{background:linear-gradient(100deg,#173b69,#122e56)!important;border-color:var(--msdn71-line)!important}
+
+/* Champs lisibles, cohérents et bien encadrés dans chaque page et fenêtre. */
+#app :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){box-sizing:border-box!important;min-height:44px!important;border:1px solid var(--msdn71-line)!important;border-radius:13px!important;background:var(--msdn71-raised)!important;color:var(--msdn71-ink)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;color-scheme:inherit}
+#app textarea{min-height:104px!important;resize:vertical}
+#app :is(input,textarea,select)::placeholder{color:var(--msdn71-muted)!important;opacity:1}
+#app :is(input,textarea,select):focus-visible{outline:3px solid rgba(21,94,239,.28)!important;outline-offset:1px!important;border-color:var(--msdn71-blue)!important}
+html[data-msdn-theme="dark"] #app :is(input,select,textarea){background:#173a67!important;color:#f4f8ff!important;border-color:#6c94c8!important}
+html[data-msdn-theme="dark"] #app :is(input,textarea,select)::placeholder{color:#c5d9f6!important}
+
+/* Tous les boutons interactifs ont un cadre et une zone tactile nette. */
+#app button:not(.text-btn):not(.plain-btn):not(.navitem):not(.mobile-nav-create){box-sizing:border-box!important;min-height:42px;border:1px solid var(--msdn71-line)!important;border-radius:13px!important;max-width:100%;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+#app :is(.btn.primary,.btn-primary,.primary,.btn-pri,.btn.amber,.mobile-nav-create,.status-submit){background:linear-gradient(135deg,#2168f5,#1049bd)!important;color:#fff!important;border-color:#6fa0ff!important;box-shadow:0 7px 18px rgba(21,94,239,.22)!important}
+html[data-msdn-theme="light"] #app :is(.btn.outline,.outline,.btn-secondary,.btn-sec,.small-btn,.btn-outline,.icon-button,.hm-slim-cta){background:linear-gradient(145deg,#f9fbff,#e4efff)!important;color:#163b72!important;border-color:#8eadd8!important}
+html[data-msdn-theme="dark"] #app :is(.btn.outline,.outline,.btn-secondary,.btn-sec,.small-btn,.btn-outline,.icon-button,.hm-slim-cta){background:linear-gradient(145deg,#1a416f,#12305a)!important;color:#f4f8ff!important;border-color:#6c94c8!important}
+#app button:disabled{opacity:.58;cursor:not-allowed}
+#app button:focus-visible{outline:3px solid rgba(80,145,255,.55)!important;outline-offset:2px!important}
+
+/* Navigation principale et tiroir : bleu MSDN dans les deux modes. */
+#app .sidebar{background:linear-gradient(180deg,#081a38,#102d59 58%,#0a2146)!important;color:#f4f8ff!important;border-right:1px solid #41699f!important;box-shadow:16px 0 40px rgba(0,0,0,.2)!important}
+#app .sidebar :is(.side-label,.side-foot,.side-foot small){color:#c5d9f6!important}
+#app .sidebar .navitem{display:flex!important;align-items:center!important;min-height:48px!important;width:100%!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#d9e8ff!important;text-align:left!important;touch-action:manipulation!important}
+#app .sidebar .navitem.active{background:linear-gradient(105deg,#2168f5,#1049bd)!important;color:#fff!important;border-color:#8eb5f0!important;box-shadow:0 6px 16px rgba(21,94,239,.22)!important}
+#app .sidebar .navitem span,#app .sidebar .navitem small{color:inherit!important}
+#app .side-scrim{background:rgba(3,12,30,.76)!important;z-index:2147483000!important}
+@media(max-width:850px){#app .sidebar{z-index:2147483001!important;overscroll-behavior:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}#app .sidebar.open{pointer-events:auto!important;visibility:visible!important;opacity:1!important}#app #menuBtn{z-index:20!important;position:relative!important}}
+
+/* Barre inférieure : cases réellement encadrées, proportions stables et lisibles. */
+#app .mobile-bottom-nav{background:linear-gradient(145deg,#edf4ff,#dce9ff)!important;border:1px solid #8daedb!important;box-shadow:0 14px 32px rgba(18,57,112,.2)!important;border-radius:25px!important;gap:5px!important;padding:7px!important}
+#app .mobile-bottom-nav>button{min-width:0!important;min-height:56px!important;height:auto!important;border:1px solid #8eadd8!important;border-radius:14px!important;background:#f5f8ff!important;color:#27466f!important}
+#app .mobile-bottom-nav>button.active:not(.mobile-nav-create){background:linear-gradient(145deg,#d9e8ff,#c6dcff)!important;color:#1049bd!important;border-color:#2168f5!important;box-shadow:inset 0 0 0 1px rgba(21,94,239,.14)!important}
+#app .mobile-bottom-nav>button small{color:inherit!important;font-weight:800}
+#app .mobile-bottom-nav>.mobile-nav-create{border:2px solid #b9d4f8!important;background:linear-gradient(145deg,#2168f5,#1049bd)!important;color:#fff!important;box-shadow:0 8px 22px rgba(21,94,239,.32)!important}
+html[data-msdn-theme="dark"] #app .mobile-bottom-nav{background:linear-gradient(145deg,#10294f,#0a1e40)!important;border-color:#6288bb!important;box-shadow:0 14px 35px rgba(0,0,0,.35)!important}
+html[data-msdn-theme="dark"] #app .mobile-bottom-nav>button{background:linear-gradient(145deg,#193d6b,#112d54)!important;color:#d9e8ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="dark"] #app .mobile-bottom-nav>button.active:not(.mobile-nav-create){background:linear-gradient(145deg,#2168f5,#1049bd)!important;color:#fff!important;border-color:#a8c9f5!important}
+@media(max-width:520px){#app .mobile-bottom-nav{gap:3px!important;padding:6px!important}#app .mobile-bottom-nav>button{min-height:52px!important;border-radius:12px!important}#app .mobile-bottom-nav>button small{font-size:9px!important}}
+
+/* Fenêtres, boîtes de dialogue et panneaux de création (y compris ceux créés en JS). */
+#app :is(.modal-backdrop,.status-modal,.msdn-create-overlay){position:fixed!important;inset:0!important;z-index:2147482000!important;padding:12px!important;background:rgba(3,12,30,.76)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#app .modal-backdrop,#app .status-modal{display:grid!important;place-items:center!important}
+#app .msdn-create-overlay{display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0!important}
+#app .modal{box-sizing:border-box!important;width:min(100%,680px)!important;max-width:680px!important;max-height:min(90dvh,820px)!important;overflow:auto!important;border:1px solid var(--msdn71-line)!important;border-radius:24px!important;background:linear-gradient(145deg,var(--msdn71-surface),var(--msdn71-raised))!important;color:var(--msdn71-ink)!important;box-shadow:0 20px 55px rgba(4,18,45,.26)!important;padding:23px 18px!important}
+#app :is(.status-sheet,.status-compose-sheet,.msdn-create-sheet){box-sizing:border-box!important;width:min(100%,680px)!important;max-width:680px!important;max-height:min(90dvh,820px)!important;overflow:auto!important;border:1px solid var(--msdn71-line)!important;border-radius:27px 27px 0 0!important;background:linear-gradient(145deg,var(--msdn71-surface),var(--msdn71-raised))!important;color:var(--msdn71-ink)!important;box-shadow:0 -18px 55px rgba(4,18,45,.36)!important;padding:23px 18px calc(20px + env(safe-area-inset-bottom,0px))!important}
+html[data-msdn-theme="dark"] #app :is(.modal,.status-sheet,.status-compose-sheet,.msdn-create-sheet){background:linear-gradient(155deg,#14345f,#0c2144 76%)!important;color:#f4f8ff!important;border-color:#6c94c8!important}
+#app :is(.msdn-create-heading,.modal-head){display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:14px!important;padding:3px 0 17px!important;margin:0 0 15px!important;background:transparent!important;border-bottom:1px solid var(--msdn71-line)!important;color:var(--msdn71-ink)!important}
+#app .msdn-create-heading small{display:block!important;color:#2160c9!important;font-size:11px!important;font-weight:900!important;letter-spacing:.16em!important}
+#app .msdn-create-heading h2,#app .modal-head h2,#app .modal-head h3{color:var(--msdn71-ink)!important;font-size:clamp(22px,5vw,29px)!important;line-height:1.2!important}
+#app .msdn-create-heading p{color:var(--msdn71-muted)!important;line-height:1.5!important}
+html[data-msdn-theme="dark"] #app :is(.msdn-create-heading h2,.modal-head h2,.modal-head h3){color:#f4f8ff!important}
+html[data-msdn-theme="dark"] #app .msdn-create-heading :is(p,small){color:#c5d9f6!important}
+#app .msdn-create-close,#app .modal-close,#app .status-close{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px!important;border:1px solid var(--msdn71-line)!important;border-radius:14px!important;background:var(--msdn71-soft)!important;color:var(--msdn71-ink)!important;font-size:23px!important}
+html[data-msdn-theme="dark"] #app :is(.msdn-create-close,.modal-close,.status-close){background:#1b416f!important;color:#fff!important;border-color:#6c94c8!important}
+#app .msdn-sheet-handle{width:54px!important;height:5px!important;border-radius:99px!important;background:#91acd1!important;margin:0 auto 17px!important}
+#app .msdn-quick-actions{display:grid!important;gap:10px!important;max-height:64dvh!important;overflow:auto!important;padding:2px!important}
+#app .msdn-quick-action{display:grid!important;grid-template-columns:54px minmax(0,1fr) 20px!important;align-items:center!important;gap:13px!important;width:100%!important;min-height:82px!important;padding:12px 13px!important;text-align:left!important;border:1px solid var(--msdn71-line)!important;border-radius:18px!important;background:linear-gradient(145deg,var(--msdn71-surface),var(--msdn71-soft))!important;color:var(--msdn71-ink)!important;box-shadow:0 6px 16px rgba(22,65,128,.08)!important}
+#app .msdn-quick-action>span{display:grid!important;place-items:center!important;width:52px!important;height:52px!important;border:1px solid #6e9fe9!important;border-radius:16px!important;background:linear-gradient(145deg,#2670fa,#1049bd)!important;color:#fff!important;font-size:26px!important}
+#app .msdn-quick-action i{display:grid!important;gap:5px!important;min-width:0!important;font-style:normal!important}
+#app .msdn-quick-action b{color:var(--msdn71-ink)!important;font-size:16px!important}
+#app .msdn-quick-action small{color:var(--msdn71-muted)!important;font-size:12px!important;line-height:1.45!important}
+#app .msdn-quick-action em{color:#2160c9!important;font-size:25px!important;font-style:normal!important;text-align:center}
+html[data-msdn-theme="dark"] #app .msdn-quick-action{background:linear-gradient(145deg,#193d6b,#112a50)!important;color:#f4f8ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="dark"] #app .msdn-quick-action :is(b,small,em){color:#f4f8ff!important}
+#app .msdn-create-modal-body,#app .msdn-create-modal-body>*{background:transparent!important;color:var(--msdn71-ink)!important}
+html[data-msdn-theme="dark"] #app .msdn-create-modal-body,html[data-msdn-theme="dark"] #app .msdn-create-modal-body>*{background:transparent!important;color:#f4f8ff!important}
+#app .msdn-create-modal-body .panel{background:var(--msdn71-raised)!important;border-color:var(--msdn71-line)!important}
+html[data-msdn-theme="dark"] #app .msdn-create-modal-body .panel{background:#10294f!important;border-color:#6288bb!important}
+#app :is(.modal-body,.modal-foot,.modal-actions){background:transparent!important;border-color:var(--msdn71-line)!important}
+
+/* Écrans vides, notifications, bulles de discussion et pages publiques. */
+html[data-msdn-theme="light"] #app :is(.empty,.empty-state,.dm-msg.them,.net-empty,.net-kpi,.net-member-item,.net-commission-item,.net-invite-card){background:linear-gradient(145deg,#f7faff,#e9f2ff)!important;color:#142d55!important;border-color:#9db9df!important}
+html[data-msdn-theme="dark"] #app :is(.empty,.empty-state,.dm-msg.them,.net-empty,.net-kpi,.net-member-item,.net-commission-item,.net-invite-card){background:linear-gradient(145deg,#173760,#10294f)!important;color:#f4f8ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="light"] #app .public{background:linear-gradient(180deg,#eaf1ff,#dfeaff)!important;color:#142d55!important}
+html[data-msdn-theme="light"] #app .public :is(.promo,.plan-card,.promo-pack,.feature-grid article,.supportbox,.public-video-loading){background:linear-gradient(145deg,#f7faff,#e5efff)!important;color:#142d55!important;border-color:#9db9df!important}
+html[data-msdn-theme="light"] #app .public :is(h1,h2,h3,b,strong){color:#142d55!important}
+html[data-msdn-theme="light"] #app .public :is(p,small,span,li){color:#4d6689}
+html[data-msdn-theme="dark"] #app .public{background:linear-gradient(180deg,#081a38,#06142e)!important;color:#f4f8ff!important}
+html[data-msdn-theme="dark"] #app .public :is(.promo,.plan-card,.promo-pack,.feature-grid article,.supportbox,.public-video-loading){background:linear-gradient(145deg,#14345f,#0c2144)!important;color:#f4f8ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="dark"] #app .public :is(h1,h2,h3,b,strong,li){color:#f4f8ff!important}
+html[data-msdn-theme="dark"] #app .public :is(p,small,span){color:#c5d9f6!important}
+
+
+/* Couverture des anciennes cartes spécialisées encore présentes dans certaines pages. */
+html[data-msdn-theme="light"] #app :is(.hm-hello,.hm-cta,.hm-pc,.hm-m,.features article,.format-frame,.pay-tile,.msdn-fab-menu,.msdn-fab-caption,.msdn-carousel-controls button,.admin-shell,.net-hero,.net-kpi-balance,.content-menu-trigger,.contact-preview,.danger-zone,.wd-panel,.wallet-panel,.wd-amount,.wd-chip,.wd-method,.req-card,.ad-card,.live-card,.lb-row,.live-tabs button,.live-slide,.live-feed .ls-body,.ag-sheet,.vh-choice,.vh-house-card,.ebook-submit-panel,.ebook-empty-state,.msdn-payment-total,.msdn-payment-method,.msdn-card-fields,.msdn-payment-result,.home-video-card,.vc-nav,.pc-card,.pc-toggle,.landing-card,.team-card,.content-menu,.content-menu-trigger,.dm-directory-search,.dm-directory-user,.net-invite-card,.net-pay-code-panel,.net-kpi,.net-member-item,.net-commission-item,.net-empty,.about-legal-grid article,.about-steps-list li,.about-feature-grid article,.diffuseur-hero,.diffuseur-rate,.diffuseur-empty,.tier-card,.pro-status-card,.partner-hero,.status-feed-intro){background:linear-gradient(145deg,#f7faff,#e5efff)!important;color:#142d55!important;border-color:#9db9df!important}
+html[data-msdn-theme="dark"] #app :is(.hm-hello,.hm-cta,.hm-pc,.hm-m,.features article,.format-frame,.pay-tile,.msdn-fab-menu,.msdn-fab-caption,.msdn-carousel-controls button,.admin-shell,.net-hero,.net-kpi-balance,.content-menu-trigger,.contact-preview,.danger-zone,.wd-panel,.wallet-panel,.wd-amount,.wd-chip,.wd-method,.req-card,.ad-card,.live-card,.lb-row,.live-tabs button,.live-slide,.live-feed .ls-body,.ag-sheet,.vh-choice,.vh-house-card,.ebook-submit-panel,.ebook-empty-state,.msdn-payment-total,.msdn-payment-method,.msdn-card-fields,.msdn-payment-result,.home-video-card,.vc-nav,.pc-card,.pc-toggle,.landing-card,.team-card,.content-menu,.content-menu-trigger,.dm-directory-search,.dm-directory-user,.net-invite-card,.net-pay-code-panel,.net-kpi,.net-member-item,.net-commission-item,.net-empty,.about-legal-grid article,.about-steps-list li,.about-feature-grid article,.diffuseur-hero,.diffuseur-rate,.diffuseur-empty,.tier-card,.pro-status-card,.partner-hero,.status-feed-intro){background:linear-gradient(145deg,#173760,#10294f)!important;color:#f4f8ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="dark"] #app :is(.wd-panel,.wallet-panel,.wd-amount,.wd-chip,.wd-method,.req-card,.ad-card,.live-card,.lb-row,.live-slide,.live-feed .ls-body,.ag-sheet,.vh-choice,.vh-house-card,.ebook-submit-panel,.ebook-empty-state,.msdn-payment-total,.msdn-payment-method,.msdn-card-fields,.msdn-payment-result,.home-video-card,.vc-nav,.pc-card,.pc-toggle,.landing-card,.team-card,.content-menu,.dm-directory-search,.dm-directory-user,.net-invite-card,.net-pay-code-panel,.net-kpi,.net-member-item,.net-commission-item,.net-empty,.about-legal-grid article,.about-steps-list li,.about-feature-grid article,.diffuseur-hero,.diffuseur-rate,.diffuseur-empty,.tier-card,.pro-status-card,.partner-hero){color:#f4f8ff!important}
+/* Les lecteurs QR gardent volontairement une surface blanche pour rester scannables. */
+#app :is(.partner-card-qr,.msdn-totp-qr){background:#fff!important;color:#0b1f44!important}
+html[data-msdn-theme="dark"] #app :is(.partner-card-qr,.msdn-totp-qr){background:#fff!important;color:#0b1f44!important}
+#app input[type="file"]{display:block!important;max-width:100%!important;min-height:44px!important;color:var(--msdn71-ink)!important;background:var(--msdn71-raised)!important;border:1px solid var(--msdn71-line)!important;border-radius:12px!important;padding:8px!important}
+#app input[type="file"]::file-selector-button,#app input[type="file"]::-webkit-file-upload-button{border:1px solid #6e9fe9!important;border-radius:10px!important;background:linear-gradient(135deg,#2168f5,#1049bd)!important;color:#fff!important;padding:9px 12px!important;font-weight:800!important}
+
+/* Portefeuille : le bouton texte « Masquer » devient un sticker icône rond. */
+#app .bal-card .balance-sticker,#app .wl-hero .balance-sticker{display:grid!important;place-items:center!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:1px solid #8eb5f0!important;border-radius:15px!important;background:linear-gradient(145deg,#eff6ff,#cfe1ff)!important;color:#1049bd!important;box-shadow:0 6px 15px rgba(21,94,239,.2)!important}
+#app .bal-card .balance-sticker-icon,#app .wl-hero .balance-sticker-icon{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;font-size:22px!important;line-height:1!important;color:inherit!important}
+html[data-msdn-theme="dark"] #app .bal-card .balance-sticker,#app .wl-hero .balance-sticker{background:linear-gradient(145deg,#1b477a,#12315a)!important;color:#eaf3ff!important;border-color:#79a5dc!important}
+#app .bal-card{border:1px solid #6e9fe9!important;box-shadow:0 14px 32px rgba(21,94,239,.22)!important}
+#app .bal-card .bal-main{align-items:center!important}
+#app .bal-card .bal-amt{font-variant-numeric:tabular-nums!important;letter-spacing:-.035em!important}
+#app .bal-card .bal-wallet{filter:drop-shadow(0 8px 12px rgba(0,0,0,.16))!important}
+
+/* Écran de connexion et paramètres : même identité dans les deux thèmes. */
+html[data-msdn-theme="light"] #app :is(.auth-card,.auth-panel){background:linear-gradient(145deg,#f7faff,#e4efff)!important;color:#142d55!important;border:1px solid #9db9df!important}
+html[data-msdn-theme="dark"] #app :is(.auth-card,.auth-panel){background:linear-gradient(145deg,#14345f,#0c2144)!important;color:#f4f8ff!important;border:1px solid #6288bb!important}
+html[data-msdn-theme="dark"] #app :is(.auth-card,.auth-panel) :is(h1,h2,h3,label,p,small){color:#f4f8ff!important}
+
+@media(max-width:520px){
+  #app .msdn-create-sheet{max-height:88dvh!important;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px))!important}
+  #app .msdn-quick-action{min-height:76px!important;grid-template-columns:48px minmax(0,1fr) 17px!important;padding:10px!important}
+  #app .msdn-quick-action>span{width:46px!important;height:46px!important;border-radius:14px!important}
+  #app .msdn-create-heading h2{font-size:23px!important}
+}
+@media(prefers-reduced-motion:reduce){#app *,#app *::before,#app *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* V71.1 — tiroir Android : le scrim et le tiroir partagent #app. */
+@media(max-width:850px){
+  #app .side-scrim{position:fixed!important;inset:0!important;z-index:2147483000!important;pointer-events:auto!important;touch-action:manipulation!important}
+  #app .sidebar{z-index:2147483001!important;isolation:isolate!important}
+  #app .sidebar.open{z-index:2147483002!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important}
+  #app .sidebar.open .navitem{position:relative!important;z-index:1!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+  body.menu-open #app .sidebar,body.menu-open #app .sidebar *{pointer-events:auto!important}
+  /* Le titre du cadre supérieur reste visible au-dessus des décorations. */
+  #app .welcome:not(.slim){position:relative!important;isolation:isolate!important;min-height:112px!important;color:#fff!important}
+  #app .welcome:not(.slim)>*{position:relative!important;z-index:2!important;visibility:visible!important;opacity:1!important}
+  #app .welcome:not(.slim) .eyebrow,#app .welcome:not(.slim) h1,#app .welcome:not(.slim) p,#app .welcome:not(.slim) .muted{color:#fff!important;text-shadow:0 1px 2px rgba(3,12,30,.28)!important}
+  #app .welcome:not(.slim) h1{display:block!important;overflow-wrap:anywhere!important}
+  #app .welcome:not(.slim) .msdn-verified-badge{display:inline-flex!important;align-items:center!important;color:#fff!important;background:rgba(21,94,239,.9)!important;border-color:#b9d4f8!important}
+}
+
+
+/* V71.2 — mode clair uniquement : bouton du solde à côté du montant et portefeuille bleu. */
+html[data-msdn-theme="light"] #app .bal-card .bal-amt-wrap{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  min-width:0!important;
+}
+html[data-msdn-theme="light"] #app .bal-card .bal-amt{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+html[data-msdn-theme="light"] #app .bal-card .balance-sticker{
+  flex:0 0 44px!important;
+  width:44px!important;
+  height:44px!important;
+  margin:0!important;
+  background:linear-gradient(145deg,#e2eeff,#bdd7ff)!important;
+  color:#1049bd!important;
+  border-color:#78a5dd!important;
+  box-shadow:0 5px 13px rgba(21,94,239,.18)!important;
+}
+html[data-msdn-theme="light"] #app .bal-card .bal-wallet rect[fill="#FFFFFF2e"]{fill:#78a5dd!important;opacity:.82!important}
+html[data-msdn-theme="light"] #app .bal-card .bal-wallet rect[fill="#0B1F44"]{fill:#123a80!important}
+html[data-msdn-theme="light"] #app .bal-card .bal-wallet .c2 circle{fill:#8fb7ef!important;stroke:#155eef!important}
+
+
+/* V71.3 — finition réseau, solde et drawer : contraste déterministe clair/sombre. */
+#app :is(.network-page,.network-page *){box-sizing:border-box}
+#app .network-page{color:var(--msdn71-ink)!important}
+#app .network-page :is(.net-hero,.net-invite-card,.net-summary-panel,.net-kpi,.net-member-item,.net-commission-item,.net-empty,.net-controls,.net-section-head,.net-share-actions,.net-offer-panel,.net-pay-code-panel,.net-sponsor-note,.rowitem){border-color:var(--msdn71-line)!important}
+html[data-msdn-theme="light"] #app .network-page :is(.net-hero,.net-invite-card,.net-summary-panel,.net-list-panel,.net-offer-panel,.net-pay-code-panel,.net-kpi,.net-member-item,.net-commission-item,.net-empty,.net-controls,.net-sponsor-note){background:linear-gradient(145deg,#f9fbff,#e7f0ff)!important;color:#142d55!important}
+html[data-msdn-theme="light"] #app .network-page :is(h2,h3,h4,b,strong,.net-section-head,.net-count-pill,.net-result-count,.net-kpi strong,.net-member-meta b,.net-commission-item b){color:#142d55!important}
+html[data-msdn-theme="light"] #app .network-page :is(p,small,.muted,.net-kpi small,.net-kpi em,.net-member-meta small,.net-invite-heading small,.net-invite-note,.net-updated-label){color:#4d6689!important}
+html[data-msdn-theme="light"] #app .network-page .net-filter-chip{background:#f7faff!important;color:#163b72!important;border-color:#8eadd8!important}
+html[data-msdn-theme="light"] #app .network-page .net-filter-chip.is-active{background:linear-gradient(135deg,#2168f5,#1049bd)!important;color:#fff!important;border-color:#6fa0ff!important}
+html[data-msdn-theme="dark"] #app .network-page :is(.net-hero,.net-invite-card,.net-summary-panel,.net-list-panel,.net-offer-panel,.net-pay-code-panel,.net-kpi,.net-member-item,.net-commission-item,.net-empty,.net-controls,.net-sponsor-note){background:linear-gradient(145deg,#173760,#10294f)!important;color:#f4f8ff!important}
+html[data-msdn-theme="dark"] #app .network-page :is(h2,h3,h4,b,strong,.net-section-head,.net-count-pill,.net-result-count,.net-kpi strong,.net-member-meta b,.net-commission-item b){color:#f4f8ff!important}
+html[data-msdn-theme="dark"] #app .network-page :is(p,small,.muted,.net-kpi small,.net-kpi em,.net-member-meta small,.net-invite-heading small,.net-invite-note,.net-updated-label){color:#c5d9f6!important}
+html[data-msdn-theme="dark"] #app .network-page .net-filter-chip{background:#193d6b!important;color:#eaf3ff!important;border-color:#6288bb!important}
+html[data-msdn-theme="dark"] #app .network-page .net-filter-chip.is-active{background:linear-gradient(135deg,#2168f5,#1049bd)!important;color:#fff!important;border-color:#a8c9f5!important}
+#app .network-page .net-share-actions{display:flex!important;flex-wrap:wrap!important;gap:9px!important}
+#app .network-page .net-share-actions :is(button,a){min-height:44px!important;touch-action:manipulation!important}
+#app :is(.bal-card,.wl-hero) .balance-sticker{position:relative!important;z-index:2!important;touch-action:manipulation!important;pointer-events:auto!important}
+html[data-msdn-theme="dark"] #app .bal-card .balance-sticker,html[data-msdn-theme="dark"] #app .wl-hero .balance-sticker{background:linear-gradient(145deg,#24558d,#153765)!important;color:#f4f8ff!important;border-color:#8db7eb!important}
+html[data-msdn-theme="dark"] #app .bal-card .bal-wallet circle[fill="#155EEF"]{fill:#79aaff!important}
+@media(max-width:850px){
+ #app .side-scrim{z-index:2147483000!important;pointer-events:auto!important}
+ #app .sidebar.open{z-index:2147483002!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important}
+ #app .sidebar.open .navitem,#app .sidebar.open .logout{z-index:2147483003!important;pointer-events:auto!important;touch-action:manipulation!important}
+ #app .sidebar.open .navitem:active{background:rgba(33,104,245,.32)!important}
+}
+
+
+/* V71.4 — correctif Android définitif : voile neutre, tiroir au-dessus, solde sombre en ligne. */
+#app .bal-card .bal-amt-wrap{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important}
+#app .bal-card .bal-amt-wrap .bal-amt{flex:1 1 auto!important;min-width:0!important}
+#app .bal-card .bal-amt-wrap .balance-sticker{flex:0 0 44px!important;width:44px!important;height:44px!important;margin:0!important;position:relative!important;z-index:3!important;pointer-events:auto!important;touch-action:manipulation!important}
+html[data-msdn-theme="dark"] #app .bal-card .bal-amt-wrap .balance-sticker{background:linear-gradient(145deg,#2d6aa8,#173968)!important;color:#ffffff!important;border:2px solid #b9d4f8!important;box-shadow:0 0 0 3px rgba(21,94,239,.28),0 6px 16px rgba(0,0,0,.42)!important;opacity:1!important}
+html[data-msdn-theme="dark"] #app .bal-card .bal-amt-wrap .balance-sticker .balance-sticker-icon{color:#ffffff!important;text-shadow:0 1px 2px #0b1f44!important}
+html[data-msdn-theme="dark"] #app .wl-hero .balance-sticker{background:linear-gradient(145deg,#2d6aa8,#173968)!important;color:#ffffff!important;border:2px solid #b9d4f8!important;box-shadow:0 0 0 3px rgba(21,94,239,.28),0 6px 16px rgba(0,0,0,.42)!important;opacity:1!important}
+@media(max-width:850px){
+ #app{position:relative!important;isolation:isolate!important}
+ #app>.side-scrim{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;padding:0!important;margin:0!important;border:0!important;background:rgba(3,12,30,.76)!important;z-index:2147483646!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+ #app .sidebar{position:fixed!important;z-index:2147483647!important;isolation:isolate!important;pointer-events:none!important}
+ #app .sidebar.open{z-index:2147483647!important;pointer-events:auto!important}
+ #app .sidebar.open :is(.navitem,.logout){position:relative!important;z-index:2147483647!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+}
+
+
+/* V71.5 — Android/WebView : le scrim ne doit jamais devenir une cible tactile. */
+@media(max-width:850px){
+ #app>.side-scrim{pointer-events:none!important;touch-action:none!important;cursor:default!important}
+ #app .sidebar.open,#app .sidebar.open *{pointer-events:auto!important}
+ #app .sidebar.open .navitem,#app .sidebar.open .logout{pointer-events:auto!important;touch-action:manipulation!important}
+}
+
+
+/* V71.6 — affiliation : contraste complet du bloc code en mode sombre. */
+html[data-msdn-theme="dark"] #app .network-page .net-code-block{background:linear-gradient(145deg,#10294f,#0b1f44)!important;color:#f4f8ff!important;border:1px solid #6288bb!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+html[data-msdn-theme="dark"] #app .network-page .net-code-block>p,
+html[data-msdn-theme="dark"] #app .network-page .net-code-block>p b,
+html[data-msdn-theme="dark"] #app .network-page .net-code-block label{color:#f4f8ff!important}
+html[data-msdn-theme="dark"] #app .network-page .net-code-block input{background:#173760!important;color:#ffffff!important;border:1px solid #8eb2df!important;caret-color:#ffffff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)!important}
+html[data-msdn-theme="dark"] #app .network-page .net-code-block input::placeholder{color:#c5d9f6!important}
+html[data-msdn-theme="dark"] #app .network-page .net-code-block .btn.outline{background:#193d6b!important;color:#f4f8ff!important;border-color:#8eb2df!important}
+
+
+/* V71.7 — portail body : aucune couche de #app ne peut bloquer le drawer Android. */
+@media(max-width:850px){
+ body>#member-sidebar,
+ body>#member-sidebar.open{position:fixed!important;top:0!important;right:auto!important;bottom:0!important;left:0!important;width:min(88vw,340px)!important;height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;visibility:visible!important;opacity:1!important;transform:translate3d(0,0,0)!important;pointer-events:auto!important;touch-action:pan-y!important;z-index:2147483647!important;background:linear-gradient(180deg,#0b1f44 0%,#123b78 100%)!important;box-shadow:16px 0 44px rgba(3,12,30,.45)!important}
+ body>#member-sidebar :is(.navitem,.logout){position:relative!important;z-index:2147483647!important;display:flex!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+ body.menu-open #app>.side-scrim{pointer-events:none!important}
+}
+/* Carte solde : identité bleue MSDN stable dans les deux thèmes, avec animation légère. */
+#app .bal-card{background:radial-gradient(120% 140% at 100% 0,#2d7df0 0%,transparent 55%),linear-gradient(135deg,#0b1f44 0%,#155eef 62%,#2d7df0 100%)!important;color:#ffffff!important;border:1px solid #6fa0ff!important;box-shadow:0 14px 34px rgba(21,94,239,.28)!important}
+#app .bal-card .bal-top small,#app .bal-card .bal-amt,#app .bal-card .bal-serial,#app .bal-card .bal-foot{color:#ffffff!important}
+#app .bal-card .pass-sticker{background:#0b1f44!important;color:#d9e8ff!important;border:1px solid #8eb2df!important}
+#app .bal-card .balance-sticker{background:rgba(255,255,255,.18)!important;color:#ffffff!important;border:2px solid #d9e8ff!important;box-shadow:0 0 0 3px rgba(255,255,255,.12),0 6px 16px rgba(3,12,30,.25)!important}
+#app .bal-card .balance-sticker-icon{color:#ffffff!important}
+#app .bal-card .hero-pass{background:#ffffff!important;color:#155eef!important;border:0!important;box-shadow:0 6px 16px rgba(3,12,30,.2)!important}
+@media(prefers-reduced-motion:no-preference){#app .bal-card{animation:msdnBalanceIn .42s ease both}#app .bal-card .bal-wallet{animation:msdnWalletFloat 3.2s ease-in-out infinite}@keyframes msdnBalanceIn{from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes msdnWalletFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}}
+
+
+/* V71.8 — badge réservé au Partenaire actif et couleurs propres à chaque abonnement. */
+#app .msdn-subscription-badge{transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease!important}
+body[data-msdn-tier="free"] #app .msdn-subscription-badge[data-tier="none"]{background:linear-gradient(135deg,#155eef,#2d7df0)!important;border-color:#8eb2df!important;color:#ffffff!important}
+body[data-msdn-tier="starter"] #app .msdn-subscription-badge[data-tier="starter"]{background:linear-gradient(135deg,#0f766e,#14b8a6)!important;border-color:#5eead4!important;color:#ffffff!important;box-shadow:0 5px 16px rgba(20,184,166,.28)!important}
+body[data-msdn-tier="vip"] #app .msdn-subscription-badge[data-tier="vip"]{background:linear-gradient(135deg,#6d28d9,#a855f7)!important;border-color:#d8b4fe!important;color:#ffffff!important;box-shadow:0 5px 16px rgba(168,85,247,.3)!important}
+body[data-msdn-tier="partner"] #app .msdn-subscription-badge[data-tier="partner"]{background:linear-gradient(135deg,#b45309,#f59e0b)!important;border-color:#fde68a!important;color:#fff!important;box-shadow:0 5px 18px rgba(245,158,11,.34)!important}
+body[data-msdn-tier="partner"] #app .msdn-verified-badge{background:linear-gradient(135deg,#f59e0b,#facc15)!important;color:#102a56!important;border-color:#fff1a8!important;box-shadow:0 6px 20px rgba(245,158,11,.38)!important}
+body[data-msdn-tier="partner"] #app .msdn-verified-badge::first-letter{color:#102a56!important}
+/* La carte de solde reste la signature bleue MSDN pour tous les abonnements. */
+#app .bal-card{background:radial-gradient(120% 140% at 100% 0,#2d7df0 0%,transparent 55%),linear-gradient(135deg,#0b1f44 0%,#155eef 62%,#2d7df0 100%)!important}
+
+/* V71.9 — cadrage mobile, formulaires alignés, sortie publique propre et carte bleue claire. */
+html[data-msdn-theme="light"] #app .bal-card,
+#app .bal-card{width:100%!important;max-width:100%!important;box-sizing:border-box!important;background:radial-gradient(120% 140% at 100% 0,#2d7df0 0%,transparent 55%),linear-gradient(135deg,#0b1f44 0%,#155eef 62%,#2d7df0 100%)!important;color:#fff!important;border:1px solid #6fa0ff!important;overflow:hidden!important}
+html[data-msdn-theme="light"] #app .bal-card :is(.bal-top small,.bal-amt,.bal-serial,.bal-foot),#app .bal-card :is(.bal-top small,.bal-amt,.bal-serial,.bal-foot){color:#fff!important}
+#app .bal-card .bal-amt-wrap{width:100%!important;box-sizing:border-box!important;align-items:center!important}
+#app .bal-card .bal-amt{font-size:clamp(24px,7vw,38px)!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+#app form:not(.chat-form):not(.dm-form){max-width:100%;box-sizing:border-box}
+#app form:not(.chat-form):not(.dm-form) :is(input,select,textarea){width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px}
+#app form:not(.chat-form):not(.dm-form) label{min-width:0;line-height:1.35}
+#app form:not(.chat-form):not(.dm-form) .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+#app form:not(.chat-form):not(.dm-form) .actions :is(button,a){min-height:44px;box-sizing:border-box}
+#app .chat-wrap{width:100%!important;max-width:780px!important;margin:0 auto!important;box-sizing:border-box!important;overflow:hidden!important}
+#app .chat-head{min-width:0;align-items:flex-start!important;padding:4px 0 14px!important}
+#app .chat-head>div:last-child{min-width:0;overflow-wrap:anywhere}
+#app .chat-box{width:100%!important;min-height:260px!important;max-height:min(58vh,520px)!important;box-sizing:border-box!important;overflow-x:hidden!important}
+#app .chat-form{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;gap:8px!important;align-items:end!important;width:100%!important;box-sizing:border-box!important}
+#app .chat-form .chat-attach{width:44px;height:44px;box-sizing:border-box;display:grid;place-items:center;padding:0!important}
+#app .chat-form textarea{width:100%!important;min-width:0!important;min-height:44px!important;max-height:130px!important;box-sizing:border-box!important;overflow:auto!important}
+#app .chat-form button{min-height:44px!important;white-space:nowrap!important}
+#app .chat-row .bubble{max-width:min(82%,520px);overflow-wrap:anywhere}
+#app footer,.landing-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;text-align:center;line-height:1.5;box-sizing:border-box}
+#app footer a,.landing-footer a{display:inline-flex;align-items:center;min-height:32px;white-space:normal;text-align:center}
+@media(max-width:560px){#app .chat-form{grid-template-columns:40px minmax(0,1fr)!important}#app .chat-form button{grid-column:1/-1;width:100%!important}#app .chat-form .chat-attach{width:40px;height:44px}#app .chat-row .bubble{max-width:88%}#app footer,.landing-footer{gap:6px 12px;padding-inline:12px}}
+@media(max-width:850px){body:not(.menu-open) #member-sidebar{visibility:hidden!important}}

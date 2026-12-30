@@ -1,0 +1,6 @@
+/* MSDN v132 — cadrage stable des visuels de campagne et des logos sur mobile. */
+.landing-card img,.landing-slides img,.campaign-card img,.task-hero,.sheet-img{object-fit:contain!important;object-position:center!important;background:linear-gradient(135deg,#eef5ff,#fff)!important}
+.brand img,.mobile-head .brand img,.sidebar .brand img,.avatar-button img,.method-img,.wm-logo img{object-fit:contain!important;object-position:center!important}
+.logo-safe,.platform-logo{display:grid;place-items:center;overflow:hidden;aspect-ratio:1/1;background:#fff;border-radius:18px;padding:8px}
+.logo-safe img,.platform-logo img{width:100%;height:100%;object-fit:contain;object-position:center}
+@media(max-width:650px){.landing-card,.landing-slides{border-radius:18px;overflow:hidden}.landing-card img,.landing-slides img{max-height:62vh!important}.task-hero,.sheet-img{max-height:58vh!important}}

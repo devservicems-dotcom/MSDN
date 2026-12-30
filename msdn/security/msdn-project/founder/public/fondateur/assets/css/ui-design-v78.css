@@ -1,0 +1,30 @@
+/* MSDN Fondateur V78 — interface de pilotage plus nette et hiérarchisée. */
+#app { --founder78-radius:17px; --founder78-shadow:0 12px 32px rgba(11,31,68,.085); }
+#app :where(.panel,.stat-card,.metric-card,.content-card,.widget,.modal,.drawer) { border-radius:var(--founder78-radius); box-shadow:var(--founder78-shadow); transition:box-shadow .18s ease,border-color .18s ease; }
+#app :where(.topbar) { backdrop-filter:saturate(1.25) blur(12px); }
+#app :where(.sidebar) { box-shadow:8px 0 28px rgba(5,20,48,.12); }
+#app :where(.nav-link) { border-radius:10px; transition:background .16s ease,color .16s ease,transform .16s ease; }
+#app :where(.nav-link:hover) { transform:translateX(2px); }
+#app :where(.nav-link.active) { font-weight:750; }
+#app :where(.stat-card,.metric,.stat) { position:relative; overflow:hidden; }
+#app :where(.stat-card,.metric,.stat)::after { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,#1765df,#36b8c5); opacity:.8; pointer-events:none; }
+#app :where(.panel-head) { gap:12px; }
+#app :where(.btn,.btn-primary,.btn-secondary,.btn-outline,button) { border-radius:11px; }
+#app :where(input,select,textarea,.input-wrap) { border-radius:11px; }
+#app :where(table) { border-collapse:separate; border-spacing:0; }
+#app :where(thead th) { letter-spacing:.025em; }
+#app :where(tbody tr) { transition:background-color .14s ease; }
+#app :where(tbody tr:hover) { background:rgba(21,94,239,.045); }
+#app :where(.page-heading h1) { letter-spacing:-.035em; }
+@media(hover:hover) and (min-width:900px) { #app :where(.panel,.stat-card,.content-card,.widget):hover { box-shadow:0 16px 40px rgba(11,31,68,.13); } }
+@media(max-width:760px) { #app :where(.page-heading) { align-items:flex-start; flex-direction:column; } #app :where(.page-content) { padding:18px 14px 24px; } #app :where(.topbar) { padding-inline:14px; } }
+@media(prefers-reduced-motion:reduce) { #app * { transition:none !important; } }
+
+/* MSDN V83 — états interactifs et ergonomie tactile. */
+#app :where(button,.btn,[role="button"],a.btn){min-height:42px;touch-action:manipulation}
+#app :where(button:disabled,.btn:disabled,[aria-disabled="true"]){opacity:.55;cursor:not-allowed;filter:grayscale(.12);box-shadow:none!important;transform:none!important}
+#app :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){outline:3px solid rgba(42,126,245,.42);outline-offset:2px}
+#app :where(input,select,textarea){max-width:100%;min-height:42px}
+#app :where(textarea){min-height:104px;resize:vertical}
+#app :where(.panel,.modal,.drawer,.content-card){min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){#app :where(button,.btn){min-height:44px}#app :where(.page-content){min-width:0;overflow-x:hidden}#app :where(.modal,.drawer){max-width:100vw;max-height:92dvh;overflow:auto}}

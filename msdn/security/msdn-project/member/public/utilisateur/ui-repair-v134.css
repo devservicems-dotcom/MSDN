@@ -1,0 +1,15 @@
+/* MSDN V134 — badge Partenaire vérifié doré, conservé dans l’accueil et les produits */
+#app .msdn-partner-badge,
+#app .msdn-product-partner-badge,
+#app .msdn-verified-badge {
+  background:linear-gradient(135deg,#b77909,#f4c542 52%,#ffe08a)!important;
+  border-color:#ffe9a6!important;
+  color:#4b2e00!important;
+  box-shadow:0 4px 13px rgba(183,121,9,.28)!important;
+}
+#app .msdn-partner-badge-mark,
+#app .msdn-product-partner-badge::before,
+#app .msdn-verified-badge::before {
+  background:#fff8dc!important;
+  color:#8a5a00!important;
+}

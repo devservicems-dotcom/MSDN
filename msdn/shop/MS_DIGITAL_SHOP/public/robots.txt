@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /shop/
+Disallow: /shop/api/
+Disallow: /shop/admin
+Disallow: /shop/kyc-documents/
+Sitemap: https://msdigitalnetwork.site/shop/sitemap.xml
+Sitemap: https://msdigitalnetwork.site/sitemap.xml

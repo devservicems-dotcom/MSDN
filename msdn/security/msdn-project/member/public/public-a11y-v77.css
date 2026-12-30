@@ -1,0 +1,19 @@
+/* MSDN V77 — corrections de contraste relevées sur la page publique d’accueil. */
+html[data-msdn-theme="light"] #applications-msdn .msdn-eco>p {
+  color: #526987 !important;
+  opacity: 1 !important;
+}
+html[data-msdn-theme="dark"] #applications-msdn .msdn-eco>p {
+  color: #d6e6ff !important;
+  opacity: 1 !important;
+}
+html[data-msdn-theme="light"] .supportbox p>a {
+  color: #00112a !important;
+  text-decoration: underline !important;
+  text-underline-offset: .16em;
+}
+html[data-msdn-theme="dark"] .supportbox p>a {
+  color: #155eef !important;
+  text-decoration: underline !important;
+  text-underline-offset: .16em;
+}

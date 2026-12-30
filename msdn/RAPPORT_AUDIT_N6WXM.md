@@ -1,0 +1,9 @@
+# Vérification externe de n6wxm.com
+
+- https://n6wxm.com/ répond avec une page générique « Domain Information ».
+- https://n6wxm.com/vignette.min.js répond avec un JavaScript minifié d’environ 171 Ko et des en-têtes Cloudflare. Le script ne fournit pas d’identité claire de propriétaire dans sa réponse.
+- La page Malwarebytes https://forums.malwarebytes.com/topic/336649-request-to-remove-false-positive-classification-on-our-domains/ contient une demande publiée par « Thomas_Shamis », présenté comme Compliance Manager, qui affirme que n6wxm.com et nap5k.com appartiennent à l’infrastructure d’une plateforme publicitaire et servent à la diffusion, au suivi, à l’attribution et à l’optimisation de campagnes. Cette page est une déclaration du demandeur, pas une confirmation indépendante de propriété. Elle montre aussi que Malwarebytes a classé le domaine comme RiskWare au moment de la discussion.
+- ScamDoc https://www.scamdoc.com/view/2731940 indique un score « Average », une analyse nécessitant davantage d’investigations, aucun propriétaire récupérable dans le WHOIS affiché et aucune revue utilisateur. La page indique une création de domaine le 15 septembre 2017 et une expiration le 15 septembre 2027.
+- Le rapport Quttera consulté https://quttera.com/detailed_report/ytsmov.store ne constitue pas une analyse directe de n6wxm.com et ne doit pas être utilisé comme preuve de sécurité ou de propriété pour MSDN.
+
+Conclusion opérationnelle : le script n6wxm.com est un script publicitaire ou de suivi tiers dont le propriétaire n’est pas vérifiable à partir de sources indépendantes consultées. Il est présent sur des pages publiques MSDN, y compris des pages d’information. Il doit être retiré des pages publiques tant que MSDN ne dispose pas d’un contrat, d’une documentation officielle et d’un consentement publicitaire compatible avec les pays ciblés. Cette conclusion est une mesure de réduction du risque, pas une accusation de comportement malveillant.

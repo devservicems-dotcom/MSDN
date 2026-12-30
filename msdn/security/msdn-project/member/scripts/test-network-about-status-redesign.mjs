@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
+const app = read('../public/utilisateur/app.js');
+const css = read('../public/utilisateur/status-full-frame-v63.css');
+const html = read('../public/utilisateur/index.html');
+assert.ok(app.includes('class="network-page"') && app.includes('class="net-hero panel"'), 'Refonte Mon réseau manquante.');
+assert.ok(app.includes('data-net-${attr}=') && app.includes('id="netConfirm"'), 'Filtres ou paiement filleul manquant.');
+assert.ok(app.includes('class="about-page"') && app.includes('Informations légales') && app.includes('support@msdigitalnetwork.site'), 'Refonte À propos ou contact manquant.');
+assert.ok(app.includes('class="status-person-number"') && app.includes('authorNumber=index+1'), 'Le numéro doit être attribué par personne.');
+assert.ok(app.includes("case 'Statuts':return new Set") && app.includes("return unreadCount()"), 'Le badge doit agréger les auteurs distincts.');
+assert.ok(!app.includes("publicationCount>1?publicationCount+' statuts'"), 'Le bandeau ne doit pas recompter les publications par auteur.');
+assert.ok(css.includes('.net-hero') && css.includes('.about-feature-grid') && css.includes('.status-person-number'), 'Styles du redesign ou du compteur manquants.');
+assert.ok(html.includes('final-polish-v64.css?v=20261123-final-v64') && /app\.js\?v=[^"']+/.test(html), 'Cache busting absent.');
+console.log('MSDN : refonte Mon réseau, À propos et compteur de statuts par auteur : OK');

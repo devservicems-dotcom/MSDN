@@ -1,0 +1,266 @@
+/* MS DIGITAL NETWORK — correctifs de contraste, champs et superpositions (V66)
+   Le thème clair reste inchangé ; les surfaces et leurs textes sont appariés en thème sombre. */
+
+/* Les champs de fichiers natifs ne doivent jamais se comprimer en colonne. */
+input[type="file"] { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.status-upload {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 9px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  line-height: 1.45 !important;
+}
+.status-upload input[type="file"] {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+.status-upload input[type="file"]::file-selector-button {
+  max-width: 100%;
+  margin: 0 8px 0 0;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #f1f5fc;
+  color: #0b1f44;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.status-upload input[type="file"]::-webkit-file-upload-button {
+  max-width: 100%;
+  margin-right: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: #f1f5fc;
+  color: #0b1f44;
+  font-weight: 700;
+}
+
+/* Les voiles assombrissent la page sans appliquer un flou massif au contenu. */
+.side-scrim,
+.msdn-create-overlay,
+.modal-backdrop {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.side-scrim { background: rgba(11, 31, 68, .62) !important; }
+.msdn-create-overlay { background: rgba(11, 31, 68, .58) !important; }
+.modal-backdrop { background: rgba(11, 31, 68, .58) !important; }
+
+/* Tiroir mobile : voile sous le menu, contenu stable et sans filtre hérité. */
+@media (max-width: 850px) {
+  .side-scrim { position: fixed !important; inset: 0 !important; z-index: 1201 !important; }
+  .sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 1202 !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    opacity: 1 !important;
+    backface-visibility: hidden;
+  }
+  .sidebar.open {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+  body.menu-open { overflow: hidden !important; }
+}
+
+/* Mode sombre : cartes de formations et titres qui restaient en encre noire. */
+.formation-card .mc-badge { white-space: normal !important; max-width: 100% !important; line-height: 1.25 !important; overflow-wrap: break-word !important; text-align: left !important; }
+@media (max-width: 650px) { .formation-card .mc-top { align-items: flex-start !important; flex-direction: column !important; gap: 7px !important; } }
+html[data-msdn-theme="dark"] .formations-page .sec-title,
+html[data-msdn-theme="dark"] .formation-card .mc-title,
+html[data-msdn-theme="dark"] .formation-card .mc-meta,
+html[data-msdn-theme="dark"] .formation-card .mc-desc {
+  color: #f1f5fc !important;
+}
+html[data-msdn-theme="dark"] .formation-card {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+}
+html[data-msdn-theme="dark"] .formation-card .mc-meta,
+html[data-msdn-theme="dark"] .formation-card .mc-desc {
+  color: #b9d4f8 !important;
+}
+html[data-msdn-theme="dark"] .formation-card .mc-badge,
+html[data-msdn-theme="dark"] .formation-card.is-locked .mc-badge {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+}
+
+/* Tâches et missions : ne pas mélanger carte blanche et titre blanc. */
+html[data-msdn-theme="dark"] .vcard,
+html[data-msdn-theme="dark"] .vc-task {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+  box-shadow: 0 10px 24px rgba(11, 31, 68, .22) !important;
+}
+html[data-msdn-theme="dark"] .vcard .vc-body,
+html[data-msdn-theme="dark"] .vcard .vc-title,
+html[data-msdn-theme="dark"] .vc-task .vc-title {
+  color: #f1f5fc !important;
+}
+html[data-msdn-theme="dark"] .vcard .vc-sub,
+html[data-msdn-theme="dark"] .vc-task .vc-sub {
+  color: #b9d4f8 !important;
+}
+html[data-msdn-theme="dark"] .vcard .vc-img {
+  background: linear-gradient(135deg, #0b1f44, #0b1f44) !important;
+}
+
+/* Messages privés : ligne de conversation et métadonnées lisibles. */
+html[data-msdn-theme="dark"] .dm-item {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+}
+html[data-msdn-theme="dark"] .dm-meta b,
+html[data-msdn-theme="dark"] .dm-meta strong,
+html[data-msdn-theme="dark"] .dm-item b {
+  color: #f1f5fc !important;
+}
+html[data-msdn-theme="dark"] .dm-meta small,
+html[data-msdn-theme="dark"] .dm-item small {
+  color: #b9d4f8 !important;
+}
+
+/* Portefeuille : surfaces, sélecteurs, titres et libellés du graphique. */
+html[data-msdn-theme="dark"] .ws-card {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+  box-shadow: 0 10px 26px rgba(11, 31, 68, .2) !important;
+}
+html[data-msdn-theme="dark"] .ws-head h3,
+html[data-msdn-theme="dark"] .ws-total,
+html[data-msdn-theme="dark"] .ws-sub {
+  color: #f1f5fc !important;
+}
+html[data-msdn-theme="dark"] .ws-flow,
+html[data-msdn-theme="dark"] .ws-period {
+  background: #0b1f44 !important;
+}
+html[data-msdn-theme="dark"] .ws-flow button,
+html[data-msdn-theme="dark"] .ws-period button {
+  color: #b9d4f8 !important;
+}
+html[data-msdn-theme="dark"] .ws-flow button.on,
+html[data-msdn-theme="dark"] .ws-period button.on {
+  background: #155eef !important;
+  color: #ffffff !important;
+}
+html[data-msdn-theme="dark"] .ws-lbl { fill: #b9d4f8 !important; }
+html[data-msdn-theme="dark"] .ws-list li { border-bottom-color: #0b1f44 !important; }
+html[data-msdn-theme="dark"] .ws-list small,
+html[data-msdn-theme="dark"] .ws-empty { color: #b9d4f8 !important; }
+
+/* Formules Starter/VIP : cartes et textes ont le même thème. */
+html[data-msdn-theme="dark"] .public .promo-pack {
+  background: linear-gradient(145deg, #0b1f44, #0b1f44) !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+  box-shadow: 0 10px 26px rgba(11, 31, 68, .22) !important;
+}
+html[data-msdn-theme="dark"] .public .promo-pack > b,
+html[data-msdn-theme="dark"] .public .promo-pack > strong {
+  color: #f1f5fc !important;
+}
+html[data-msdn-theme="dark"] .public .promo-pack > small { color: #b9d4f8 !important; }
+html[data-msdn-theme="dark"] .public .promo-pack > span {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+}
+
+/* Fenêtre « Que souhaites-tu créer ? » et formulaires intégrés. */
+html[data-msdn-theme="dark"] .msdn-create-sheet {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+  box-shadow: 0 -16px 60px rgba(11, 31, 68, .42) !important;
+}
+html[data-msdn-theme="dark"] .msdn-create-heading h2,
+html[data-msdn-theme="dark"] .msdn-create-heading b {
+  color: #f1f5fc !important;
+}
+html[data-msdn-theme="dark"] .msdn-create-heading p,
+html[data-msdn-theme="dark"] .msdn-create-heading small {
+  color: #b9d4f8 !important;
+}
+html[data-msdn-theme="dark"] .msdn-quick-action {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+  box-shadow: none !important;
+}
+html[data-msdn-theme="dark"] .msdn-quick-action b { color: #f1f5fc !important; }
+html[data-msdn-theme="dark"] .msdn-quick-action small,
+html[data-msdn-theme="dark"] .msdn-quick-action em { color: #b9d4f8 !important; }
+html[data-msdn-theme="dark"] .msdn-quick-action > span {
+  background: #0b1f44 !important;
+}
+html[data-msdn-theme="dark"] .msdn-create-close {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+}
+html[data-msdn-theme="dark"] .msdn-create-modal-body,
+html[data-msdn-theme="dark"] .msdn-create-modal-body > * {
+  color: #f1f5fc;
+}
+
+/* Composer de statut : surface sombre, texte et bouton de fichier visibles. */
+html[data-msdn-theme="dark"] .status-sheet {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border: 1px solid #0b1f44 !important;
+}
+html[data-msdn-theme="dark"] .status-sheet h3,
+html[data-msdn-theme="dark"] .status-sheet label {
+  color: #f1f5fc !important;
+}
+html[data-msdn-theme="dark"] .status-sheet textarea,
+html[data-msdn-theme="dark"] .status-sheet input:not([type="file"]) {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+}
+html[data-msdn-theme="dark"] .status-sheet textarea::placeholder { color: #b9d4f8 !important; }
+html[data-msdn-theme="dark"] .status-upload {
+  background: #0b1f44 !important;
+  color: #f1f5fc !important;
+  border-color: #0b1f44 !important;
+}
+html[data-msdn-theme="dark"] .status-upload input[type="file"]::file-selector-button,
+html[data-msdn-theme="dark"] .status-upload input[type="file"]::-webkit-file-upload-button {
+  background: #0b1f44 !important;
+  color: #ffffff !important;
+}
+
+/* Le titre du statut et tous les champs restent visibles sur petits écrans. */
+@media (max-width: 520px) {
+  .status-upload { padding: 12px !important; }
+  .status-upload input[type="file"] { font-size: 12px !important; }
+  .msdn-create-sheet { width: 100% !important; max-width: 100% !important; }
+}

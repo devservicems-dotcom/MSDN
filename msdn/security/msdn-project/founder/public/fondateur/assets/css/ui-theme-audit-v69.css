@@ -1,0 +1,126 @@
+/* MSDN Founder v69 — séparation stricte clair/sombre et contraste global. */
+:root:not([data-theme="dark"]) #workspace,
+:root:not([data-theme="dark"]) #workspace .main-area,
+:root:not([data-theme="dark"]) #workspace .page-content{color:#102a56!important;background:#f1f5fc!important}
+:root:not([data-theme="dark"]) #workspace .panel,
+:root:not([data-theme="dark"]) #workspace .stat-card,
+:root:not([data-theme="dark"]) #workspace .quick-card,
+:root:not([data-theme="dark"]) #workspace .team-member-card,
+:root:not([data-theme="dark"]) #workspace .service-record,
+:root:not([data-theme="dark"]) #workspace .profile-row,
+:root:not([data-theme="dark"]) #workspace .modal-card,
+:root:not([data-theme="dark"]) #workspace .table-wrap,
+:root:not([data-theme="dark"]) #workspace .empty-state{background:#ffffff!important;color:#102a56!important}
+:root:not([data-theme="dark"]) #workspace h1,
+:root:not([data-theme="dark"]) #workspace h2,
+:root:not([data-theme="dark"]) #workspace h3,
+:root:not([data-theme="dark"]) #workspace h4,
+:root:not([data-theme="dark"]) #workspace strong,
+:root:not([data-theme="dark"]) #workspace label,
+:root:not([data-theme="dark"]) #workspace td,
+:root:not([data-theme="dark"]) #workspace .profile-row,
+:root:not([data-theme="dark"]) #workspace .profile-row *{color:#102a56!important}
+:root:not([data-theme="dark"]) #workspace p,
+:root:not([data-theme="dark"]) #workspace li,
+:root:not([data-theme="dark"]) #workspace small,
+:root:not([data-theme="dark"]) #workspace .muted,
+:root:not([data-theme="dark"]) #workspace .field-hint,
+:root:not([data-theme="dark"]) #workspace .panel-head p,
+:root:not([data-theme="dark"]) #workspace .member-meta small,
+:root:not([data-theme="dark"]) #workspace .team-bio{color:#496487!important}
+:root:not([data-theme="dark"]) #workspace input,
+:root:not([data-theme="dark"]) #workspace select,
+:root:not([data-theme="dark"]) #workspace textarea,
+:root:not([data-theme="dark"]) #workspace .search-box{background:#ffffff!important;color:#102a56!important;border-color:#9bb9e6!important}
+:root:not([data-theme="dark"]) #workspace .data-table tbody td,
+:root:not([data-theme="dark"]) #workspace .data-table tbody td *{background:#ffffff!important;color:#102a56!important}
+:root:not([data-theme="dark"]) #workspace .notice,
+:root:not([data-theme="dark"]) #workspace .info-banner{color:#102a56!important}
+:root:not([data-theme="dark"]) #workspace .btn-primary,
+:root:not([data-theme="dark"]) #workspace .btn-danger,
+:root:not([data-theme="dark"]) #workspace .btn-reject,
+:root:not([data-theme="dark"]) #workspace .btn-approve{color:#ffffff!important}
+
+:root[data-theme="dark"] #workspace,
+:root[data-theme="dark"] #workspace .main-area,
+:root[data-theme="dark"] #workspace .page-content{color:#f7faff!important;background:#0b1f44!important}
+:root[data-theme="dark"] #workspace .panel,
+:root[data-theme="dark"] #workspace .stat-card,
+:root[data-theme="dark"] #workspace .quick-card,
+:root[data-theme="dark"] #workspace .team-member-card,
+:root[data-theme="dark"] #workspace .service-record,
+:root[data-theme="dark"] #workspace .profile-row,
+:root[data-theme="dark"] #workspace .modal-card,
+:root[data-theme="dark"] #workspace .table-wrap,
+:root[data-theme="dark"] #workspace .empty-state{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="dark"] #workspace h1,
+:root[data-theme="dark"] #workspace h2,
+:root[data-theme="dark"] #workspace h3,
+:root[data-theme="dark"] #workspace h4,
+:root[data-theme="dark"] #workspace strong,
+:root[data-theme="dark"] #workspace label,
+:root[data-theme="dark"] #workspace td,
+:root[data-theme="dark"] #workspace .profile-row,
+:root[data-theme="dark"] #workspace .profile-row *{color:#f7faff!important}
+:root[data-theme="dark"] #workspace p,
+:root[data-theme="dark"] #workspace li,
+:root[data-theme="dark"] #workspace small,
+:root[data-theme="dark"] #workspace .muted,
+:root[data-theme="dark"] #workspace .field-hint,
+:root[data-theme="dark"] #workspace .panel-head p,
+:root[data-theme="dark"] #workspace .member-meta small,
+:root[data-theme="dark"] #workspace .team-bio{color:#d6e6ff!important}
+:root[data-theme="dark"] #workspace input,
+:root[data-theme="dark"] #workspace select,
+:root[data-theme="dark"] #workspace textarea,
+:root[data-theme="dark"] #workspace .search-box{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .data-table tbody td,
+:root[data-theme="dark"] #workspace .data-table tbody td *{background:#102a56!important;color:#f7faff!important}
+:root[data-theme="dark"] #workspace .notice,
+:root[data-theme="dark"] #workspace .info-banner{background:#173968!important;color:#f7faff!important}
+:root[data-theme="dark"] #workspace .btn-secondary,
+:root[data-theme="dark"] #workspace .btn-sec,
+:root[data-theme="dark"] #workspace .btn-outline,
+:root[data-theme="dark"] #workspace .small-btn,
+:root[data-theme="dark"] #workspace .icon-button{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .btn-primary,
+:root[data-theme="dark"] #workspace .btn-danger,
+:root[data-theme="dark"] #workspace .btn-reject,
+:root[data-theme="dark"] #workspace .btn-approve{color:#ffffff!important}
+
+/* Le menu et les boutons d’action gardent leur identité bleue dans les deux modes. */
+#workspace .sidebar{color:#d6e6ff!important}
+#workspace .nav-link,#workspace .nav-link *{color:#d6e6ff!important}
+#workspace .nav-link.active,#workspace .nav-link.active *{color:#ffffff!important}
+#workspace .toast,#workspace .toast *{color:#ffffff!important}
+
+/* GLOBAL AUDIT vFINAL — Founder Center : toutes les vues et composants. */
+:root[data-theme="dark"] #workspace .panel,:root[data-theme="dark"] #workspace .card,:root[data-theme="dark"] #workspace .stat-card,:root[data-theme="dark"] #workspace .quick-card,:root[data-theme="dark"] #workspace .service-record,:root[data-theme="dark"] #workspace .earn-card,:root[data-theme="dark"] #workspace .work-pack,:root[data-theme="dark"] #workspace .access-grid .checkbox-line,:root[data-theme="dark"] #workspace .social-link-record,:root[data-theme="dark"] #workspace .social-link-form,:root[data-theme="dark"] #workspace .msdn-marketing-learning,:root[data-theme="dark"] #workspace .msdn-marketing-example,:root[data-theme="dark"] #workspace .auth-panel,:root[data-theme="dark"] #workspace .modal-card{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="dark"] #workspace .panel h1,:root[data-theme="dark"] #workspace .panel h2,:root[data-theme="dark"] #workspace .panel h3,:root[data-theme="dark"] #workspace .card h1,:root[data-theme="dark"] #workspace .card h2,:root[data-theme="dark"] #workspace .card h3,:root[data-theme="dark"] #workspace .stat-value,:root[data-theme="dark"] #workspace .earn-card strong,:root[data-theme="dark"] #workspace .msdn-marketing-example-stats b{color:#f7faff!important}
+:root[data-theme="dark"] #workspace .panel p,:root[data-theme="dark"] #workspace .panel small,:root[data-theme="dark"] #workspace .card p,:root[data-theme="dark"] #workspace .card small,:root[data-theme="dark"] #workspace .stat-label,:root[data-theme="dark"] #workspace .stat-foot,:root[data-theme="dark"] #workspace .muted,:root[data-theme="dark"] #workspace .msdn-marketing-example p,:root[data-theme="dark"] #workspace .msdn-marketing-example small{color:#d6e6ff!important}
+:root[data-theme="dark"] #workspace input,:root[data-theme="dark"] #workspace select,:root[data-theme="dark"] #workspace textarea,:root[data-theme="dark"] #workspace .input-wrap,:root[data-theme="dark"] #workspace .search-box{background:#0b1f44!important;color:#f7faff!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace input::placeholder,:root[data-theme="dark"] #workspace textarea::placeholder{color:#b9d4f8!important}
+:root[data-theme="dark"] #workspace .data-table th,:root[data-theme="dark"] #workspace .data-table td,:root[data-theme="dark"] #workspace .profile-row,:root[data-theme="dark"] #workspace .member-card,:root[data-theme="dark"] #workspace .info-banner{background:#173968!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="dark"] #workspace .small-btn,:root[data-theme="dark"] #workspace .icon-button,:root[data-theme="dark"] #workspace .btn-outline,:root[data-theme="dark"] #workspace .btn-secondary,:root[data-theme="dark"] #workspace .secondary{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .nav-link,:root[data-theme="dark"] #workspace .nav-link span,:root[data-theme="dark"] #workspace .nav-link small{color:#d6e6ff!important}
+:root[data-theme="dark"] #workspace .nav-link.active,:root[data-theme="dark"] #workspace .nav-link.active *{background:#155eef!important;color:#fff!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .modal-backdrop{background:rgba(3,12,30,.78)!important}
+:root[data-theme="light"] #workspace .panel,:root[data-theme="light"] #workspace .card,:root[data-theme="light"] #workspace .stat-card,:root[data-theme="light"] #workspace .quick-card,:root[data-theme="light"] #workspace .service-record,:root[data-theme="light"] #workspace .earn-card,:root[data-theme="light"] #workspace .work-pack,:root[data-theme="light"] #workspace .access-grid .checkbox-line,:root[data-theme="light"] #workspace .social-link-record,:root[data-theme="light"] #workspace .social-link-form,:root[data-theme="light"] #workspace .msdn-marketing-learning,:root[data-theme="light"] #workspace .msdn-marketing-example,:root[data-theme="light"] #workspace .auth-panel,:root[data-theme="light"] #workspace .modal-card{background:#fff!important;color:#102a56!important;border-color:#9bb9e6!important}
+:root[data-theme="light"] #workspace .panel h1,:root[data-theme="light"] #workspace .panel h2,:root[data-theme="light"] #workspace .panel h3,:root[data-theme="light"] #workspace .card h1,:root[data-theme="light"] #workspace .card h2,:root[data-theme="light"] #workspace .card h3,:root[data-theme="light"] #workspace .stat-value{color:#102a56!important}
+:root[data-theme="light"] #workspace .panel p,:root[data-theme="light"] #workspace .panel small,:root[data-theme="light"] #workspace .card p,:root[data-theme="light"] #workspace .card small,:root[data-theme="light"] #workspace .stat-label,:root[data-theme="light"] #workspace .stat-foot{color:#496487!important}
+:root[data-theme="light"] #workspace input,:root[data-theme="light"] #workspace select,:root[data-theme="light"] #workspace textarea,:root[data-theme="light"] #workspace .input-wrap{background:#fff!important;color:#102a56!important;border-color:#9bb9e6!important}
+
+/* vFINAL DRAWINGS — illustrations, accueil et surfaces spécialisées Founder. */
+:root[data-theme="dark"] #workspace .page-art:before{background:linear-gradient(140deg,#102a56,#173968 60%,#102a56)!important}
+:root[data-theme="dark"] #workspace .page-art-card-back,:root[data-theme="dark"] #workspace .page-art-card-front{background:linear-gradient(145deg,#173968,#102a56)!important;color:#f7faff!important;border-color:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .page-art-symbol,:root[data-theme="dark"] #workspace .page-art-caption,:root[data-theme="dark"] #workspace .page-art-spark{color:#d6e6ff!important}
+:root[data-theme="dark"] #workspace .page-art-lines i{background:#9bb9e6!important}
+:root[data-theme="dark"] #workspace .topbar{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="dark"] #workspace .page-heading-icon,:root[data-theme="dark"] #workspace .page-eyebrow{background:#173968!important;color:#d6e6ff!important;border-color:#6f98cf!important}
+:root[data-theme="dark"] #workspace .inbox-intro,:root[data-theme="dark"] #workspace .support-thread,:root[data-theme="dark"] #workspace .support-message,:root[data-theme="dark"] #workspace .support-history,:root[data-theme="dark"] #workspace .support-claimed{background:#173968!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="dark"] #workspace .notif-row.is-unread{background:#102a56!important}
+:root[data-theme="dark"] #workspace .msdn-marketing-steps article,:root[data-theme="dark"] #workspace .msdn-marketing-types article,:root[data-theme="dark"] #workspace .msdn-marketing-example-stats>div{background:#173968!important;color:#f7faff!important;border-color:#6f98cf!important}
+:root[data-theme="dark"] #workspace .msdn-marketing-steps b,:root[data-theme="dark"] #workspace .msdn-marketing-types b,:root[data-theme="dark"] #workspace .msdn-marketing-example-stats b{color:#f7faff!important}
+:root[data-theme="dark"] #workspace .msdn-marketing-steps p,:root[data-theme="dark"] #workspace .msdn-marketing-types p,:root[data-theme="dark"] #workspace .msdn-marketing-example-stats small{color:#d6e6ff!important}
+:root[data-theme="light"] #workspace .page-art:before{background:linear-gradient(140deg,#f1f5fc,#fff 60%,#edf4ff)!important}
+:root[data-theme="light"] #workspace .page-art-card-front{background:linear-gradient(145deg,#fff,#edf4ff)!important;color:#102a56!important;border-color:#9bb9e6!important}

@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const path = new URL("../server/founder/msdn-operations.mjs", import.meta.url);
+const source = await readFile(path, "utf8");
+const ui = await readFile(new URL("../public/fondateur/assets/js/app.js", import.meta.url), "utf8");
+assert.match(source, /if \(!owner\).*Fondateur principal peut supprimer définitivement un compte/s);
+assert.match(source, /auth\.deleteUser\(uid\)/);
+assert.match(source, /auth\.updateUser\(uid, \{ disabled: true \}\)/);
+assert.ok(source.indexOf('auth.updateUser(uid, { disabled: true })') < source.indexOf('auth.deleteUser(uid)'), 'Authentication is disabled before its final deletion');
+assert.match(source, /body\.confirm !== 'SUPPRIMER'/);
+assert.match(source, /authAge > 300/);
+assert.match(source, /function collectMemberPurgePaths[\s\S]*?Array\.isArray\(value\) \? value\.entries\(\)/);
+assert.match(ui, /reauthenticateWithCredential\(currentUser,credential\)/);
+assert.match(ui, /Pour confirmer, tape exactement SUPPRIMER/);
+assert.match(ui, /Action réservée au Fondateur principal/);
+console.log("Suppression de compte : contrôle Fondateur, mot de passe récent, confirmation et nettoyage Auth/Realtime vérifiés.");

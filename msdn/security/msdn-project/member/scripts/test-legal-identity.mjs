@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { legalIdentity } from '../public/legal-identity.js';
+import { legalIdentity as founderIdentity } from '../../founder/public/legal-identity.js';
+test('Commercial identity supplied by operator',()=>assert.equal(legalIdentity.commercialName,'MS Digital Network (MSDN)'));
+test('Operator supplied by user',()=>assert.equal(legalIdentity.operator,'Abou Sofiane Mahamane Sani Sady'));
+test('Country is Niger',()=>assert.equal(legalIdentity.country,'Niger'));
+test('Independent activity remains under formalization',()=>assert.equal(legalIdentity.status,'Activité numérique indépendante en cours de formalisation'));
+test('No tax number assigned',()=>assert.equal(legalIdentity.nif,'Non attribué'));
+test('No trade registration',()=>assert.equal(legalIdentity.rccm,'Non immatriculé'));
+test('No constituted legal form',()=>assert.equal(legalIdentity.legalForm,'Non encore constituée'));
+test('Both deployments share the identity',()=>assert.deepEqual(founderIdentity,legalIdentity));

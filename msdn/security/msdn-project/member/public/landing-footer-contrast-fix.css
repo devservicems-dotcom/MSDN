@@ -1,0 +1,17 @@
+/* Pied de page de l’accueil : liens contrastés sur le panneau bleu nuit. */
+footer .public-info-nav a,
+footer .public-info-nav a:visited {
+  color: #f4f8ff !important;
+}
+
+footer .public-info-nav a:hover {
+  color: #a9cbff !important;
+  text-decoration-thickness: 2px;
+}
+
+footer .public-info-nav a:focus-visible {
+  color: #ffffff !important;
+  outline: 3px solid #8ebaff;
+  outline-offset: 4px;
+  border-radius: 3px;
+}

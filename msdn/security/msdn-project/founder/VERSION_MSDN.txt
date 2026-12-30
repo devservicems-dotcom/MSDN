@@ -1,0 +1,22 @@
+MSDN Founder Center — V3 — 3 novembre 2026
+Connexion unifiée bleue, permissions existantes conservées.
+Chariow : synchronisation manuelle des ventes via API REST (GET /v1/sales), scope sales.read et archivage idempotent en un seul PATCH Firebase groupé. Aucune route Pulse/webhook ; aucun crédit de portefeuille ou encaissement automatique de commission.
+Aucun secret de production inclus.
+UI : correctifs v70 du 23/11/2026 — drawer phone/tablette, contrastes clair/sombre et palette bleue MSDN.
+
+2026-11-29 — V147 : accueil et informations publiques alignés sur les fonctions présentes.
+CGU, confidentialité, À propos, mentions légales et aide harmonisés ; identité de l’exploitant et statut de formalisation communiqués intégrés. Paiements et données existants inchangés. Voir RAPPORT_V147.md pour les vérifications et limites.
+
+
+Mise à jour 2026-12-13 — Centralisation de MS CHOP & MSDN DELIVERY
+- Ajout de la rubrique Fondateur « Gestion MS CHOP » (propriétaire uniquement) intégrant l'outil de gestion existant de la marketplace.
+- L'administration n'est plus proposée dans le menu de la boutique.
+- Le panneau MSDN DELIVERY & SECURITY reste dans Fondateur et conserve la gestion des livreurs, missions, litiges et preuves.
+- Création du Worker dédié msdn-delivery pour /livreur* et /fn/delivery*.
+- Les espaces MS CHOP et livreur réutilisent l'authentification Firebase MSDN partagée.
+- Notifications globales du compte MSDN ajoutées à MS CHOP et rafraîchissement du portail livreur sur nouvel événement.
+- Pages publiques d'information et catalogue d'applications mis à jour.
+
+Cette note décrit les changements dans le code source. Le déploiement Cloudflare, les secrets, les règles Firebase et les essais réels doivent être vérifiés séparément.
+- Inscription MSDN centralisée : MS CHOP renvoie les nouveaux comptes vers l’Espace Membres officiel pour initialiser le profil partagé.
+- Pages Confidentialité, Aide et Mentions légales actualisées ; en-têtes Shop compatibles avec l’intégration Fondateur de même origine.

@@ -1,0 +1,505 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-electric: var(--electric);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-surface: var(--surface);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* MS AGENT STUDIO — bleu nuit, bleu électrique, blanc. Thème unique (sombre). */
+:root,
+.dark {
+  color-scheme: dark;
+  --radius: 0.875rem;
+  --background: oklch(0.155 0.045 262);
+  --foreground: oklch(0.975 0.008 250);
+  --card: oklch(0.205 0.052 262);
+  --card-foreground: oklch(0.975 0.008 250);
+  --popover: oklch(0.215 0.055 262);
+  --popover-foreground: oklch(0.975 0.008 250);
+  --primary: oklch(0.62 0.215 258);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.265 0.055 260);
+  --secondary-foreground: oklch(0.975 0.008 250);
+  --muted: oklch(0.25 0.048 260);
+  --muted-foreground: oklch(0.76 0.04 252);
+  --accent: oklch(0.29 0.075 258);
+  --accent-foreground: oklch(0.985 0.005 250);
+  --destructive: oklch(0.66 0.21 22);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.78 0.16 158);
+  --warning: oklch(0.83 0.15 82);
+  --electric: oklch(0.82 0.14 215);
+  /* Accent doré commun à tout l'écosystème MSDN (même teinte que MS CHOP). */
+  --gold: oklch(0.8 0.125 85);
+  --gold-foreground: oklch(0.22 0.07 250);
+  --surface: oklch(0.18 0.048 262);
+  --border: oklch(0.8 0.08 250 / 14%);
+  --input: oklch(0.8 0.08 250 / 22%);
+  --ring: oklch(0.82 0.14 215);
+  --chart-1: oklch(0.62 0.215 258);
+  --chart-2: oklch(0.82 0.14 215);
+  --chart-3: oklch(0.78 0.16 158);
+  --chart-4: oklch(0.83 0.15 82);
+  --chart-5: oklch(0.66 0.21 22);
+  --sidebar: oklch(0.135 0.042 262);
+  --sidebar-foreground: oklch(0.975 0.008 250);
+  --sidebar-primary: oklch(0.62 0.215 258);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.25 0.06 260);
+  --sidebar-accent-foreground: oklch(0.985 0.005 250);
+  --sidebar-border: oklch(0.8 0.08 250 / 10%);
+  --sidebar-ring: oklch(0.82 0.14 215);
+  --gradient-brand: linear-gradient(
+    135deg,
+    oklch(0.56 0.24 262),
+    oklch(0.66 0.19 245) 55%,
+    oklch(0.84 0.14 205)
+  );
+  --gradient-night:
+    radial-gradient(1200px 600px at 85% -10%, oklch(0.42 0.2 262 / 0.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, oklch(0.6 0.16 215 / 0.14), transparent 60%);
+  --shadow-glow:
+    0 0 0 1px oklch(0.82 0.14 215 / 0.25), 0 18px 50px -18px oklch(0.6 0.22 258 / 0.65);
+  --shadow-card: 0 1px 0 0 oklch(1 0 0 / 0.04) inset, 0 20px 40px -28px oklch(0.05 0.05 262 / 0.9);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--background);
+    background-image: var(--gradient-night);
+    background-attachment: fixed;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: oklch(0.62 0.215 258 / 0.5);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.8 0.08 250 / 0.18);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.82 0.14 215 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px oklch(0.82 0.14 215 / 0);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-fade {
+  animation: fade 0.35s ease both;
+}
+@utility animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+@utility animate-orbit {
+  animation: orbit 14s linear infinite;
+}
+@utility animate-pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+@utility bg-brand {
+  background-image: var(--gradient-brand);
+}
+@utility text-brand {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+@utility glass {
+  background: linear-gradient(180deg, oklch(0.24 0.06 262 / 0.72), oklch(0.19 0.05 262 / 0.72));
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+@utility card-interactive {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.25s,
+    box-shadow 0.25s;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: oklch(0.82 0.14 215 / 0.45);
+    box-shadow: var(--shadow-glow);
+  }
+  &:active {
+    transform: translateY(0) scale(0.985);
+  }
+}
+@utility skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.25 0.05 260) 25%,
+    oklch(0.32 0.07 258) 50%,
+    oklch(0.25 0.05 260) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@utility progress-sweep {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, oklch(0.82 0.14 215 / 0.9), transparent);
+    animation: sweep 1.3s ease-in-out infinite;
+  }
+}
+@utility typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: typing 1.2s infinite;
+}
+@utility tap {
+  transition: transform 0.12s;
+  &:active {
+    transform: scale(0.96);
+  }
+}
+@utility grid-fade {
+  background-image:
+    linear-gradient(oklch(0.8 0.08 250 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.8 0.08 250 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Réduction des animations : préférence système ou réglage du compte. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Texte des réponses d'agent */
+.prose-chat > * + * {
+  margin-top: 0.6em;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  font-weight: 600;
+  font-size: 1em;
+  margin-top: 1em;
+}
+.prose-chat ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+.prose-chat ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+.prose-chat a {
+  color: var(--electric);
+  text-decoration: underline;
+}
+.prose-chat code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: oklch(0.14 0.04 262 / 0.8);
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+}
+.prose-chat pre {
+  background: oklch(0.14 0.04 262 / 0.8);
+  padding: 0.75em;
+  border-radius: 0.6em;
+  overflow-x: auto;
+}
+.prose-chat pre code {
+  background: none;
+  padding: 0;
+}
+.prose-chat table {
+  display: block;
+  overflow-x: auto;
+  font-size: 0.9em;
+}
+.prose-chat th,
+.prose-chat td {
+  border: 1px solid var(--border);
+  padding: 0.3em 0.6em;
+}
+
+/* MS Agent Studio — professional creation cockpit */
+:root{--radius:1rem}
+body{background:radial-gradient(ellipse at 80% -10%,oklch(0.35 0.12 250 / .2),transparent 38%),var(--background)}
+[data-sidebar="sidebar"]{background:linear-gradient(180deg,oklch(0.17 0.05 255),oklch(0.205 0.055 255))!important;border-color:var(--sidebar-border)!important}
+[data-sidebar="group-label"]{font-weight:800!important;letter-spacing:.15em!important;color:var(--muted-foreground)!important}
+[data-sidebar="menu-button"]{border:1px solid transparent!important;border-radius:12px!important;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+[data-sidebar="menu-button"]:hover{background:var(--sidebar-accent)!important;border-color:var(--sidebar-border)!important;transform:translateX(2px)}
+[data-sidebar="menu-button"][data-active="true"]{background:linear-gradient(100deg,oklch(0.56 0.2 255 / .32),oklch(0.47 0.13 225 / .14))!important;border-color:oklch(0.7 0.12 230 / .2)!important;box-shadow:inset 3px 0 var(--electric)}
+main{min-width:0}main h1,main h2,main h3{letter-spacing:-.025em}
+main [class*="rounded-xl"][class*="border"],main [class*="rounded-2xl"][class*="border"]{box-shadow:0 12px 30px #0002}
+main input,main textarea,main select{border-radius:12px!important}
+main input:focus,main textarea:focus,main select:focus{outline:3px solid color-mix(in oklab,var(--ring) 24%,transparent);outline-offset:1px}
+main button{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+main button:active{transform:translateY(1px)}
+@media(max-width:767px){[data-sidebar="sidebar"]{background:var(--sidebar)!important}header.sticky{padding-top:max(.55rem,env(safe-area-inset-top))!important}main{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){[data-sidebar="menu-button"],main button{transition:none!important}[data-sidebar="menu-button"]:hover,main button:active{transform:none}}
+
+
+/* MS Agent Studio — final focused builder workspace */
+:root{--agent-blue:oklch(0.64 0.2 255);--agent-cyan:oklch(0.77 0.13 200)}
+body{font-feature-settings:"ss01" on,"cv11" on;text-rendering:optimizeLegibility;background:radial-gradient(ellipse at 88% -8%,oklch(0.35 0.1 250 / .24),transparent 38%),var(--background)}
+[data-sidebar="sidebar"]{box-shadow:12px 0 36px #0003;border-right:1px solid oklch(1 0 0 / 10%)}
+[data-sidebar="menu-button"]{min-height:40px}[data-sidebar="menu-button"][data-active="true"]{color:var(--foreground)!important}
+main{max-width:100%;min-width:0}main>div{min-width:0}main [class*="rounded-2xl"][class*="border"],main [class*="rounded-xl"][class*="border"]{border-color:color-mix(in oklab,var(--border) 80%,var(--agent-blue))!important;box-shadow:0 14px 34px #0002}
+main h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:850}main h2{font-weight:800}main button:focus-visible,main a:focus-visible{outline:3px solid var(--agent-cyan)!important;outline-offset:2px}
+main textarea,main input,main select{min-height:42px}main pre{max-width:100%;overflow-x:auto}
+@media(max-width:767px){
+  main{padding-top:12px!important;min-width:0}
+  /* Les anciennes règles forçaient deux colonnes dans les panneaux lg:grid-cols-3/4.
+     Sur téléphone, cela comprimait les cartes et coupait les mots lettre par lettre. */
+  main [class*="grid-cols-3"], main [class*="grid-cols-4"] {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  main [class*="grid-cols"] > * { min-width:0; }
+  main .glass, main section { min-width:0; }
+}
+@media(max-width:420px){
+  main [class*="grid-cols-2"]{grid-template-columns:minmax(0,1fr)!important}
+  main{font-size:14px}
+}
+
+
+/* MSDN final visual system · Agent Studio pages */
+:root { color-scheme: dark; }
+html, body { min-height: 100%; background: radial-gradient(1100px 620px at 12% -10%, oklch(34% .12 255 / .28), transparent 65%), radial-gradient(900px 520px at 100% 5%, oklch(42% .12 220 / .18), transparent 62%), var(--background); }
+body { letter-spacing: -.01em; }
+#root, body > div { min-height: 100dvh; }
+main { scroll-margin-top: 5.5rem; }
+button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+button, [role="button"] { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease; }
+button:active, [role="button"]:active { transform: translateY(1px) scale(.99); }
+:where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) { min-height: 2.8rem; border-radius: 1rem !important; border-color: oklch(58% .06 255 / .28) !important; background: oklch(19% .035 255 / .82) !important; }
+:where(input, textarea, select):focus-visible { outline: 2px solid oklch(72% .14 245 / .9); outline-offset: 2px; }
+:where([class*="rounded-2xl"], [class*="rounded-3xl"]) { box-shadow: 0 12px 34px oklch(8% .035 255 / .18); }
+:where([class*="border"]):not(button):not(input):not(textarea):not(select) { border-color: oklch(68% .055 250 / .20); }
+:where(header, nav, aside) { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+:where(table) { border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: 1rem; }
+:where(th) { background: oklch(25% .055 255); color: oklch(94% .02 250); font-weight: 750; }
+:where(td, th) { padding: .75rem .85rem; border-bottom: 1px solid oklch(67% .05 255 / .16); }
+:where(code, pre) { border-radius: .9rem; }
+:where(pre) { border: 1px solid oklch(70% .055 250 / .2); background: oklch(12% .035 255 / .94) !important; box-shadow: inset 0 1px oklch(95% .02 250 / .04), 0 14px 40px oklch(5% .03 255 / .24); }
+:where(.msdn-brand, [data-msdn-brand]) { background: linear-gradient(125deg, oklch(71% .14 245), oklch(82% .12 205)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 720px) { :where(main) { padding-left: 1rem !important; padding-right: 1rem !important; } :where(table) { display: block; max-width: 100%; overflow-x: auto; } :where(dialog, [role="dialog"]) { max-width: calc(100vw - 1.25rem); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+/* Finalisation 22/12/2026 : identité commune bleu nuit, bleu MSDN et or ; zones sûres des téléphones. */
+::selection { background: color-mix(in oklab, var(--gold) 55%, transparent); color: var(--gold-foreground); }
+html { -webkit-text-size-adjust: 100%; }
+body { padding-bottom: env(safe-area-inset-bottom, 0px); overflow-wrap: break-word; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+/* Responsive safety net: no card may shrink its content column to a few characters. */
+main, main > div, main section, main li, main article { min-width: 0; }
+main p, main h1, main h2, main h3, main label { overflow-wrap: normal; word-break: normal; }
+main .min-w-0 { min-width: 0; }
+@media (max-width: 767px) {
+  main [class*="lg:grid-cols-"] { grid-template-columns: minmax(0, 1fr) !important; }
+  main [class*="rounded-2xl"], main [class*="rounded-xl"] { max-width: 100%; }
+}
+
+
+/* Correctifs mobiles définitifs : les cartes et les titres ne doivent jamais être écrasés. */
+body { overflow-wrap: normal; }
+@media (max-width: 767px) {
+  main [class*="grid-cols-2"],
+  main [class*="grid-cols-3"],
+  main [class*="grid-cols-4"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  main [class*="grid-cols-"] > * { min-width: 0; max-width: 100%; }
+  main .glass, main section, main article, main li { min-width: 0; }
+  main h1, main h2, main h3, main p, main label { word-break: normal; overflow-wrap: normal; }
+}

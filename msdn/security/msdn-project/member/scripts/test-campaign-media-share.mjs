@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const app=fs.readFileSync('public/utilisateur/app.js','utf8');
+const rules=fs.readFileSync('server/_diffuseur-rules.js','utf8');
+const endpoint=fs.readFileSync('server/diffuseur-status-code.js','utf8');
+assert.match(app,/data-media-type="\$\{esc\(c\.mediaType\|\|'image'\)\}"/,'type du média transmis au bouton');
+assert.match(app,/navigator\.canShare\?\.\(\{files:\[file\]\}\)/,'partage natif du vrai fichier image/vidéo');
+assert.match(app,/navigator\.share\(\{files:\[file\],title,text\}\)/,'fichier joint avec texte du code du jour');
+assert.match(app,/fetch\(mediaUrl,\{mode:'cors',cache:'no-store'\}\)/,'récupération réelle du média au lieu de partager son URL');
+assert.doesNotMatch(app,/Mon lien de parrainage : '\+referralShareUrl\(\)/,'aucun lien de parrainage ajouté au texte de partage campagne');
+assert.doesNotMatch(app,/Visuel de la campagne : '\+btn\.dataset\.media/,'aucun lien de photo partagé comme texte');
+assert.match(endpoint,/dailyStatusCode\(user\.uid, campaignId, day\)/,'code calculé côté serveur par membre/campagne/jour');
+assert.match(rules,/new Date\(now \+ 3600000\)\.toISOString\(\)\.slice\(0, 10\)/,'jour basé sur le fuseau UTC+1 du Niger');
+console.log('Campagne Diffuseur : partage du fichier média + code quotidien serveur : OK');

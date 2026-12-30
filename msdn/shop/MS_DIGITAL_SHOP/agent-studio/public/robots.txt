@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /chat
+Disallow: /agents
+Disallow: /projects
+Disallow: /settings
+Disallow: /admin
+
+Sitemap: https://ms-agent-studio.msdigitalnetwork.workers.dev/sitemap.xml

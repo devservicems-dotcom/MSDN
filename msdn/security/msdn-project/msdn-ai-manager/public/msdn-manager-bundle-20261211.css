@@ -1,0 +1,411 @@
+/* Source: msdn-manager-v62.css */
+/* MSDN NEXUS AI Manager v62 — palette bleue commune aux trois espaces. */
+:root{
+ color-scheme:light;
+ --bg:#f2f6fc;--panel:#fff;--panel2:#f7faff;--line:#dce7f5;
+ --txt:#122441;--muted:#667995;--blue:#1769e8;--cyan:#25b7dc;
+ --red:#c94f65;--green:#17815e;
+}
+html{background:#f2f6fc;scroll-behavior:smooth}
+body{
+ background:radial-gradient(ellipse at 88% 0%,rgba(37,183,220,.10),transparent 28%),#f2f6fc;
+ color:#122441;
+}
+.shell{max-width:1440px}
+.top .brand strong{color:#0b2454;letter-spacing:-.025em}
+.top .small,.muted,.small{color:#667995}
+.panel,.nav.panel,.content>.panel{
+ background:rgba(255,255,255,.96);
+ border:1px solid #dce7f5;
+ color:#122441;
+ box-shadow:0 12px 34px rgba(9,37,84,.065);
+}
+.panel h1,.panel h2,.panel h3{color:#0b2454}
+.nav-group{border-color:#e6edf7}
+.nav-group-title,.nav-group summary{color:#667995}
+.nav-group summary::after{color:#1769e8}
+.nav-group button{
+ color:#425875;
+ background:transparent;
+ border-color:transparent;
+}
+.nav-group button:hover{background:#f2f7ff;color:#1552b8}
+.nav-group button.active{
+ background:#e7f2ff;
+ border-color:#c8defd;
+ color:#0b3f9f;
+}
+button.secondary{
+ background:#eff6ff;
+ border-color:#c8defd;
+ color:#1552b8;
+}
+button.secondary:hover{background:#dcecff}
+input,textarea,select{
+ background:#f8fbff;
+ color:#122441;
+ border-color:#d5e2f3;
+}
+input::placeholder,textarea::placeholder{color:#91a2bb}
+label{color:#536987}
+.metric{
+ background:linear-gradient(155deg,#fff,#f8fbff);
+ border-color:#e0e9f5;
+ color:#122441;
+ box-shadow:0 8px 22px rgba(9,37,84,.035);
+}
+.metric span{color:#667995}
+.metric strong{color:#0b2454}
+.pre{
+ background:#f5f8fd;
+ border-color:#dce7f5;
+ color:#29415f;
+}
+.pill{
+ background:#f3f7fd;
+ border-color:#dce7f5;
+ color:#526987;
+}
+.status{
+ background:#eaf7f2;
+ border-color:#c8e8dc;
+ color:#176b50;
+}
+.footer{color:#8293aa}
+.login{background:#fff}
+@media(max-width:820px){
+ .nav{background:transparent;border:0;box-shadow:none}
+ .nav-group{background:#fff;border-color:#dce7f5;box-shadow:0 6px 16px rgba(9,37,84,.04)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+}
+
+
+/* MSDN Manager v63 — structured operational data views */
+.data-visual{display:grid;gap:14px;min-width:0;margin-top:14px}
+.data-empty{padding:22px;border:1px dashed #cbd9eb;border-radius:12px;background:#f7faff;color:#667995;text-align:center;line-height:1.6}
+.data-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:0;padding:8px 14px;border:1px solid #dce7f5;border-radius:13px;background:#fbfdff}
+.data-facts dt,.data-facts dd{margin:0;padding:10px 4px;border-bottom:1px solid #eaf0f7;min-width:0;overflow-wrap:anywhere}
+.data-facts dt{color:#667995;font-size:12px;font-weight:700}
+.data-facts dd{color:#122441;font-size:13px;text-align:right}
+.data-facts.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.data-group{min-width:0;padding:15px;border:1px solid #dce7f5;border-radius:14px;background:#fff}
+.data-group h3{margin:0 0 12px;color:#0b2454;font-size:14px}
+.data-table-wrap{width:100%;min-width:0;overflow:auto;border:1px solid #dce7f5;border-radius:12px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.data-table{width:100%;border-collapse:collapse;min-width:560px}
+.data-table th,.data-table td{padding:11px 13px;border-bottom:1px solid #eaf0f7;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.data-table th{position:sticky;top:0;background:#f2f7ff;color:#526987;font-size:11px;letter-spacing:.04em}
+.data-table td{color:#29415f;font-size:12px;line-height:1.5}
+.data-table tr:last-child td{border-bottom:0}
+.data-table tbody tr:hover{background:#f8fbff}
+.data-footnote{margin:0;color:#8293aa;font-size:11px;line-height:1.5}
+.raw-data{margin-top:14px;border:1px solid #dce7f5;border-radius:12px;background:#f8fbff;overflow:hidden}
+.raw-data summary{padding:12px 14px;color:#35577f;font-size:12px;font-weight:700;cursor:pointer}
+.raw-data[open] summary{border-bottom:1px solid #dce7f5}
+.raw-data .pre{margin:12px;max-height:420px}
+@media(max-width:600px){
+ .data-facts,.data-facts.compact{grid-template-columns:minmax(0,1fr)}
+ .data-facts dd{text-align:left;padding-top:0}
+ .data-group{padding:12px}
+ .data-table{min-width:520px}
+}
+@media(prefers-reduced-motion:reduce){.data-table tbody tr{transition:none}}
+
+.data-value-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.data-value-list li{padding:10px 12px;border:1px solid #e6edf7;border-radius:10px;background:#fbfdff;color:#29415f;font-size:12px;overflow-wrap:anywhere}
+
+.data-status{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #d5e5fb;border-radius:999px;background:#eef5ff;color:#245a9e;font-size:11px;font-weight:700;white-space:nowrap}
+
+/* Source: msdn-manager-v63.css */
+/* MSDN NEXUS AI Manager V63 — palette claire/sombre partagée avec les autres applications. */
+:root[data-theme="light"]{
+ color-scheme:light;--bg:#f3f7ff;--panel:#fff;--panel2:#edf4ff;--line:#b9cbe5;
+ --txt:#102a56;--muted:#496487;--blue:#155eef;--cyan:#147f9a;--red:#a51d35;--green:#137653;
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;--bg:#081a38;--panel:#10294f;--panel2:#173968;--line:#6288bb;
+ --txt:#f4f8ff;--muted:#c5d9f6;--blue:#8ebaff;--cyan:#74d9e2;--red:#ff9eaa;--green:#71dfb2;
+}
+html,body{min-height:100%;background:var(--bg)!important;color:var(--txt)!important}
+body{background:radial-gradient(circle at 85% 0%,rgba(37,123,239,.13),transparent 36%),var(--bg)!important}
+.shell{width:min(100%,1440px);padding:clamp(12px,2.4vw,24px)}
+.top{min-width:0;align-items:center}
+.top .brand strong{color:var(--txt)!important}
+.top .small,.muted,.small{color:var(--muted)!important}
+.panel,.nav.panel,.content>.panel{background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--txt)!important;box-shadow:0 12px 30px rgba(3,12,30,.12)!important}
+.panel h1,.panel h2,.panel h3,.panel h4,.panel strong{color:var(--txt)!important}
+.panel p,.panel li{color:var(--muted)}
+.metric{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--txt)!important}
+.metric span,.metric strong{color:var(--muted)!important}
+.metric strong{color:var(--txt)!important}
+.nav-group{border-color:var(--line)!important}
+.nav-group-title,.nav-group summary{color:var(--muted)!important}
+.nav-group summary::after{color:var(--cyan)!important}
+.nav-group button{background:transparent!important;color:var(--muted)!important;border-color:transparent!important}
+.nav-group button.active,.nav-group button:hover{background:var(--panel2)!important;color:var(--txt)!important;border-color:var(--line)!important}
+button{min-width:0;max-width:100%;min-height:42px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+button.secondary{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--txt)!important}
+button.danger{background:#6a2639!important;border-color:#b65a70!important;color:#fff!important}
+#managerThemeToggle{flex:0 1 auto;min-width:112px}
+input,textarea,select{background:var(--panel2)!important;color:var(--txt)!important;border-color:var(--line)!important}
+input::placeholder,textarea::placeholder{color:var(--muted)!important;opacity:1}
+label{color:var(--muted)!important}
+.pre{background:var(--bg)!important;border-color:var(--line)!important;color:var(--txt)!important}
+.pill{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--muted)!important}
+.status{background:#eaf7f2!important;border-color:var(--green)!important;color:#145b46!important}
+:root[data-theme="dark"] .status{background:#123f45!important;border-color:#3b9b88!important;color:#d4fff0!important}
+.data-empty,.data-group,.data-facts,.data-value-list li,.raw-data{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--txt)!important}
+.data-facts dt,.data-table th,.data-footnote,.raw-data summary{color:var(--muted)!important}
+.data-facts dd,.data-table td,.data-group h3{color:var(--txt)!important}
+.data-table-wrap{border-color:var(--line)!important}
+.data-table th,.data-table td{border-color:var(--line)!important}
+.data-table tbody tr:hover{background:var(--panel2)!important}
+.footer{color:var(--muted)!important;border-color:var(--line)!important}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.row{min-width:0}
+.row>*{min-width:0}
+:focus-visible{outline:3px solid var(--cyan)!important;outline-offset:2px!important}
+@media(max-width:820px){
+ .top{align-items:flex-start}
+ .top-actions{width:100%;justify-content:flex-start}
+ .top-actions #managerThemeToggle{flex:0 0 auto}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .nav{max-width:100%;background:transparent!important;border:0!important;box-shadow:none!important}
+ .nav-group{background:var(--panel)!important;border:1px solid var(--line)!important}
+ .nav-group button{width:100%;text-align:left}
+}
+@media(max-width:500px){
+ .shell{padding:10px}
+ .panel{min-width:0;max-width:100%;padding:13px}
+ .top-actions>*{flex:1 1 auto}
+ .top-actions #identity{flex:1 1 110px}
+ .top-actions button{min-height:42px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .actions{align-items:stretch}
+ .actions>*{flex:1 1 100%;min-width:0;width:100%}
+ .two,.formrow{grid-template-columns:minmax(0,1fr)}
+ .data-table-wrap{max-width:100%;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Source: msdn-manager-v64.css */
+/* MSDN NEXUS AI Manager V64 — finitions globales sur les 21 rubriques. */
+#app, #app * { box-sizing:border-box; }
+#app { min-width:0; max-width:100%; overflow-x:clip; }
+#app :where(main,header,nav,footer,section,article,aside,form,fieldset,label,.panel,.content,.layout,.data-visual) { min-width:0; max-width:100%; }
+#app :where(h1,h2,h3,h4,h5,h6) { max-width:100%; line-height:1.24; text-wrap:balance; overflow-wrap:break-word; }
+#app :where(p,li,dd,dt,label,small,summary,figcaption,.muted,.small,.data-footnote) { overflow-wrap:anywhere; line-height:1.55; }
+#app :where(img,video,canvas,iframe,svg) { max-width:100%; }
+#app :where(button,input,select,textarea,[role="button"]) { max-width:100%; min-width:0; font:inherit; }
+#app :where(button,[role="button"]) { min-height:44px; line-height:1.3; white-space:normal; overflow-wrap:anywhere; }
+#app :where(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { min-width:0; width:100%; }
+#app :where(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--cyan)!important; outline-offset:3px!important; }
+#app :where(pre,code) { max-width:100%; overflow-wrap:anywhere; white-space:pre-wrap; }
+#app :where(.data-table-wrap,.table-wrap,.overflow-x-auto) { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+#app :where(.actions,.top-actions,.sectionhead) { min-width:0; flex-wrap:wrap; }
+@media(max-width:560px){#app :where(.two,.formrow,.form-grid){grid-template-columns:minmax(0,1fr)!important}#app :where(.actions,.top-actions)>*{min-width:0;max-width:100%}#app :where(input,select,textarea){font-size:16px}}
+@media(prefers-reduced-motion:reduce){#app *,#app *::before,#app *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Source: msdn-manager-v65.css */
+/* NEXUS AI Manager V65 — tableau de contrôle modernisé, thèmes V63 préservés. */
+#app { --manager65-radius:17px; }
+#app :where(.panel,.metric,.nav-group,.data-empty,.data-group,.data-facts,.raw-data) { border-radius:var(--manager65-radius) !important; transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease; }
+#app :where(.metric) { position:relative; overflow:hidden; box-shadow:0 10px 26px rgba(0,0,0,.09); }
+#app :where(.metric)::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--blue),var(--cyan)); opacity:.9; }
+#app :where(.panel) { box-shadow:0 12px 30px rgba(0,0,0,.10); }
+#app :where(.nav-group button) { border-radius:10px; }
+#app :where(.nav-group button.active) { box-shadow:inset 3px 0 var(--cyan); font-weight:750; }
+#app :where(button) { border-radius:11px; transition:filter .15s ease,box-shadow .15s ease,transform .15s ease; }
+#app :where(button:not(:disabled):hover) { filter:brightness(1.07); }
+#app :where(input,select,textarea) { border-radius:11px; transition:border-color .15s ease,box-shadow .15s ease; }
+#app :where(input:focus,select:focus,textarea:focus) { box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 20%,transparent); }
+#app :where(.data-table) { border-collapse:separate; border-spacing:0; }
+#app :where(.data-table tbody tr) { transition:background .14s ease; }
+#app :where(.data-table tbody tr:hover) { background:color-mix(in srgb,var(--panel2) 75%,transparent); }
+#app :where(h1,h2,h3) { letter-spacing:-.025em; }
+@media(hover:hover) and (min-width:900px) { #app :where(.metric:hover) { transform:translateY(-2px); box-shadow:0 16px 34px rgba(0,0,0,.15); } }
+@media(max-width:560px) { #app :where(.metric) { padding:13px; } #app :where(.metric strong) { font-size:clamp(18px,6vw,23px); } }
+@media(prefers-reduced-motion:reduce) { #app * { transition:none !important; animation:none !important; } }
+
+/* MSDN V83 — états interactifs et ergonomie tactile. */
+#app :where(button,[role="button"]){min-height:42px;touch-action:manipulation}
+#app :where(button:disabled,[aria-disabled="true"]){opacity:.55;cursor:not-allowed;filter:grayscale(.12);box-shadow:none!important;transform:none!important}
+#app :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){outline:3px solid rgba(42,126,245,.42);outline-offset:2px}
+#app :where(input,select,textarea){max-width:100%;min-height:42px}
+#app :where(textarea){min-height:104px;resize:vertical}
+@media(max-width:560px){#app :where(button){min-height:44px}#app :where(.panel,.nav-group){min-width:0;overflow-wrap:anywhere}#app :where(.data-table){display:block;max-width:100%;overflow-x:auto}}
+
+/* Source: msdn-modern-2027.css */
+/* MSDN — couche d'affichage 2027, chargée en dernier dans toutes les applications.
+   Elle n'ajoute que de la finition (arrondis, ombres, focus, transitions, lisibilité) :
+   aucune couleur de thème, aucune taille de grille, aucun élément masqué ou déplacé. */
+:root{
+  --m27-accent:#155eef;
+  --m27-radius:20px;
+  --m27-radius-sm:14px;
+  --m27-ease:cubic-bezier(.2,.8,.2,1);
+  --m27-shadow:0 1px 2px rgba(11,31,68,.06),0 8px 24px -12px rgba(11,31,68,.22);
+  --m27-shadow-up:0 2px 4px rgba(11,31,68,.08),0 18px 40px -16px rgba(11,31,68,.32);
+  --m27-ring:0 0 0 4px color-mix(in srgb,var(--m27-accent) 26%,transparent);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--m27-accent) 45%,transparent) transparent}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,var(--m27-accent) 28%,transparent)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--m27-accent) 40%,transparent);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Titres et textes : césures équilibrées, chiffres alignés */
+h1,h2,h3,.panel-head,.sectionhead{text-wrap:balance;letter-spacing:-.018em}
+p,li,.muted,.hint,.field-hint{text-wrap:pretty}
+.eyebrow,.msdn-marketing-eyebrow,.nav-group-title{letter-spacing:.14em}
+.metric,.net-kpi,.stat-grid,.data-table td,.ref,[class*="amount"],[class*="solde"],[class*="balance"]{font-variant-numeric:tabular-nums}
+
+/* Cartes et panneaux */
+.panel,.modal,.card,.msdn-eco-card,.service-record,.earn-card,.net-kpi,.metric,.msdn-payment-method,.msdn-card-portal,.rowitem,.summary .item{
+  border-radius:var(--m27-radius)!important;
+  transition:transform .28s var(--m27-ease),box-shadow .28s var(--m27-ease),border-color .2s ease!important;
+}
+.panel,.card,.service-record,.msdn-card-portal{box-shadow:var(--m27-shadow)}
+.rowitem,.summary .item,.net-kpi,.metric,.msdn-payment-method{border-radius:var(--m27-radius-sm)!important}
+@media (hover:hover) and (pointer:fine){
+  .msdn-eco-card:hover,.service-record:hover,.net-kpi:hover,.metric:hover,.msdn-payment-method:hover{transform:translateY(-3px);box-shadow:var(--m27-shadow-up)}
+}
+
+/* Boutons : retour tactile et focus net */
+.btn,.small-btn,.btn-primary,.btn-pri,.btn-sec,.btn-reject,.msdn-eco-btn,.info-action,.text-btn,.icon-button,button{
+  transition:transform .16s var(--m27-ease),box-shadow .2s ease,filter .2s ease,background-color .2s ease,border-color .2s ease!important;
+  touch-action:manipulation;
+}
+.btn,.btn-primary,.btn-pri,.btn-sec,.btn-reject,.msdn-eco-btn,.info-action{border-radius:var(--m27-radius-sm)!important}
+.small-btn{border-radius:12px!important}
+.btn:active,.small-btn:active,.btn-primary:active,.btn-pri:active,.btn-sec:active,.btn-reject:active,.msdn-eco-btn:active,.info-action:active,.icon-button:active{transform:scale(.97)}
+button:disabled,.btn[disabled],.btn[aria-disabled="true"]{cursor:not-allowed;filter:saturate(.6)}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible,summary:focus-visible{
+  outline:2px solid var(--m27-accent)!important;outline-offset:3px!important;border-radius:10px;
+}
+
+/* Champs de saisie : 16 px pour éviter le zoom sur iPhone, halo au focus */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),select,textarea{
+  border-radius:var(--m27-radius-sm)!important;
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease!important;
+}
+@media (max-width:820px){
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:max(16px,1em)}
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,select:focus,textarea:focus{
+  outline:none!important;box-shadow:var(--m27-ring)!important;border-color:var(--m27-accent)!important;
+}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--m27-accent)}
+textarea{line-height:1.55}
+
+/* Messages, pastilles, états vides */
+.notice,.info-banner,.wd-alert,.hint.notice,.notice-info{border-radius:16px!important}
+.status-pill,.pill,.msdn-eco-tag,.badge,.status{border-radius:999px!important}
+.empty,.empty-state,.data-empty{border-radius:var(--m27-radius)!important;text-align:center}
+
+/* Fenêtres : fond flouté, entrée douce */
+.modal-backdrop{-webkit-backdrop-filter:blur(8px) saturate(1.1);backdrop-filter:blur(8px) saturate(1.1)}
+.modal{box-shadow:0 30px 80px -24px rgba(5,16,40,.55)}
+
+/* Tableaux de la console */
+.table-wrap{border-radius:var(--m27-radius)!important;overflow:auto;-webkit-overflow-scrolling:touch}
+.data-table th{position:sticky;top:0;z-index:1;letter-spacing:.04em}
+.data-table tbody tr{transition:background-color .15s ease}
+@media (hover:hover){.data-table tbody tr:hover{background:color-mix(in srgb,var(--m27-accent) 7%,transparent)}}
+
+/* Pages d'information (Aide, À propos, CGU, Mentions légales) */
+.info-main{max-width:760px}
+.info-main section{padding:18px 18px 6px;margin:16px 0;border-radius:var(--m27-radius);border:1px solid color-mix(in srgb,var(--m27-accent) 18%,transparent);background:color-mix(in srgb,var(--m27-accent) 4%,transparent)}
+.info-main section h2{margin-top:0}
+.public-info-nav{gap:8px!important}
+.public-info-nav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--m27-accent) 26%,transparent);text-decoration:none!important;font-weight:600;font-size:14px;transition:background-color .2s ease,border-color .2s ease}
+.public-info-nav a:hover,.public-info-nav a[aria-current="page"]{background:color-mix(in srgb,var(--m27-accent) 12%,transparent);border-color:var(--m27-accent)}
+.info-header{position:sticky;top:0;z-index:20;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+
+/* Images : jamais de débordement */
+img,video{max-width:100%}
+
+/* Apparition des blocs */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes m27-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .info-main section,.msdn-eco-card,.modal{animation:m27-rise .42s var(--m27-ease) both}
+  .msdn-eco-card:nth-child(2){animation-delay:.04s}.msdn-eco-card:nth-child(3){animation-delay:.08s}.msdn-eco-card:nth-child(4){animation-delay:.12s}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{.public-info-nav,.info-action,.msdn-eco{display:none!important}}
+
+/* ===== Refonte du 6 décembre 2026 : finitions communes aux applications MSDN =====
+   Bloc identique dans Membres, Fondateur et AI Manager. Il ne change aucune fonction :
+   confort tactile sur Android, champs lisibles, boutons flottants qui ne cachent plus le contenu. */
+:root{--m27-tap:46px;--m27-focus:0 0 0 3px color-mix(in srgb,var(--m27-accent,#155eef) 32%,transparent)}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){min-height:var(--m27-tap);border-radius:14px}
+:where(button,.btn,[role=button],a.btn){min-height:44px}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:none;box-shadow:var(--m27-focus)}
+@media (max-width:820px){
+  :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:max(16px,1em)}
+}
+/* Fondateur : les deux raccourcis flottants deviennent discrets et laissent la fin de page lisible. */
+body:has(#msdn-eco-founder){padding-bottom:76px}
+#msdn-eco-founder>summary,a[href="/fondateur/croissance"][style*="position:fixed"]{padding:8px 12px!important;border-radius:999px!important;font-size:13px!important;line-height:1.2!important;box-shadow:0 8px 20px -10px rgba(16,39,68,.55)}
+#msdn-eco-founder[open]{right:12px}
+/* AI Manager : en-tête sur une ligne propre, même sur petit écran. */
+header.top{flex-wrap:wrap;row-gap:10px}
+header.top .top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+header.top .top-actions>button{min-height:40px;padding:8px 12px;font-size:14px}
+header.top .top-actions>.pill{flex:1 1 140px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:720px){header.top .top-actions{width:auto}}
+
+/* Source: msdn-manager-simple-2027c.css */
+/* MSDN « Simple 2027 » (AI Manager) — chargé en dernier. Présentation uniquement.
+   Sur téléphone, l'en-tête, le bloc « Centre de contrôle » et le menu occupaient tout le premier écran :
+   ils tiennent maintenant en trois lignes et le contenu apparaît tout de suite. */
+@media (max-width:820px){
+  /* En-tête sur une ligne */
+  html body .shell>.top{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:8px 10px!important;margin:0 0 8px!important}
+  html body .shell>.top .brand{min-width:0!important;flex:1 1 auto!important;gap:8px!important}
+  html body .shell>.top .brand strong{display:block;font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .shell>.top .brand .small{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .shell>.top .brand .logo{width:38px!important;height:38px!important;flex:0 0 38px!important;font-size:13px!important}
+  html body .shell>.top .top-actions{flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important;width:auto!important}
+  html body .shell>.top #identity{display:none!important}
+  html body .shell>.top #managerThemeToggle{width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;padding:0!important;font-size:0!important;border-radius:14px!important;display:grid!important;place-items:center!important}
+  html body .shell>.top #managerThemeToggle::before{content:"🌙";font-size:18px;line-height:1}
+  html body .shell>.top #managerThemeToggle[aria-pressed="true"]::before{content:"☀️"}
+  html body .shell>.top #logout{width:auto!important;min-width:0!important;height:42px!important;padding:0 12px!important;font-size:12.5px!important;border-radius:14px!important;margin:0!important}
+
+  /* « Centre de contrôle » : une ligne, sans texte d'explication */
+  html body #app>.sectionhead{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:10px 12px!important;margin:0 0 8px!important;border-radius:16px!important}
+  html body #app>.sectionhead>div:first-child{flex:1 1 auto!important;min-width:0!important}
+  html body #app>.sectionhead h1{font-size:17px!important;line-height:1.2!important;white-space:nowrap}
+  html body #app>.sectionhead .muted{display:none!important}
+  html body #app>.sectionhead .actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;width:auto!important;margin:0!important}
+  html body #app>.sectionhead #refresh{width:auto!important;min-width:0!important;height:38px!important;padding:0 12px!important;font-size:12.5px!important;margin:0!important}
+  html body #app>.sectionhead #systemState{max-width:120px!important;width:auto!important;font-size:10.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important}
+
+  /* Menu : une rangée qui défile, toujours visible en haut */
+  html body #app .layout{display:block!important}
+  html body #app #nav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;height:auto!important;padding:8px!important;margin:0 0 10px!important;border-radius:16px!important;position:sticky!important;top:6px!important;z-index:30!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  html body #app #nav::-webkit-scrollbar{display:none}
+  html body #app #nav .nav-group{display:block!important;flex:0 0 auto!important;white-space:nowrap!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;max-height:none!important;overflow:visible!important;width:auto!important;min-width:0!important}
+  html body #app #nav .nav-group>summary,html body #app #nav .nav-group-title{display:none!important}
+  html body #app #nav button[data-section]{display:inline-block!important;width:auto!important;min-width:0!important;height:38px!important;min-height:38px!important;padding:0 13px!important;margin:0 3px 0 0!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important;border:1px solid rgba(37,99,235,.18)!important;text-align:center!important}
+  html body #app #nav button[data-section].active{background:linear-gradient(135deg,#1d4ed8,#0ea5e9)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 16px -8px rgba(29,78,216,.7)!important}
+
+  /* Contenu */
+  html body #app .content>.panel{border-radius:18px!important;padding:14px!important}
+  html body #app .content>.panel h2{font-size:20px!important;margin-top:0!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  html body #app .content>.panel:not(.hidden){animation:msdnMgrIn .34s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes msdnMgrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+/* Tableaux : sur téléphone ils défilent sur le côté au lieu d'écraser les colonnes lettre par lettre. */
+@media (max-width:820px){
+  html body #app .content table{display:block!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  html body #app .content table th,html body #app .content table td{min-width:108px!important;word-break:normal!important;overflow-wrap:normal!important;white-space:normal!important;vertical-align:top!important}
+}

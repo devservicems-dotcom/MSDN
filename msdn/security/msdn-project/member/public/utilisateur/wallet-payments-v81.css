@@ -1,0 +1,15 @@
+/* Portefeuille FCFA et formulaires de dépôt internationaux. */
+.wl-asset-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 16px}
+.wl-asset-card{min-width:0;padding:18px;border:1px solid var(--line,#d9e2ef);border-radius:18px;background:linear-gradient(145deg,#f5f9ff,#e7f0ff);color:#17345f;display:flex;flex-direction:column;gap:8px}
+.wl-asset-card span{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.wl-asset-card strong{font-size:clamp(20px,4vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wl-asset-card small{font-size:12px;opacity:.78}
+.wl-deposit{margin-bottom:16px}
+.wl-deposit .form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.wl-deposit .form-grid label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;font-weight:650}
+.wl-deposit .form-grid input,.wl-deposit .form-grid select{width:100%;min-height:44px;border:1px solid var(--line,#cbd5e1);border-radius:11px;padding:10px 12px;background:var(--surface,#fff);color:var(--text,#172b4d);font:inherit}
+.wl-deposit .form-grid button,.wl-deposit .form-grid p{grid-column:1/-1}
+.wl-deposit .hint{margin:0;min-height:18px;overflow-wrap:anywhere}
+html[data-msdn-theme="dark"] .wl-asset-card{background:linear-gradient(145deg,#173760,#10294f);color:#f4f8ff;border-color:#6288bb}
+@media(max-width:620px){.wl-asset-grid{grid-template-columns:1fr;gap:8px}.wl-asset-card{padding:13px;border-radius:14px}.wl-deposit .form-grid{grid-template-columns:1fr}.wl-deposit .form-grid button,.wl-deposit .form-grid p{grid-column:auto}}
+

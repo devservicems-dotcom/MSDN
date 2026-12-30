@@ -1,0 +1,36 @@
+/* MSDN Membres V78 — modernisation visuelle sans changement de logique métier. */
+#app { --msdn78-radius:18px; --msdn78-shadow:0 12px 32px rgba(15,45,91,.08); }
+#app :where(.panel,.card,.mini-card,.home-module,.formation-card,.diffuseur-card,.status-feed-intro,.stat,.quick,.video-card) {
+  border-radius:var(--msdn78-radius) !important;
+  box-shadow:var(--msdn78-shadow);
+  transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease;
+}
+#app :where(.panel-head,.card-head,.section-head) { gap:12px; }
+#app :where(.stat,.quick,.mini-card) { position:relative; overflow:hidden; }
+#app :where(.stat,.quick,.mini-card)::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(180deg,#2875ee,#38b7c7); opacity:.72; pointer-events:none; }
+#app :where(.btn,.button,.primary,button.primary) { border-radius:12px; font-weight:700; transition:transform .16s ease,filter .16s ease,box-shadow .16s ease; }
+#app :where(.btn:not(:disabled),.button:not(:disabled),button.primary:not(:disabled)):hover { filter:brightness(1.035); box-shadow:0 7px 18px rgba(20,82,170,.16); }
+#app :where(input,select,textarea) { border-radius:11px; transition:border-color .16s ease,box-shadow .16s ease; }
+#app :where(input,select,textarea):focus { box-shadow:0 0 0 3px rgba(48,125,239,.14); }
+#app :where(table) { border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:12px; }
+#app :where(thead th) { font-size:.78em; letter-spacing:.025em; }
+#app :where(tbody tr) { transition:background-color .14s ease; }
+#app :where(tbody tr:hover) { background:rgba(47,117,220,.055); }
+#app :where(.badge,.pill,.status,.tag) { border-radius:999px; }
+#app :where(.page-title,.view-title,h1) { letter-spacing:-.025em; }
+@media(hover:hover) and (min-width:850px) { #app :where(.panel,.card,.home-module,.formation-card,.video-card):hover { box-shadow:0 16px 38px rgba(15,45,91,.12); } }
+@media(max-width:650px) { #app :where(.panel,.card,.home-module,.formation-card,.video-card) { border-radius:15px !important; } #app :where(.stat,.quick,.mini-card) { padding:13px !important; } }
+@media(prefers-reduced-motion:reduce) { #app :where(.panel,.card,.btn,button,input,select,textarea,tbody tr) { transition:none !important; } }
+
+/* MSDN V83 — états interactifs, lisibilité et ergonomie mobile. */
+#app :where(button,.btn,[role="button"],a.btn){min-height:42px;touch-action:manipulation}
+#app :where(button:disabled,.btn:disabled,[aria-disabled="true"]){opacity:.55;cursor:not-allowed;filter:grayscale(.12);box-shadow:none!important;transform:none!important}
+#app :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){outline:3px solid rgba(42,126,245,.42);outline-offset:2px}
+#app :where(form){min-width:0}
+#app :where(input,select,textarea){max-width:100%;min-height:42px}
+#app :where(textarea){min-height:104px;resize:vertical}
+#app :where(.form-grid,fieldset,.form-row){min-width:0}
+#app :where(.panel,.card,.modal,.drawer){min-width:0;overflow-wrap:anywhere}
+#app :where(.btn.wide,button.wide){width:100%;justify-content:center}
+#app :where([aria-live="polite"],[role="status"]){overflow-wrap:anywhere}
+@media(max-width:560px){#app :where(.btn,button){min-height:44px}#app :where(.form-grid){grid-template-columns:minmax(0,1fr)!important}#app :where(.modal,.drawer){max-width:100vw;max-height:92dvh;overflow:auto}}

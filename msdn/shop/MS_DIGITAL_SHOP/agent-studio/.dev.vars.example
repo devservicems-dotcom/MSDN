@@ -1,0 +1,11 @@
+APP_ORIGIN=http://localhost:3000
+# Copier vers .dev.vars localement. En production : wrangler secret put NOM
+SECRETS_ENCRYPTION_KEY=CHANGEZ_CETTE_CLE_32_CARACTERES_MINIMUM
+MSDN_FIREBASE_PROJECT_ID=ms-digital-network
+MSDN_FIREBASE_WEB_API_KEY=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+# Secret partagé avec le Worker Membres pour les événements internes.
+MSDN_WORKER_INTERNAL_TOKEN=

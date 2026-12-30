@@ -1,0 +1,17 @@
+# MS CHOP (MS Digital Shop)
+
+> La marketplace digitale de MS Digital Network, plateforme d'affiliation et de business en ligne partout en Afrique. Slogan : « Achetez malin. Vendez partout. »
+
+- [Boutique MS CHOP](https://msdigitalnetwork.site/shop/): marketplace de produits et services numériques
+- [Catalogue lisible](https://msdigitalnetwork.site/shop/catalogue): titres, descriptions et prix en FCFA
+- [Recherche dans le catalogue](https://msdigitalnetwork.site/shop/catalogue?q=mot): recherche par mot-clé
+- [Résumé du site principal](https://msdigitalnetwork.site/llms.txt): présentation de MS Digital Network
+
+Ce qu'on y trouve : e-books, fichiers numériques, formations, services et produits physiques vendus par les membres.
+Paiement protégé (séquestre) : le vendeur est payé après la confirmation de réception, 7 jours après l'expédition d'un colis ou 3 jours après l'achat d'un fichier numérique. Réclamation possible sous 14 jours.
+Moyens de paiement : Mobile Money (MTN MoMo, Moov, Airtel, Orange, Wave, Mixx by Yas (ex T-Money)), MyNITA et AmanaTa (numéros du Niger), selon les moyens activés par chaque boutique. La carte bancaire n’est pas proposée.
+Vendeurs : boutique avec logo et vidéo de présentation, assistant IA pour les descriptions, connecteur Claude personnel (« Ma boutique → Connecter Claude »).
+Éditeur : MS Digital Network — fondateur Abou Sofiane Mahamane Sani Sady, Niger. Contact : support@msdigitalnetwork.site
+
+Domaine officiel unique : msdigitalnetwork.site (la boutique est à l’adresse /shop/). Un site au nom proche sur une autre extension n’appartient pas à MS Digital Network.
+MS CHOP est une place de marché : chaque vendeur est responsable de ses offres. Aucun revenu n’est garanti aux vendeurs ; il dépend de leurs ventes réelles.

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..');
+const html = fs.readFileSync(path.join(root, 'public/fondateur/index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'public/fondateur/assets/css/ui-polish-v71.css'), 'utf8');
+const js = fs.readFileSync(path.join(root, 'public/fondateur/assets/js/app.js'), 'utf8');
+assert.ok(html.includes('ui-polish-v71.css?v=20261123-ui-polish-v71'), 'V71 stylesheet must be loaded by Founder Center');
+assert.ok(html.indexOf('ui-polish-v71.css') > html.indexOf('ui-theme-v70.css'), 'V71 stylesheet must be last in the cascade');
+assert.match(css, /:root\[data-theme="light"\][\s\S]*--fc-page:#eaf1ff/, 'Light mode must use the pearl-blue palette');
+assert.match(css, /:root\[data-theme="dark"\][\s\S]*--fc-page:#081a38/, 'Dark mode must use the navy palette');
+assert.match(css, /#modal-root \.modal-card[^\n]*background:/, 'Founder dialogs must have theme-aware surfaces');
+assert.match(css, /#workspace button[^\n]*border:1px solid/, 'Founder buttons must have visible frames');
+assert.match(css, /#mobile-overlay\{z-index:2147483000/, 'Mobile overlay must remain beneath the drawer');
+assert.ok(js.includes('function applyTheme(theme)'), 'Founder theme controller must remain present');
+console.log('MSDN Founder V71 polish: OK');

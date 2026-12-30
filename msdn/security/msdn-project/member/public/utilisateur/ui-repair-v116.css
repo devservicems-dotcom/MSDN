@@ -1,0 +1,53 @@
+/* MSDN V116 subscription lock and ad layout */
+.mobile-nav-create.is-pass-locked{opacity:.45;filter:grayscale(.8);pointer-events:auto;cursor:not-allowed}
+.mobile-bottom-nav button.is-pass-locked{opacity:.42;filter:grayscale(.85)}
+.navitem.locked{opacity:.48;cursor:not-allowed}
+.free-settings-only{max-width:620px;margin:0 auto}
+.msdn-universal-ad{display:block;margin:18px auto 24px;padding:12px 14px;border:1px solid #c8d9ee;border-radius:16px;background:rgba(235,244,255,.55);color:#35506e;text-align:center;max-width:980px;min-height:56px}
+.msdn-universal-ad>span{display:inline-block;font-size:10px;letter-spacing:.16em;font-weight:800;color:#4c79b9;margin-bottom:4px}
+.msdn-universal-ad>div{font-size:12px;font-weight:700}
+.msdn-universal-ad>small{font-size:10px;opacity:.72}
+@media(prefers-reduced-motion:reduce){.mobile-nav-create.is-pass-locked,.mobile-bottom-nav button.is-pass-locked{transition:none}}
+
+
+/* V117 — corrections issues de l’audit mobile du 28/11/2026. */
+/* Le visualiseur d’image ne doit jamais afficher/attendre un contrôle audio. */
+#app .status-viewer #statusViewerMedia > img.status-media{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important}
+#app .status-viewer #statusViewerMedia audio{display:none!important}
+/* Le champ de réponse conserve sa largeur et ne devient plus une pastille blanche. */
+#app .status-viewer .status-reply-form{display:flex!important;align-items:stretch!important;width:100%!important;min-width:0!important;gap:8px!important;box-sizing:border-box!important}
+#app .status-viewer .status-reply-form input{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;height:46px!important;box-sizing:border-box!important;padding:10px 12px!important;border:1px solid #9bb9e6!important;border-radius:12px!important;background:#ffffff!important;color:#0b1f44!important}
+#app .status-viewer .status-reply-form input::placeholder{color:#526784!important;opacity:1!important}
+#app .status-viewer .status-reply-form .btn{flex:0 0 auto!important;min-width:108px!important;min-height:46px!important;white-space:nowrap!important}
+/* Formations : contraste lisible sur fond clair et mots non coupés au milieu. */
+#app .main-inner .welcome.formations-welcome,
+#app .main-inner .welcome.formations-welcome h1,
+#app .main-inner .welcome.formations-welcome .eyebrow{color:#0b1f44!important;text-shadow:none!important}
+#app .main-inner .welcome.formations-welcome .eyebrow{font-weight:800!important}
+#app .formations-page .formation-card .mc-title,
+#app .formations-page .formation-card b,
+#app .formations-page .formation-card h3{overflow-wrap:break-word!important;word-break:normal!important;hyphens:none!important}
+#app .formations-page .sec-title{color:#0b1f44!important}
+#app .formations-page{padding-bottom:18px!important}
+@media (max-width:650px){
+  #app .main-inner{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
+  #app .formations-page .card-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #app .formations-page .formation-card{width:100%!important}
+  #app .formations-page .formation-card .mc-title{font-size:17px!important;line-height:1.3!important}
+}
+.msdn-hideable{position:relative}
+.msdn-hide-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.msdn-hide-row h2,.msdn-hide-row h3{margin:0}
+.msdn-hide-btn{border:1px solid #c8d9ee;background:#fff;color:#35506e;border-radius:999px;font:700 11px/1 system-ui,sans-serif;padding:6px 10px;min-height:28px;cursor:pointer;flex:0 0 auto}
+.msdn-hide-btn:hover,.msdn-hide-btn:focus-visible{background:#eaf2ff;outline:2px solid #155eef;outline-offset:1px}
+.empty-state.msdn-hideable .msdn-hide-btn{display:block;margin:10px auto 0}
+.msdn-show-receipts{display:none;margin:8px auto 4px;border:0;background:none;color:#4c79b9;font:600 12px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 10px}
+html.msdn-hide-receipts .msdn-hideable[data-hideable="receipts"]{display:none!important}
+html.msdn-hide-receipts .msdn-show-receipts{display:block}
+html[data-theme="dark"] .msdn-hide-btn,html[data-msdn-theme="dark"] .msdn-hide-btn{background:#12233f;color:#cfe0f7;border-color:#2b4670}
+.msdn-hide-x{order:99;grid-column:1/-1;justify-self:end;height:26px;padding:0 10px;border:1px solid #c8d9ee;border-radius:999px;background:#fff;color:#35506e;font:700 11px/1 system-ui,sans-serif;cursor:pointer}
+.msdn-hide-x:hover,.msdn-hide-x:focus-visible{background:#eaf2ff;outline:2px solid #155eef;outline-offset:1px}
+.msdn-show-reqs{display:block}
+html[data-theme="dark"] .msdn-hide-x,html[data-msdn-theme="dark"] .msdn-hide-x{background:#12233f;color:#cfe0f7;border-color:#2b4670}
+
+/* Fiche produit/e-book : photo affichée en entier, sans rognage */
+.sheet .sheet-img{width:100%;height:auto;max-height:none;object-fit:contain;background:#f1f5fc}

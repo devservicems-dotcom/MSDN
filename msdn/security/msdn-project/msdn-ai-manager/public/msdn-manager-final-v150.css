@@ -1,0 +1,14 @@
+/* MSDN AI Manager — unified workspace visual v150 */
+:root{--ai-ink:#0b1f44;--ai-blue:#1769e8;--ai-line:rgba(20,68,130,.14)}
+html,body{background:#f3f7fd;color:var(--ai-ink);font-family:Manrope,"DM Sans",system-ui,sans-serif}
+body{font-feature-settings:"ss01" on,"cv11" on}
+main,#app,.app,.workspace{min-width:0;max-width:100%}
+header,.topbar,.app-header{background:rgba(255,255,255,.92)!important;border-bottom:1px solid var(--ai-line)!important;backdrop-filter:blur(18px)}
+aside,.sidebar,.app-sidebar{background:linear-gradient(180deg,#071a36,#0b3565)!important;color:#edf5ff!important}
+.card,.panel,.agent-card,.metric-card,.tool-card,.workspace-panel,[class*="rounded-xl"][class*="border"]{border-color:var(--ai-line)!important;border-radius:18px!important;box-shadow:0 12px 30px rgba(10,42,89,.055)}
+h1,h2,h3{letter-spacing:-.035em;color:var(--ai-ink)}
+button,.btn{border-radius:12px!important;font-weight:800!important;transition:transform .15s ease,box-shadow .15s ease}
+button.primary,.btn-primary,.btn.primary{background:linear-gradient(120deg,#155bd0,#2485f2)!important;box-shadow:0 8px 18px rgba(23,105,232,.18)}
+input,select,textarea{border:1px solid var(--ai-line)!important;border-radius:12px!important;min-height:42px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(23,105,232,.14)!important}
+@media(max-width:760px){main,.main-content,.content{padding:12px!important}.grid,.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

@@ -1,0 +1,46 @@
+/* MSDN Membres V77 — couche finale de cohérence visuelle et interaction. */
+
+/* L'attribut HTML hidden reste prioritaire sur les anciennes couches. */
+#app [hidden], body [hidden] { display: none !important; }
+
+:root[data-msdn-theme="light"] {
+  --msdn-v77-ink: #102a56;
+  --msdn-v77-muted: #496487;
+  --msdn-v77-surface: #ffffff;
+  --msdn-v77-soft: #edf4ff;
+  --msdn-v77-line: #9bb9e6;
+}
+:root[data-msdn-theme="dark"] {
+  --msdn-v77-ink: #f4f8ff;
+  --msdn-v77-muted: #c5d9f6;
+  --msdn-v77-surface: #102a56;
+  --msdn-v77-soft: #173968;
+  --msdn-v77-line: #6f98cf;
+}
+
+/* Contraste des textes dynamiques qui échappaient aux correctifs précédents. */
+html[data-msdn-theme="light"] #app :is(.panel > p,.video-info p,.admin-row small,.method-info small,.subline,.mc-meta,.field-hint,.muted,.empty) { color: var(--msdn-v77-muted) !important; }
+html[data-msdn-theme="dark"] #app :is(.panel > p,.video-info p,.admin-row small,.method-info small,.subline,.mc-meta,.field-hint,.muted,.empty) { color: var(--msdn-v77-muted) !important; }
+html[data-msdn-theme="light"] #app :is(.panel,.card,.mini-card,.home-module,.formation-card,.diffuseur-card,.status-feed-intro,.stat,.quick,.video-card) { background: var(--msdn-v77-surface) !important; color: var(--msdn-v77-ink) !important; border-color: var(--msdn-v77-line) !important; }
+html[data-msdn-theme="dark"] #app :is(.panel,.card,.mini-card,.home-module,.formation-card,.diffuseur-card,.status-feed-intro,.stat,.quick,.video-card) { background: var(--msdn-v77-surface) !important; color: var(--msdn-v77-ink) !important; border-color: var(--msdn-v77-line) !important; box-shadow: 0 12px 30px rgba(3,12,30,.28) !important; }
+html[data-msdn-theme="light"] #app :is(.panel h1,.panel h2,.panel h3,.panel h4,.card h1,.card h2,.card h3,.card h4,.home-module b,.formation-card .mc-title,.formation-card .mc-desc,.profile-list,.admin-row b) { color: var(--msdn-v77-ink) !important; }
+html[data-msdn-theme="dark"] #app :is(.panel h1,.panel h2,.panel h3,.panel h4,.card h1,.card h2,.card h3,.card h4,.home-module b,.formation-card .mc-title,.formation-card .mc-desc,.profile-list,.admin-row b) { color: var(--msdn-v77-ink) !important; }
+
+/* Champs et boutons gardent une séparation nette dans les deux modes. */
+html[data-msdn-theme="light"] #app :is(input,select,textarea) { background: #f8fbff !important; color: var(--msdn-v77-ink) !important; border-color: var(--msdn-v77-line) !important; }
+html[data-msdn-theme="dark"] #app :is(input,select,textarea) { background: var(--msdn-v77-soft) !important; color: var(--msdn-v77-ink) !important; border-color: var(--msdn-v77-line) !important; }
+html[data-msdn-theme="light"] #app :is(input,select,textarea)::placeholder { color: var(--msdn-v77-muted) !important; }
+html[data-msdn-theme="dark"] #app :is(input,select,textarea)::placeholder { color: var(--msdn-v77-muted) !important; }
+html[data-msdn-theme="dark"] #app .btn.outline { background: var(--msdn-v77-soft) !important; color: var(--msdn-v77-ink) !important; border-color: var(--msdn-v77-line) !important; }
+
+/* Menu mobile : le tiroir est porté sous body par app.js, le voile reste cliquable. */
+@media (max-width: 850px) {
+  body > #member-sidebar { z-index: 2147483647 !important; }
+  body > #member-sidebar.open { visibility: visible !important; opacity: 1 !important; transform: translate3d(0,0,0) !important; pointer-events: auto !important; }
+  #app > .side-scrim { z-index: 2147483646 !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; touch-action: manipulation !important; cursor: pointer !important; }
+  body:not(.menu-open) #app > .side-scrim { display: none !important; }
+}
+
+/* Modales et pages plein écran restent au-dessus des décorations et accessibles. */
+#app :is(.modal-backdrop,.status-modal,.msdn-create-overlay,.task-page) { isolation: isolate; }
+#app :is(.modal-backdrop,.status-modal,.msdn-create-overlay) :is(input,select,textarea,button) { pointer-events: auto !important; }

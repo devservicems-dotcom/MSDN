@@ -1,0 +1,154 @@
+/* Notification center — responsive, readable and consistent with the MSDN blue identity. */
+.msdn-notifications-page{display:grid;gap:18px;min-width:0}
+.msdn-notifications-page>.page-heading{margin-bottom:0}
+.msdn-notifications-page>.panel,
+.msdn-notifications-page>section.panel{border:1px solid #d5e3f5;border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(11,31,68,.055)}
+.msdn-notifications-page .panel-head{padding:20px 22px;background:linear-gradient(135deg,#f6faff,#edf5ff);border-bottom:1px solid #dce8f8}
+.msdn-notifications-page .panel-head h3{font-size:15px;letter-spacing:-.2px;color:#0b1f44}
+.msdn-notifications-page .panel-head p{font-size:12px;line-height:1.6;color:#58708f;max-width:680px}
+.msdn-notifications-page .stat-grid{gap:12px;margin:14px 0 18px}
+.msdn-notifications-page .stat-card{min-width:0;border:1px solid #dce8f8;border-radius:16px;background:#fff;box-shadow:0 5px 16px rgba(11,31,68,.035)}
+.msdn-notifications-page .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px;margin:0;background:#fff}
+.msdn-notifications-page .field{min-width:0;display:grid;align-content:start;gap:8px}
+.msdn-notifications-page .field.full{grid-column:1/-1}
+.msdn-notifications-page .field label{font-size:12px;font-weight:800;color:#17365f}
+.msdn-notifications-page .field input,
+.msdn-notifications-page .field select,
+.msdn-notifications-page .field textarea{width:100%;min-width:0;min-height:48px;border:1px solid #cbdcf1;border-radius:13px;background:#f9fbff;color:#102b50;padding:12px 14px;font-size:14px;line-height:1.45;outline:none;box-shadow:none}
+.msdn-notifications-page .field textarea{min-height:112px;resize:vertical}
+.msdn-notifications-page .field input:focus,
+.msdn-notifications-page .field select:focus,
+.msdn-notifications-page .field textarea:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.msdn-notifications-page .field small.muted{font-size:11px;line-height:1.55;color:#617893}
+.msdn-notifications-page .btn{min-height:44px;border-radius:13px;font-size:12px}
+.msdn-notifications-page .btn-primary{background:linear-gradient(135deg,#2563eb,#174ab9);box-shadow:0 8px 18px rgba(37,99,235,.16);color:#fff}
+.msdn-notifications-page .btn-sec{background:#f2f7ff;border:1px solid #cbdcf1;color:#17365f}
+.msdn-notifications-page .inbox-head-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msdn-notifications-page #push-status-cards{padding:14px 18px 0}
+.msdn-notifications-page #push-status-message,
+.msdn-notifications-page #push-failure-details{margin:12px 18px}
+.msdn-notifications-page .push-schedule-panel{margin:0 14px 16px;border:1px solid #dce8f8;border-radius:16px;overflow:hidden}
+.msdn-notifications-page .push-schedule-panel .panel-head{background:#f8fbff}
+.msdn-notifications-page .push-schedule-panel .panel-body{padding:0 0 14px}
+.msdn-notifications-page .push-schedule-date-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;margin-top:9px}
+.msdn-notifications-page .push-schedule-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;margin:10px 18px;border:1px solid #dce8f8;border-radius:14px;background:#f9fbff}
+.msdn-notifications-page .push-schedule-item small{display:block;margin-top:5px;color:#617893}
+.msdn-notifications-page .push-schedule-item p{margin:6px 0 0;font-size:12px;color:#294666;line-height:1.55}
+.msdn-notifications-page .notice{border-radius:14px;padding:13px 15px;font-size:12px}
+.msdn-notifications-page .table-wrap{margin:0 14px 16px;border:1px solid #dce8f8;border-radius:14px;overflow:auto}
+.msdn-notifications-page .data-table{min-width:520px}
+.delivery-self-profile{display:inline-flex;max-width:220px;align-items:center;border:1px solid #d5e3f5;border-radius:10px;background:#f4f8ff;color:#506887;padding:8px 10px;font-size:11px;line-height:1.45}
+.delivery-own-profile-row{background:#f8fbff}
+@media(max-width:650px){
+ .msdn-notifications-page .form-grid{grid-template-columns:1fr;padding:14px;gap:13px}
+ .msdn-notifications-page .field.full{grid-column:auto}
+ .msdn-notifications-page .panel-head{padding:16px}
+ .msdn-notifications-page #push-status-cards{padding:12px 12px 0}
+ .msdn-notifications-page #push-status-message,.msdn-notifications-page #push-failure-details{margin:10px 12px}
+ .msdn-notifications-page .push-schedule-panel{margin:0 8px 12px}
+ .msdn-notifications-page .push-schedule-item{align-items:flex-start;flex-direction:column;margin:8px 12px}
+ .msdn-notifications-page .table-wrap{margin:0 8px 12px}
+}
+:root[data-theme="dark"] .msdn-notifications-page>.panel,
+:root[data-theme="dark"] .msdn-notifications-page>section.panel,
+:root[data-theme="dark"] .msdn-notifications-page .stat-card,
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-panel{background:#112847;border-color:#28466b}
+:root[data-theme="dark"] .msdn-notifications-page .panel-head{background:linear-gradient(135deg,#17345b,#112847);border-color:#28466b}
+:root[data-theme="dark"] .msdn-notifications-page .panel-head h3,
+:root[data-theme="dark"] .msdn-notifications-page .field label{color:#e9f2ff}
+:root[data-theme="dark"] .msdn-notifications-page .panel-head p,
+:root[data-theme="dark"] .msdn-notifications-page .field small.muted{color:#b8cbe3}
+:root[data-theme="dark"] .msdn-notifications-page .field input,
+:root[data-theme="dark"] .msdn-notifications-page .field select,
+:root[data-theme="dark"] .msdn-notifications-page .field textarea,
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-item{background:#0d203a;color:#edf5ff;border-color:#355477}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-item p{color:#cfdef0}
+:root[data-theme="dark"] .delivery-self-profile{background:#122a49;border-color:#355477;color:#d6e5f8}
+
+/* v122 — clearer scheduling workflow and explicit service states. */
+.msdn-notifications-page .push-schedule-panel{margin:18px 14px 20px;background:linear-gradient(180deg,#fff,#f8fbff)}
+.msdn-notifications-page .push-schedule-panel .panel-head{padding:20px 22px}
+.msdn-notifications-page .push-schedule-panel .form-grid{padding:18px 22px 22px}
+.msdn-notifications-page .push-schedule-panel [name="topic"]{min-height:50px}
+.msdn-notifications-page .push-schedule-panel [name="title"]{font-weight:700}
+.msdn-notifications-page .push-schedule-panel [name="message"]{min-height:100px}
+.msdn-notifications-page .push-schedule-date-row .field-hint{white-space:nowrap;font-size:11px;color:#637a98}
+.msdn-notifications-page .push-schedule-item{align-items:flex-start}
+.msdn-notifications-page .push-schedule-error{margin-top:7px;padding:8px 10px;border-radius:10px;background:#fff1f2;color:#9f1239;font-size:11px}
+.msdn-notifications-page #push-status-message{margin-top:4px}
+.msdn-notifications-page .notice-error p{margin:7px 0 10px;line-height:1.5}
+@media(max-width:650px){
+ .msdn-notifications-page .push-schedule-panel{margin:0 8px 14px}
+ .msdn-notifications-page .push-schedule-panel .form-grid{padding:14px}
+ .msdn-notifications-page .push-schedule-date-row{grid-template-columns:minmax(0,1fr) auto}
+ .msdn-notifications-page .push-schedule-date-row .field-hint{display:none}
+}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-panel{background:#112847}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-error{background:#451b2a;color:#fecdd3}
+
+
+/* v123 — publication hub: clear hierarchy, responsive cards and readable empty/error states. */
+.msdn-notifications-page{gap:20px;padding-bottom:12px}
+.msdn-notifications-page .page-heading{padding:4px 2px 8px}
+.msdn-notifications-page .page-heading h1{letter-spacing:-.045em}
+.msdn-notifications-page #notification-history{background:linear-gradient(160deg,#fff 0%,#f8fbff 100%)}
+.msdn-notifications-page #notification-history .panel-body{padding:18px 22px}
+.msdn-notifications-page .stat-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));align-items:stretch}
+.msdn-notifications-page .stat-card{padding:16px;min-height:105px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.msdn-notifications-page .panel{min-width:0}
+.msdn-notifications-page .panel-head{gap:14px;align-items:center}
+.msdn-notifications-page .panel-head .btn{flex-shrink:0}
+.msdn-notifications-page #push-status-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.msdn-notifications-page #push-status-cards .stat-card{margin:0}
+.msdn-notifications-page #push-status-message{line-height:1.6}
+.msdn-notifications-page #push-failure-details{white-space:pre-wrap;overflow-wrap:anywhere}
+.msdn-notifications-page .push-schedule-panel{margin:18px 0 16px;border-radius:18px;box-shadow:0 8px 26px rgba(11,31,68,.045)}
+.msdn-notifications-page .push-schedule-panel .panel-head{background:linear-gradient(130deg,#f0f6ff,#e9f2ff)}
+.msdn-notifications-page .push-schedule-panel .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.msdn-notifications-page .push-schedule-panel .field.full{grid-column:1/-1}
+.msdn-notifications-page .push-schedule-panel button[type=submit]{min-height:50px;font-weight:800}
+.msdn-notifications-page .push-schedule-list{padding:0 18px 14px;min-width:0}
+.msdn-notifications-page .push-schedule-list>h4{padding:8px 2px;color:#183a64;font-size:13px;font-weight:800}
+.msdn-notifications-page .push-schedule-item{margin:9px 0;background:#f8fbff;border-color:#d7e5f6;box-shadow:0 3px 12px rgba(11,31,68,.025)}
+.msdn-notifications-page .push-schedule-item strong{font-size:13px;color:#102b50}
+.msdn-notifications-page .push-schedule-item .pill{white-space:nowrap}
+.msdn-notifications-page .empty-state{border:1px dashed #b9cce4;border-radius:15px;background:#f7faff;padding:22px;text-align:center}
+.msdn-notifications-page .notice-error{overflow-wrap:anywhere}
+.msdn-notifications-page :focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+@media(max-width:650px){
+ .msdn-notifications-page{gap:14px}
+ .msdn-notifications-page .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .msdn-notifications-page .stat-card{padding:12px;min-height:92px}
+ .msdn-notifications-page .panel-head{align-items:flex-start;flex-direction:column}
+ .msdn-notifications-page .push-schedule-panel .form-grid{grid-template-columns:1fr}
+ .msdn-notifications-page .push-schedule-panel .field.full{grid-column:auto}
+ .msdn-notifications-page .push-schedule-list{padding:0 12px 12px}
+ .msdn-notifications-page #notification-history .panel-body{padding:14px}
+}
+:root[data-theme="dark"] .msdn-notifications-page #notification-history,
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-item,
+:root[data-theme="dark"] .msdn-notifications-page .empty-state{background:#112847;border-color:#355477}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-list>h4,
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-item strong{color:#e9f2ff}
+
+/* Décembre 2026 — état lisible de chaque programmation : en attente, envoi en cours, envoyée, échouée, annulée. */
+.msdn-notifications-page .push-schedule-item{border-left:4px solid #9fb6d6}
+.msdn-notifications-page .push-schedule-item[data-status="pending"]{border-left-color:#155eef}
+.msdn-notifications-page .push-schedule-item[data-status="sending"]{border-left-color:#c79a2b}
+.msdn-notifications-page .push-schedule-item[data-status="sent"]{border-left-color:#16794c}
+.msdn-notifications-page .push-schedule-item[data-status="failed"]{border-left-color:#c0392b}
+.msdn-notifications-page .push-schedule-item[data-status="cancelled"]{border-left-color:#8a97a8;opacity:.78}
+.msdn-notifications-page .push-schedule-item[data-status="cancelled"] strong{text-decoration:line-through}
+.msdn-notifications-page .push-schedule-item .pill[data-status]{font-weight:700;border:1px solid transparent}
+.msdn-notifications-page .push-schedule-item .pill[data-status="sending"]{background:#fbf3dd;color:#7a5a08;border-color:#ecd79a}
+.msdn-notifications-page .push-schedule-item .pill[data-status="sent"]{background:#e6f5ed;color:#125f3c;border-color:#b6dfc8}
+.msdn-notifications-page .push-schedule-item .pill[data-status="failed"]{background:#fdecea;color:#a32a1e;border-color:#f3bdb6}
+.msdn-notifications-page .push-schedule-item .pill[data-status="cancelled"]{background:#eef1f5;color:#4d5b6d;border-color:#d5dbe3}
+.msdn-notifications-page .push-schedule-item > div{min-width:0}
+.msdn-notifications-page .push-schedule-item p,.msdn-notifications-page .push-schedule-item strong{overflow-wrap:anywhere}
+.msdn-notifications-page .push-schedule-error{color:#a32a1e;font-weight:600}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-item .pill[data-status="sending"]{background:#3a2f0e;color:#f3d98a;border-color:#6a561a}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-item .pill[data-status="sent"]{background:#0f3324;color:#9fe0bd;border-color:#1f5a40}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-item .pill[data-status="failed"]{background:#3d1612;color:#ffb4aa;border-color:#6d2a22}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-item .pill[data-status="cancelled"]{background:#1c2a3d;color:#b9c6d8;border-color:#35475f}
+:root[data-theme="dark"] .msdn-notifications-page .push-schedule-error{color:#ffb4aa}

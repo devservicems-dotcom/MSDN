@@ -1,0 +1,40 @@
+const html=`<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSDN AI MANAGER</title><style>body{margin:0;background:#07152f;color:#f4f7ff;font:15px system-ui}.w{max-width:1000px;margin:auto;padding:20px}.p{background:#102143;border:1px solid #29436c;border-radius:16px;padding:18px;margin:14px 0}input,button{padding:12px;border-radius:9px;border:1px solid #38547e;background:#091832;color:white;margin:5px}button{background:#1479ff;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.n{font-size:28px;font-weight:bold}.muted{color:#a9bbdc}.hide{display:none}pre{white-space:pre-wrap;overflow:auto;max-height:55vh}@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}}</style><main class="w"><h1>MSDN AI MANAGER</h1><p class="muted">Console reliée aux services officiels · Firebase + Cloudflare</p><section id="login" class="p"><h2>Connexion Fondateur</h2><form id="f"><input id="email" type="email" placeholder="E-mail Firebase" required><input id="pass" type="password" placeholder="Mot de passe" required><button>Se connecter</button></form><p id="err"></p></section><section id="app" class="hide"><div class="p"><span id="who"></span> <button id="out">Déconnexion</button><button id="refresh">Actualiser</button></div><div class="grid"><div class="p">Membres<div id="members" class="n">—</div></div><div class="p">Paiements en attente<div id="payments" class="n">—</div></div><div class="p">Tâches à examiner<div id="tasks" class="n">—</div></div><div class="p">Retraits en attente<div id="withdrawals" class="n">—</div></div></div><div class="p"><h3>Assistant IA MSDN</h3><textarea id="ask" rows="3" style="width:95%;background:#091832;color:white" placeholder="Pose une question sur la gestion de MSDN..."></textarea><button id="askbtn">Demander à l’IA</button><pre id="answer">L’assistant analyse les données autorisées.</pre></div><div class="p"><h3>Rubriques MSDN</h3><div id="nav"></div><pre id="data">Choisis une rubrique.</pre></div></section></main><script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const a=initializeApp({apiKey:"AIzaSyB70zb-CVp5PY6cOKdb-2zbpg42TCW7Qhk",authDomain:"ms-digital-network.firebaseapp.com",databaseURL:"https://ms-digital-network-default-rtdb.firebaseio.com",projectId:"ms-digital-network",appId:"1:299448754481:web:9f75de7dfe88bb21a39010"}),auth=getAuth(a),$=x=>document.getElementById(x);
+async function api(path){const t=await auth.currentUser.getIdToken(),r=await fetch(path,{headers:{Authorization:"Bearer "+t}}),d=await r.json();if(!r.ok)throw Error(d.message||d.error||"Erreur "+r.status);return d}
+async function refresh(){try{const d=await api("/api/platform/overview");$("members").textContent=d.stats?.members??"—";$("payments").textContent=d.stats?.payments?.pending??"—";$("tasks").textContent=d.pending?.tasks??"—";$("withdrawals").textContent=d.pending?.withdrawals??"—"}catch(e){$("data").textContent=e.message}}
+$("f").onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$("email").value,$("pass").value)}catch(x){$("err").textContent=x.message}};
+$("out").onclick=()=>signOut(auth);$("refresh").onclick=refresh;$("askbtn").onclick=async()=>{try{$("answer").textContent="Analyse en cours...";const t=await auth.currentUser.getIdToken();const r=await fetch("/api/platform/ai",{method:"POST",headers:{Authorization:"Bearer "+t,"content-type":"application/json"},body:JSON.stringify({prompt:$("ask").value})});const d=await r.json();$("answer").textContent=d.result?.response||d.result?.output||JSON.stringify(d.result||d,null,2)}catch(e){$("answer").textContent=e.message}};
+onAuthStateChanged(auth,async u=>{if(!u){$("login").classList.remove("hide");$("app").classList.add("hide");return}try{const d=await api("/api/platform/overview");$("who").textContent=u.email+" · Fondateur vérifié";$("login").classList.add("hide");$("app").classList.remove("hide");$("members").textContent=d.stats?.members??"—";$("payments").textContent=d.stats?.payments?.pending??"—";$("tasks").textContent=d.pending?.tasks??"—";$("withdrawals").textContent=d.pending?.withdrawals??"—"}catch(e){$("err").textContent=e.message;await signOut(auth)}});
+for(const s of ["overview","members","tasks","payments","subscriptions","withdrawals","content","marketplace","marketing","opportunities","community","support","wallet","activity","logs"]){const b=document.createElement("button");b.textContent=s;b.onclick=async()=>{try{const d=await api("/api/platform/section?name="+s);$("data").textContent=JSON.stringify(d.data,null,2)}catch(e){$("data").textContent=e.message}};$("nav").appendChild(b)}
+</script></html>`;
+export default {
+ async fetch(request,env){
+  const u=new URL(request.url); const json=(d,s=200)=>Response.json(d,{status:s,headers:{'cache-control':'no-store'}});
+  if(u.pathname==='/api/health') return json({ok:true,service:'MSDN AI MANAGER',integrations:{founder:!!env.FOUNDER,member:!!env.MEMBER,ai:!!env.AI,database:!!env.DB}});
+  if(u.pathname.startsWith('/api/platform/')){
+   const auth=request.headers.get('authorization')||''; if(!/^Bearer\s+\S+$/i.test(auth)) return json({message:'Connexion Firebase requise.'},401);
+   const forward=async (binding,path)=>{const r=await binding.fetch(new Request('https://internal'+path,{method:'GET',headers:{authorization:auth,accept:'application/json'}})); const d=await r.json().catch(()=>({message:'Réponse invalide'})); return {status:r.status,data:d};};
+   if(u.pathname==='/api/platform/overview'){
+    const [stats,pending]=await Promise.all([forward(env.FOUNDER,'/fn/ecosystem-stats'),forward(env.FOUNDER,'/fn/pending-counts')]);
+    if(stats.status!==200) return json(stats.data,stats.status); if(pending.status!==200) return json(pending.data,pending.status);
+    return json({ok:true,stats:stats.data,pending:pending.data,source:'Firebase via APIs MSDN'});
+   }
+   if(u.pathname==='/api/platform/section'){
+    const section=u.searchParams.get('name')||''; if(!/^[a-z-]{2,40}$/.test(section)) return json({message:'Rubrique invalide.'},400);
+    const x=await forward(env.FOUNDER,'/fn/msdn-operations?section='+encodeURIComponent(section)); return json(x.data,x.status);
+   }
+   if(u.pathname==='/api/platform/member'){
+    const r=await env.MEMBER.fetch(new Request('https://internal/fn/health',{headers:{authorization:auth}})); const d=await r.json().catch(()=>({})); return json({status:r.status,data:d},r.status);
+   }
+   if(u.pathname==='/api/platform/ai' && request.method==='POST'){
+    const check=await forward(env.FOUNDER,'/fn/pending-counts'); if(check.status!==200) return json(check.data,check.status);
+    if(!env.AI) return json({message:'Moteur IA non configuré.'},503);
+    const body=await request.json().catch(()=>({})); const prompt=String(body.prompt||'').slice(0,7000); if(!prompt.trim()) return json({message:'Écris une question.'},400);
+    try{const result=await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:[{role:'system',content:'Tu es MSDN AI MANAGER. Réponds en français et aide le fondateur à analyser MS Digital Network. Tu ne prétends jamais exécuter une action. Tu ne proposes pas d’effectuer directement des paiements, retraits, sanctions ou changements de sécurité.'},{role:'user',content:prompt+'\n\nDonnées des tâches en attente: '+JSON.stringify(check.data).slice(0,3000)}],max_tokens:900}); return json({ok:true,result});}catch(e){return json({message:'Erreur du moteur IA Cloudflare.'},502)}
+   }
+   return json({message:'Route inconnue.'},404);
+  }
+  return new Response(html,{headers:{'content-type':'text/html;charset=UTF-8','x-content-type-options':'nosniff','x-frame-options':'DENY','referrer-policy':'strict-origin-when-cross-origin'}});
+ }
+};

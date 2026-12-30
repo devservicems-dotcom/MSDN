@@ -1,0 +1,37 @@
+# MSDN AI GROWTH — Worker Cloudflare avec planificateur D1/Cron.
+name = "msdn-ai-growth"
+main = ".output/server/index.mjs"
+compatibility_date = "2026-12-02"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+keep_vars = true
+routes = [
+  { pattern = "msdigitalnetwork.site/growth*", zone_name = "msdigitalnetwork.site" }
+]
+
+[vars]
+MSDN_STORAGE_API_URL = "https://storage.msdigitalnetwork.site"
+AI_PROVIDER = "groq"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "msdn-growth-engine"
+database_id = "974c3473-41d5-497f-9b2a-7c538bcf65d7"
+
+# Stockage des fichiers de bibliothèque (upload multipart 8 Mo, jusqu’à 200 Mo).
+[[r2_buckets]]
+binding = "GROWTH_ASSETS_BUCKET"
+bucket_name = "msdn-growth-assets"
+
+# Le serveur Nitro appelle env.ASSETS pour /growth/assets, les icônes et le PWA.
+# Sans ce binding, le HTML SSR arrive mais CSS/JS/images échouent et le formulaire
+# n'est pas hydraté (connexion impossible).
+[assets]
+directory = ".output/public"
+binding = "ASSETS"
+
+# Notifications transactionnelles via le Worker Membres.
+[[services]]
+binding = "MEMBER"
+service = "msdn-membres"
+environment = "production"

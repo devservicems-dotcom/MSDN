@@ -1,0 +1,51 @@
+/* Espace Fondateur : texte à taille normale sur téléphone, menu lisible, badges visibles. Chargé en dernier. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:16px}
+body{font-size:14px;line-height:1.45}
+.page-heading h1,h1{font-size:clamp(20px,4.6vw,28px)!important;line-height:1.2!important}
+h2{font-size:clamp(17px,4vw,22px)!important}
+h3{font-size:clamp(15px,3.6vw,18px)!important}
+h4{font-size:15px!important}
+.panel p,.panel li,.panel td,.panel label{font-size:13.5px}
+.small,small{font-size:12px}
+input,select,textarea{font-size:15px!important}
+.stat-value{font-size:clamp(18px,4.6vw,24px)!important}
+/* Menu latéral : titres et descriptions visibles */
+.nav-link{min-height:44px;align-items:center}
+.nav-title{font-size:13.5px!important;font-weight:700!important;color:var(--ink,#0b1f44)!important;opacity:1!important;line-height:1.25!important}
+.nav-hint{font-size:11px!important;color:var(--muted,#50627f)!important;opacity:.95!important;line-height:1.25!important}
+.nav-group-label{font-size:10.5px!important;letter-spacing:.08em;opacity:1!important;font-weight:800!important}
+/* Badges de travail : toujours visibles, rouges quand il y a une action */
+.nav-badge,.inbox-count,.page-badge{display:inline-flex!important;align-items:center;justify-content:center;min-width:22px!important;height:22px!important;padding:0 7px!important;border-radius:999px!important;background:#e11d48!important;color:#ffffff!important;font-size:11.5px!important;font-weight:800!important;line-height:1!important;border:2px solid #ffffff!important;box-shadow:0 2px 6px rgba(225,29,72,.35)!important;margin-left:6px!important;flex:0 0 auto}
+.nav-badge[hidden],.inbox-count[hidden]{display:none!important}
+.page-badge{vertical-align:middle;margin-left:8px!important}
+@media(max-width:560px){
+ body{font-size:13.5px}
+ .page-content{padding:14px 12px 24px}
+ .nav-title{font-size:13px!important}
+ .topbar-subtitle,.breadcrumb{font-size:10px!important}
+}
+/* Connexion sur téléphone : une seule colonne, champs propres (pas de double cadre). */
+@media(max-width:850px){
+  html body #auth-screen.auth-screen,html body .auth-screen{display:block!important;grid-template-columns:1fr!important;min-height:100vh!important}
+  html body .auth-screen .auth-visual{display:none!important}
+  html body .auth-screen .auth-panel{width:100%!important;max-width:100%!important;margin:0!important;grid-column:1/-1!important;padding:28px 22px!important;border-left:0!important}
+  html body .auth-screen .auth-form-wrap{width:100%!important;max-width:420px!important;margin:0 auto!important}
+  html body .auth-screen .auth-mobile-animation{display:none!important}
+}
+html body #auth-screen .auth-panel .auth-form-wrap input,html body #auth-screen .auth-panel .auth-form-wrap select{background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;padding:12px 6px!important;width:100%!important;min-width:0!important}
+html body #auth-screen .auth-panel .auth-form-wrap label>div,html body #auth-screen .auth-panel .auth-form-wrap .field,html body #auth-screen .auth-panel .auth-form-wrap .input-wrap{display:flex!important;align-items:center!important;gap:8px!important;border:1px solid #9db9df!important;border-radius:14px!important;background:#ffffff!important;padding:0 12px!important;min-width:0!important}
+@media(max-width:850px){
+  html body #auth-screen .auth-panel,html body .auth-screen .auth-panel{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important}
+  html body .auth-screen .auth-panel>*{width:100%!important;max-width:420px!important;margin-left:auto!important;margin-right:auto!important;flex:0 0 auto!important}
+  html body .auth-screen .auth-mobile-brand{margin-bottom:28px!important}
+}
+/* Champs de connexion : un seul cadre, lisible en thème clair comme en thème sombre. */
+html body #auth-screen .auth-form-wrap .input-wrap,html body .auth-form-wrap .input-wrap{background:#ffffff!important;border:1px solid #9db9df!important;border-radius:14px!important;display:flex!important;align-items:center!important;gap:6px!important;padding:0 10px!important;min-height:52px!important;box-shadow:none!important}
+html body #auth-screen .auth-form-wrap .input-wrap input,html body .auth-form-wrap .input-wrap input{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;color:#0b1f44!important;-webkit-text-fill-color:#0b1f44!important;padding:12px 4px!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;outline:none!important}
+html body .auth-form-wrap .input-wrap input::placeholder{color:#6b7f9e!important;-webkit-text-fill-color:#6b7f9e!important;opacity:1!important}
+html[data-msdn-theme="dark"] body .auth-form-wrap .input-wrap,html[data-theme="dark"] body .auth-form-wrap .input-wrap{background:#173a67!important;border-color:#6c94c8!important}
+html[data-msdn-theme="dark"] body .auth-form-wrap .input-wrap input,html[data-theme="dark"] body .auth-form-wrap .input-wrap input{color:#f4f8ff!important;-webkit-text-fill-color:#f4f8ff!important}
+html:root body #auth-screen .auth-panel .auth-form-wrap .input-wrap input:not([type=checkbox]),html:root[data-theme] body #auth-screen .auth-panel .auth-form-wrap .input-wrap input:not([type=checkbox]),html:root[data-theme] body #auth-screen .auth-panel .auth-form-wrap .input-wrap input:not([type=checkbox]):-webkit-autofill{background:transparent!important;background-color:transparent!important;-webkit-box-shadow:0 0 0 1000px transparent inset!important;box-shadow:none!important}
+html:root[data-theme="dark"] body #auth-screen .auth-panel .auth-form-wrap .input-wrap input:not([type=checkbox]){color:#f4f8ff!important;-webkit-text-fill-color:#f4f8ff!important}
+html:root[data-theme="light"] body #auth-screen .auth-panel .auth-form-wrap .input-wrap input:not([type=checkbox]),html:root:not([data-theme]) body #auth-screen .auth-panel .auth-form-wrap .input-wrap input:not([type=checkbox]){color:#0b1f44!important;-webkit-text-fill-color:#0b1f44!important}
+html:root[data-theme="dark"] body #auth-screen .auth-panel .auth-form-wrap .input-wrap{background:#173a67!important;border-color:#6c94c8!important}

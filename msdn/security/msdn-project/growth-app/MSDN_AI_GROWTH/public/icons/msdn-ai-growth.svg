@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">MSDN AI Growth</title><desc id="desc">Logo MS Digital Network AI Growth, bleu nuit avec symbole de croissance.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07152f"/><stop offset="1" stop-color="#102c60"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c4fe8"/><stop offset="1" stop-color="#087dcf"/></linearGradient>
+  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35e4ef"/><stop offset=".52" stop-color="#1675ff"/><stop offset="1" stop-color="#35e4ef"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#55f1ef"/><stop offset="1" stop-color="#8ecbff"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="18" y="18" width="476" height="476" rx="116" fill="url(#bg)"/>
+<rect x="37" y="37" width="438" height="438" rx="101" fill="url(#panel)" opacity=".96"/>
+<rect x="37" y="37" width="438" height="438" rx="101" fill="none" stroke="url(#ring)" stroke-width="9"/>
+<path d="M78 150 Q170 50 292 66" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="26" stroke-linecap="round"/>
+<path d="M125 173 L194 128 L255 151 L350 88" fill="none" stroke="url(#accent)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M320 88 H350 V118" fill="none" stroke="#9dfcff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="256" y="296" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="160" font-weight="900" letter-spacing="-13" fill="#fff">MS</text>
+<rect x="190" y="344" width="132" height="52" rx="26" fill="#061a42" fill-opacity=".56" stroke="#8ceef4" stroke-opacity=".8" stroke-width="2"/>
+<text x="256" y="379" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="8" fill="#e8ffff">AI</text>
+<circle cx="404" cy="393" r="8" fill="#55f1ef"/>
+</svg>

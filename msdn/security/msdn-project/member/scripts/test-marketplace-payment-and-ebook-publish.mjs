@@ -1,0 +1,20 @@
+// Marketplace purchases are centralized in MS CHOP; this test protects that handoff.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const read = (file) => fs.readFileSync(file, "utf8");
+const detail = read("public/produit/product.js");
+const detailHtml = read("public/produit/index.html");
+const shopUrl = read("../../../shop/MS_DIGITAL_SHOP/src/lib/shop-view-url.ts");
+const shopPayments = read("../../../shop/MS_DIGITAL_SHOP/src/lib/shop-payments.server.ts");
+assert.match(detailHtml, /id="pShopPurchase"[\s\S]*id="pShopBuy"/u, "la fiche Membres propose un bouton d'achat MS CHOP");
+assert.match(detail, /p\.isMarketplace === true/u, "les fiches Marketplace sont reconnues");
+assert.match(detail, /pShopBuy/u, "le bouton Acheter ouvre le lien canonique MS CHOP");
+assert.match(detail, /pShopPurchase/u, "le bouton Acheter sur MS CHOP est visible");
+assert.match(detail, /msdigitalnetwork\.site\/shop\/\?produit=/u, "le lien produit ouvre la fiche canonique MS CHOP");
+assert.doesNotMatch(detail, /Commande via WhatsApp : contacte le vendeur pour confirmer le paiement/u, "la fiche Membres ne remplace plus le checkout par un message WhatsApp");
+assert.match(shopUrl, /params\.get\("produit"\)[\s\S]{0,120}name: "product"/u, "MS CHOP ouvre directement le produit partagé");
+assert.match(shopPayments, /Older Member listings lived only at msdn\/v3\/publicMarketplace/u, "les anciens produits Membres sont hydratés côté serveur pour le checkout");
+const pub = read("server/ebook-publish.js");
+assert.match(pub, /const image = cloudinaryUrl\(body\.image\), fileUrl = cloudinaryUrl\(body\.fileUrl\)/u, "couverture et PDF Cloudinary");
+assert.match(pub, /res\.cloudinary\.com/u);
+console.log("test-marketplace-payment-and-ebook-publish: OK — checkout centralisé MS CHOP et publication e-book");

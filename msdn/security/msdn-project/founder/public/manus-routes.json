@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "path": "/", "title": "Accueil" },
+    { "path": "/fondateur/", "title": "Founder Center" },
+    { "path": "/privacy.html", "title": "Confidentialité" },
+    { "path": "/terms.html", "title": "Conditions d’utilisation" }
+  ]
+}

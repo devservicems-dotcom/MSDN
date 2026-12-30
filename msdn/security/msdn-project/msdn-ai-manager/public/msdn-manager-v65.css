@@ -1,0 +1,27 @@
+/* NEXUS AI Manager V65 — tableau de contrôle modernisé, thèmes V63 préservés. */
+#app { --manager65-radius:17px; }
+#app :where(.panel,.metric,.nav-group,.data-empty,.data-group,.data-facts,.raw-data) { border-radius:var(--manager65-radius) !important; transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease; }
+#app :where(.metric) { position:relative; overflow:hidden; box-shadow:0 10px 26px rgba(0,0,0,.09); }
+#app :where(.metric)::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--blue),var(--cyan)); opacity:.9; }
+#app :where(.panel) { box-shadow:0 12px 30px rgba(0,0,0,.10); }
+#app :where(.nav-group button) { border-radius:10px; }
+#app :where(.nav-group button.active) { box-shadow:inset 3px 0 var(--cyan); font-weight:750; }
+#app :where(button) { border-radius:11px; transition:filter .15s ease,box-shadow .15s ease,transform .15s ease; }
+#app :where(button:not(:disabled):hover) { filter:brightness(1.07); }
+#app :where(input,select,textarea) { border-radius:11px; transition:border-color .15s ease,box-shadow .15s ease; }
+#app :where(input:focus,select:focus,textarea:focus) { box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 20%,transparent); }
+#app :where(.data-table) { border-collapse:separate; border-spacing:0; }
+#app :where(.data-table tbody tr) { transition:background .14s ease; }
+#app :where(.data-table tbody tr:hover) { background:color-mix(in srgb,var(--panel2) 75%,transparent); }
+#app :where(h1,h2,h3) { letter-spacing:-.025em; }
+@media(hover:hover) and (min-width:900px) { #app :where(.metric:hover) { transform:translateY(-2px); box-shadow:0 16px 34px rgba(0,0,0,.15); } }
+@media(max-width:560px) { #app :where(.metric) { padding:13px; } #app :where(.metric strong) { font-size:clamp(18px,6vw,23px); } }
+@media(prefers-reduced-motion:reduce) { #app * { transition:none !important; animation:none !important; } }
+
+/* MSDN V83 — états interactifs et ergonomie tactile. */
+#app :where(button,[role="button"]){min-height:42px;touch-action:manipulation}
+#app :where(button:disabled,[aria-disabled="true"]){opacity:.55;cursor:not-allowed;filter:grayscale(.12);box-shadow:none!important;transform:none!important}
+#app :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){outline:3px solid rgba(42,126,245,.42);outline-offset:2px}
+#app :where(input,select,textarea){max-width:100%;min-height:42px}
+#app :where(textarea){min-height:104px;resize:vertical}
+@media(max-width:560px){#app :where(button){min-height:44px}#app :where(.panel,.nav-group){min-width:0;overflow-wrap:anywhere}#app :where(.data-table){display:block;max-width:100%;overflow-x:auto}}

@@ -1,0 +1,259 @@
+/* MSDN Member vFINAL — contraste, cadrage et visibilité mobile sur toutes les pages. */
+html[data-msdn-theme="light"] body,
+html[data-msdn-theme="light"] .app-shell,
+html[data-msdn-theme="light"] .main-inner{background:#f1f5fc!important;color:#102a56!important}
+html[data-msdn-theme="dark"] body,
+html[data-msdn-theme="dark"] .app-shell,
+html[data-msdn-theme="dark"] .main-inner{background:#071a3d!important;color:#f7faff!important}
+
+/* Boutons : dimensions stables, texte toujours lisible, aucun débordement. */
+.btn,.primary,.secondary,.outline,.btn-primary,.btn-secondary,.btn-success,.btn-danger,
+button,.mobile-bottom-nav>button,.mobile-nav-create{box-sizing:border-box!important;min-height:44px!important;max-width:100%!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
+.btn.primary,.primary,.btn-primary,.btn-success,.mobile-nav-create{background:#155eef!important;color:#fff!important;border:1px solid #0b45c5!important}
+.btn.outline,.outline,.btn-secondary,.secondary{background:#fff!important;color:#102a56!important;border:1px solid #6f98cf!important}
+.btn.danger,.btn-danger{background:#9f1d2d!important;color:#fff!important;border-color:#74111e!important}
+html[data-msdn-theme="dark"] .btn.outline,
+html[data-msdn-theme="dark"] .outline,
+html[data-msdn-theme="dark"] .btn-secondary,
+html[data-msdn-theme="dark"] .secondary{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] .btn.primary,
+html[data-msdn-theme="dark"] .primary,
+html[data-msdn-theme="dark"] .btn-primary,
+html[data-msdn-theme="dark"] .btn-success,
+html[data-msdn-theme="dark"] .mobile-nav-create{color:#fff!important}
+
+/* Navigation inférieure : cases cadrées et réparties sans écraser les libellés. */
+.mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;align-items:stretch!important;gap:4px!important;padding:8px!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #9bb9e6!important;border-radius:28px!important}
+.mobile-bottom-nav>button{width:100%!important;min-width:0!important;height:58px!important;padding:5px 3px!important;border:1px solid #9bb9e6!important;border-radius:16px!important;background:#f7faff!important;color:#496487!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important}
+.mobile-bottom-nav>button small{display:block!important;max-width:100%!important;font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:inherit!important}
+.mobile-bottom-nav>button.active:not(.mobile-nav-create){background:#edf4ff!important;color:#0b45c5!important;border-color:#155eef!important}
+.mobile-bottom-nav>.mobile-nav-create{width:60px!important;height:60px!important;justify-self:center!important;align-self:center!important;border-radius:50%!important;font-size:28px!important;padding:0!important;background:#155eef!important;color:#fff!important;border:2px solid #b9d4f8!important;box-shadow:0 8px 20px rgba(21,94,239,.35)!important}
+html[data-msdn-theme="dark"] .mobile-bottom-nav{background:#102a56!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] .mobile-bottom-nav>button{background:#173968!important;color:#d6e6ff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] .mobile-bottom-nav>button.active:not(.mobile-nav-create){background:#155eef!important;color:#fff!important;border-color:#b9d4f8!important}
+
+/* En-tête mobile : boutons carrés réguliers et icônes contrastées. */
+.mobile-head,.topbar{box-sizing:border-box!important}
+.mobile-head button,.mobile-head .icon-button,.topbar button{min-width:48px!important;min-height:48px!important;border-radius:16px!important;border:1px solid #9bb9e6!important;background:#fff!important;color:#0b45c5!important}
+html[data-msdn-theme="dark"] .mobile-head button,html[data-msdn-theme="dark"] .mobile-head .icon-button,html[data-msdn-theme="dark"] .topbar button{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+
+/* Messages, statuts, profil et cartes : pas de blanc sur blanc. */
+html[data-msdn-theme="light"] .panel,html[data-msdn-theme="light"] .card,html[data-msdn-theme="light"] .dm-item,html[data-msdn-theme="light"] .profile-card,html[data-msdn-theme="light"] .status-feed-intro{background:#fff!important;color:#102a56!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] .panel h1,html[data-msdn-theme="light"] .panel h2,html[data-msdn-theme="light"] .panel h3,html[data-msdn-theme="light"] .panel b,html[data-msdn-theme="light"] .panel strong,html[data-msdn-theme="light"] .dm-item b,html[data-msdn-theme="light"] .profile-card *{color:#102a56!important}
+html[data-msdn-theme="light"] .panel p,html[data-msdn-theme="light"] .panel small,html[data-msdn-theme="light"] .muted,html[data-msdn-theme="light"] .dm-item small{color:#496487!important}
+html[data-msdn-theme="dark"] .panel,html[data-msdn-theme="dark"] .card,html[data-msdn-theme="dark"] .dm-item,html[data-msdn-theme="dark"] .profile-card,html[data-msdn-theme="dark"] .status-feed-intro{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] .panel h1,html[data-msdn-theme="dark"] .panel h2,html[data-msdn-theme="dark"] .panel h3,html[data-msdn-theme="dark"] .panel b,html[data-msdn-theme="dark"] .panel strong,html[data-msdn-theme="dark"] .dm-item b,html[data-msdn-theme="dark"] .profile-card *{color:#f7faff!important}
+html[data-msdn-theme="dark"] .panel p,html[data-msdn-theme="dark"] .panel small,html[data-msdn-theme="dark"] .muted,html[data-msdn-theme="dark"] .dm-item small{color:#d6e6ff!important}
+
+/* Composer de statut : carte centrée, champs et boutons cadrés sur mobile. */
+.status-modal{position:fixed!important;inset:0!important;z-index:3000!important;display:grid!important;place-items:center!important;padding:16px!important;box-sizing:border-box!important;background:rgba(7,26,61,.76)!important}
+.status-sheet{box-sizing:border-box!important;width:min(100%,620px)!important;max-height:min(92dvh,760px)!important;overflow:auto!important;padding:24px!important;border-radius:26px!important;border:1px solid #6f98cf!important;box-shadow:0 24px 70px rgba(0,0,0,.38)!important}
+.status-compose-sheet{display:flex!important;flex-direction:column!important;gap:16px!important;background:#fff!important;color:#102a56!important}
+.status-compose-sheet h3{margin:0!important;color:#102a56!important;font-size:clamp(22px,5vw,30px)!important}
+.status-compose-sheet textarea{width:100%!important;min-height:120px!important;resize:vertical!important;box-sizing:border-box!important;background:#f7faff!important;color:#102a56!important;border:1px solid #9bb9e6!important;border-radius:16px!important;padding:14px!important}
+.status-upload{display:flex!important;flex-direction:column!important;gap:10px!important;padding:16px!important;border:1px solid #9bb9e6!important;border-radius:16px!important;background:#edf4ff!important;color:#102a56!important;font-weight:800!important;line-height:1.35!important}
+.status-upload input[type=file]{width:100%!important;min-height:44px!important;color:#102a56!important}
+.status-upload input[type=file]::file-selector-button,.status-upload input[type=file]::-webkit-file-upload-button{margin-right:8px!important;padding:10px 12px!important;border:1px solid #6f98cf!important;border-radius:10px!important;background:#155eef!important;color:#fff!important;font-weight:800!important}
+.status-compose-sheet small{color:#496487!important;line-height:1.55!important}
+.status-compose-sheet .wide{width:100%!important;min-height:48px!important}
+.status-close{position:absolute!important;top:12px!important;right:12px!important;width:42px!important;height:42px!important;min-height:42px!important;border-radius:50%!important;border:1px solid #9bb9e6!important;background:#fff!important;color:#102a56!important;font-size:24px!important;line-height:1!important}
+html[data-msdn-theme="dark"] .status-compose-sheet{background:#102a56!important;color:#f7faff!important}
+html[data-msdn-theme="dark"] .status-compose-sheet h3,html[data-msdn-theme="dark"] .status-compose-sheet small{color:#f7faff!important}
+html[data-msdn-theme="dark"] .status-compose-sheet textarea{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] .status-upload{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] .status-upload input[type=file]{color:#f7faff!important}
+html[data-msdn-theme="dark"] .status-close{background:#173968!important;color:#fff!important;border-color:#9bb9e6!important}
+
+@media(max-width:520px){.mobile-bottom-nav{gap:3px!important;padding:6px!important;border-radius:22px!important}.mobile-bottom-nav>button{height:54px!important;border-radius:13px!important;font-size:19px!important}.mobile-bottom-nav>button small{font-size:9px!important}.mobile-bottom-nav>.mobile-nav-create{width:56px!important;height:56px!important}.status-modal{padding:10px!important}.status-sheet{padding:22px 16px 18px!important;border-radius:22px!important;max-height:94dvh!important}}
+
+/* vFINAL PATCH 2 — priorité finale après ui-final-v68 : aucune surface blanche en sombre. */
+html[data-msdn-theme="dark"] #app .mobile-bottom-nav{background:#102a56!important;border-color:#6f98cf!important;box-shadow:0 10px 28px rgba(0,0,0,.38)!important}
+html[data-msdn-theme="dark"] #app .mobile-bottom-nav>button{background:#173968!important;color:#d6e6ff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .mobile-bottom-nav>button span,html[data-msdn-theme="dark"] #app .mobile-bottom-nav>button small{color:inherit!important}
+html[data-msdn-theme="dark"] #app .mobile-bottom-nav>button.active:not(.mobile-nav-create){background:#155eef!important;color:#fff!important;border-color:#b9d4f8!important}
+html[data-msdn-theme="dark"] #app .mobile-bottom-nav>.mobile-nav-create{background:#155eef!important;color:#fff!important;border-color:#b9d4f8!important}
+html[data-msdn-theme="light"] #app .mobile-bottom-nav{background:#fff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] #app .mobile-bottom-nav>button{background:#f7faff!important;color:#496487!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] #app .mobile-bottom-nav>button.active:not(.mobile-nav-create){background:#edf4ff!important;color:#0b45c5!important;border-color:#155eef!important}
+
+/* Pastilles et cartes de Statuts : le compteur ne doit plus apparaître blanc. */
+html[data-msdn-theme="dark"] #app .status-card,
+html[data-msdn-theme="dark"] #app .status-card .status-av{background:transparent!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .status-card .status-av{outline-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] #app .status-card.status-add .status-av{background:#155eef!important}
+html[data-msdn-theme="dark"] #app .status-card.status-add .status-av:after{background:#155eef!important;color:#fff!important;border-color:#d6e6ff!important}
+html[data-msdn-theme="dark"] #app .status-card b,html[data-msdn-theme="dark"] #app .status-card small,html[data-msdn-theme="dark"] #app .status-card em{color:#f7faff!important}
+html[data-msdn-theme="dark"] #app .status-feed-meta{color:#d6e6ff!important}
+html[data-msdn-theme="dark"] #app .status-feed-meta>b{background:#173968!important;color:#f7faff!important}
+html[data-msdn-theme="dark"] #app .status-person-number{background:#155eef!important;color:#fff!important;border-color:#d6e6ff!important}
+html[data-msdn-theme="light"] #app .status-person-number{background:#155eef!important;color:#fff!important;border-color:#fff!important}
+
+/* Tâches et soumissions : cartes, preuve et états sont lisibles dans les deux modes. */
+html[data-msdn-theme="dark"] #app .vcard,html[data-msdn-theme="dark"] #app .vc-task{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .vcard .vc-body,html[data-msdn-theme="dark"] #app .vcard .vc-title,html[data-msdn-theme="dark"] #app .vcard .vc-sub,html[data-msdn-theme="dark"] #app .vc-task .vc-title,html[data-msdn-theme="dark"] #app .vc-task .vc-sub{color:#f7faff!important}
+html[data-msdn-theme="dark"] #app .vcard .vc-sub,html[data-msdn-theme="dark"] #app .vc-task .vc-sub{color:#d6e6ff!important}
+html[data-msdn-theme="dark"] #app .proofPrev{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] #app .proofPrev small{color:#d6e6ff!important}
+html[data-msdn-theme="dark"] #app .diffuseur-card .proofMsg{color:#d6e6ff!important}
+html[data-msdn-theme="light"] #app .proofPrev{background:#edf4ff!important;color:#102a56!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] #app .proofPrev small{color:#496487!important}
+
+/* Tiroir mobile : boutons cliquables, contrastés et au-dessus du voile. */
+@media(max-width:850px){
+  html[data-msdn-theme="dark"] #app .sidebar{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important;z-index:1202!important}
+  html[data-msdn-theme="dark"] #app .sidebar .navitem{background:transparent!important;color:#d6e6ff!important;border-color:transparent!important;min-height:48px!important}
+  html[data-msdn-theme="dark"] #app .sidebar .navitem span,html[data-msdn-theme="dark"] #app .sidebar .navitem small{color:inherit!important}
+  html[data-msdn-theme="dark"] #app .sidebar .navitem.active{background:#155eef!important;color:#fff!important;border-color:#9bb9e6!important}
+  html[data-msdn-theme="dark"] #app .sidebar .side-label,html[data-msdn-theme="dark"] #app .sidebar .side-foot,html[data-msdn-theme="dark"] #app .sidebar .side-foot small{color:#d6e6ff!important}
+  html[data-msdn-theme="dark"] #app .side-scrim{background:rgba(3,12,30,.78)!important;z-index:1201!important}
+  html[data-msdn-theme="light"] #app .sidebar{background:#fff!important;color:#102a56!important;z-index:1202!important}
+  html[data-msdn-theme="light"] #app .sidebar .navitem{color:#102a56!important;min-height:48px!important}
+  html[data-msdn-theme="light"] #app .sidebar .navitem.active{background:#edf4ff!important;color:#0b45c5!important;border-color:#9bb9e6!important}
+  #app .sidebar .navitem{pointer-events:auto!important;touch-action:manipulation!important}
+}
+
+/* vFINAL GLOBAL AUDIT — toutes les pages et composants du portail Membres. */
+html[data-msdn-theme="dark"] #app .panel,html[data-msdn-theme="dark"] #app .card,html[data-msdn-theme="dark"] #app .mini-card,html[data-msdn-theme="dark"] #app .home-module,html[data-msdn-theme="dark"] #app .formation-card,html[data-msdn-theme="dark"] #app .diffuseur-card,html[data-msdn-theme="dark"] #app .profile-card,html[data-msdn-theme="dark"] #app .social-card,html[data-msdn-theme="dark"] #app .video-card,html[data-msdn-theme="dark"] #app .ebook-card,html[data-msdn-theme="dark"] #app .ebook-card2,html[data-msdn-theme="dark"] #app .marketplace-photo,html[data-msdn-theme="dark"] #app .team-card,html[data-msdn-theme="dark"] #app .net-list-panel,html[data-msdn-theme="dark"] #app .net-summary-panel,html[data-msdn-theme="dark"] #app .wallet,html[data-msdn-theme="dark"] #app .bal-card,html[data-msdn-theme="dark"] #app .earn-card,html[data-msdn-theme="dark"] #app .commission,html[data-msdn-theme="dark"] #app .req-card,html[data-msdn-theme="dark"] #app .secure-card,html[data-msdn-theme="dark"] #app .settings-card{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .panel *,html[data-msdn-theme="dark"] #app .card *,html[data-msdn-theme="dark"] #app .mini-card *,html[data-msdn-theme="dark"] #app .home-module *,html[data-msdn-theme="dark"] #app .formation-card *,html[data-msdn-theme="dark"] #app .diffuseur-card *,html[data-msdn-theme="dark"] #app .profile-card *,html[data-msdn-theme="dark"] #app .social-card *,html[data-msdn-theme="dark"] #app .video-card *,html[data-msdn-theme="dark"] #app .ebook-card *,html[data-msdn-theme="dark"] #app .ebook-card2 *,html[data-msdn-theme="dark"] #app .team-card *,html[data-msdn-theme="dark"] #app .wallet *,html[data-msdn-theme="dark"] #app .bal-card *,html[data-msdn-theme="dark"] #app .earn-card *,html[data-msdn-theme="dark"] #app .commission *,html[data-msdn-theme="dark"] #app .req-card *,html[data-msdn-theme="dark"] #app .settings-card *{border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .panel h1,html[data-msdn-theme="dark"] #app .panel h2,html[data-msdn-theme="dark"] #app .panel h3,html[data-msdn-theme="dark"] #app .panel h4,html[data-msdn-theme="dark"] #app .card h1,html[data-msdn-theme="dark"] #app .card h2,html[data-msdn-theme="dark"] #app .card h3,html[data-msdn-theme="dark"] #app .card h4,html[data-msdn-theme="dark"] #app .formation-card b,html[data-msdn-theme="dark"] #app .formation-card strong,html[data-msdn-theme="dark"] #app .profile-card b,html[data-msdn-theme="dark"] #app .profile-card strong,html[data-msdn-theme="dark"] #app .ebook-card2 h3,html[data-msdn-theme="dark"] #app .team-card b{color:#f7faff!important}
+html[data-msdn-theme="dark"] #app .panel p,html[data-msdn-theme="dark"] #app .panel small,html[data-msdn-theme="dark"] #app .card p,html[data-msdn-theme="dark"] #app .card small,html[data-msdn-theme="dark"] #app .formation-card .mc-meta,html[data-msdn-theme="dark"] #app .formation-card .mc-desc,html[data-msdn-theme="dark"] #app .profile-meta,html[data-msdn-theme="dark"] #app .ebook-card2 .eb-chip,html[data-msdn-theme="dark"] #app .team-card small,html[data-msdn-theme="dark"] #app .muted{color:#d6e6ff!important}
+html[data-msdn-theme="dark"] #app .table-wrap,html[data-msdn-theme="dark"] #app table,html[data-msdn-theme="dark"] #app .data-table th,html[data-msdn-theme="dark"] #app .data-table td,html[data-msdn-theme="dark"] #app .profile-row,html[data-msdn-theme="dark"] #app .member-card,html[data-msdn-theme="dark"] #app .quick-card,html[data-msdn-theme="dark"] #app .info-banner{background:#173968!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .modal-backdrop,html[data-msdn-theme="dark"] #app .modal-card,html[data-msdn-theme="dark"] #app .sheet,html[data-msdn-theme="dark"] #app .modal,html[data-msdn-theme="dark"] #app .status-modal,html[data-msdn-theme="dark"] #app .status-viewer-modal,html[data-msdn-theme="dark"] #app .msdn-payment-modal{color:#f7faff!important;background:#102a56!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .modal-head,html[data-msdn-theme="dark"] #app .modal-body,html[data-msdn-theme="dark"] #app .modal-foot,html[data-msdn-theme="dark"] #app .sheet-desc,html[data-msdn-theme="dark"] #app .modal-form label{color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .modal-close,html[data-msdn-theme="dark"] #app .icon-button,html[data-msdn-theme="dark"] #app .small-btn,html[data-msdn-theme="dark"] #app .text-button,html[data-msdn-theme="dark"] #app .tag,html[data-msdn-theme="dark"] #app .badge,html[data-msdn-theme="dark"] #app .status-pill,html[data-msdn-theme="dark"] #app .vc-badge,html[data-msdn-theme="dark"] #app .formation-badge,html[data-msdn-theme="dark"] #app .category-badge{background:#173968!important;color:#f7faff!important;border:1px solid #9bb9e6!important}
+html[data-msdn-theme="dark"] #app input,html[data-msdn-theme="dark"] #app select,html[data-msdn-theme="dark"] #app textarea,html[data-msdn-theme="dark"] #app .search-box,html[data-msdn-theme="dark"] #app .dm-directory-search{background:#0b1f44!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] #app input::placeholder,html[data-msdn-theme="dark"] #app textarea::placeholder{color:#b9d4f8!important}
+html[data-msdn-theme="dark"] #app a{color:#b9d4f8!important}
+html[data-msdn-theme="dark"] #app .btn,html[data-msdn-theme="dark"] #app button.primary,html[data-msdn-theme="dark"] #app .primary{background:#155eef!important;color:#fff!important;border-color:#b9d4f8!important}
+html[data-msdn-theme="dark"] #app .btn.secondary,html[data-msdn-theme="dark"] #app .btn.outline,html[data-msdn-theme="dark"] #app .secondary,html[data-msdn-theme="dark"] #app .outline{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] #app .panel,html[data-msdn-theme="light"] #app .card,html[data-msdn-theme="light"] #app .mini-card,html[data-msdn-theme="light"] #app .home-module,html[data-msdn-theme="light"] #app .formation-card,html[data-msdn-theme="light"] #app .diffuseur-card,html[data-msdn-theme="light"] #app .profile-card,html[data-msdn-theme="light"] #app .social-card,html[data-msdn-theme="light"] #app .video-card,html[data-msdn-theme="light"] #app .ebook-card,html[data-msdn-theme="light"] #app .ebook-card2,html[data-msdn-theme="light"] #app .wallet,html[data-msdn-theme="light"] #app .bal-card,html[data-msdn-theme="light"] #app .earn-card,html[data-msdn-theme="light"] #app .commission,html[data-msdn-theme="light"] #app .req-card,html[data-msdn-theme="light"] #app .settings-card{background:#fff!important;color:#102a56!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] #app .panel h1,html[data-msdn-theme="light"] #app .panel h2,html[data-msdn-theme="light"] #app .panel h3,html[data-msdn-theme="light"] #app .card h1,html[data-msdn-theme="light"] #app .card h2,html[data-msdn-theme="light"] #app .card h3,html[data-msdn-theme="light"] #app .formation-card b,html[data-msdn-theme="light"] #app .formation-card strong,html[data-msdn-theme="light"] #app .profile-card b,html[data-msdn-theme="light"] #app .profile-card strong{color:#102a56!important}
+html[data-msdn-theme="light"] #app .panel p,html[data-msdn-theme="light"] #app .panel small,html[data-msdn-theme="light"] #app .card p,html[data-msdn-theme="light"] #app .card small,html[data-msdn-theme="light"] #app .formation-card .mc-meta,html[data-msdn-theme="light"] #app .formation-card .mc-desc,html[data-msdn-theme="light"] #app .profile-meta{color:#496487!important}
+html[data-msdn-theme="light"] #app .modal-card,html[data-msdn-theme="light"] #app .sheet,html[data-msdn-theme="light"] #app .modal,html[data-msdn-theme="light"] #app input,html[data-msdn-theme="light"] #app select,html[data-msdn-theme="light"] #app textarea{background:#fff!important;color:#102a56!important;border-color:#9bb9e6!important}
+
+/* vFINAL DRAWINGS + COMPONENTS — accueil, illustrations, portefeuille, contenus, lives et formulaires. */
+html[data-msdn-theme="dark"] #app .welcome.slim{background:transparent!important;color:#f7faff!important}
+html[data-msdn-theme="dark"] #app .welcome.slim h1,html[data-msdn-theme="dark"] #app .welcome.slim .eyebrow,html[data-msdn-theme="dark"] #app .welcome.slim .muted{color:#f7faff!important}
+html[data-msdn-theme="dark"] #app .welcome.slim .avatar,html[data-msdn-theme="dark"] #app .welcome.slim .bell{background:#173968!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .home-module,html[data-msdn-theme="dark"] #app .mini-card,html[data-msdn-theme="dark"] #app .stat,html[data-msdn-theme="dark"] #app .quick,html[data-msdn-theme="dark"] #app .feature-grid article,html[data-msdn-theme="dark"] #app .plan-card,html[data-msdn-theme="dark"] #app .rowitem,html[data-msdn-theme="dark"] #app .ad-card,html[data-msdn-theme="dark"] #app .live-card,html[data-msdn-theme="dark"] #app .live-slide,html[data-msdn-theme="dark"] #app .live-match-panel,html[data-msdn-theme="dark"] #app .lb-row,html[data-msdn-theme="dark"] #app .wd-panel,html[data-msdn-theme="dark"] #app .wd-sheet,html[data-msdn-theme="dark"] #app .task-submit,html[data-msdn-theme="dark"] #app .task,html[data-msdn-theme="dark"] #app .ebook-page,html[data-msdn-theme="dark"] #app .ebook-submit-panel{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .home-module *,html[data-msdn-theme="dark"] #app .mini-card *,html[data-msdn-theme="dark"] #app .stat *,html[data-msdn-theme="dark"] #app .quick *,html[data-msdn-theme="dark"] #app .feature-grid article *,html[data-msdn-theme="dark"] #app .plan-card *,html[data-msdn-theme="dark"] #app .rowitem *,html[data-msdn-theme="dark"] #app .live-card *,html[data-msdn-theme="dark"] #app .live-slide *,html[data-msdn-theme="dark"] #app .live-match-panel *,html[data-msdn-theme="dark"] #app .lb-row *,html[data-msdn-theme="dark"] #app .wd-panel *,html[data-msdn-theme="dark"] #app .wd-sheet *,html[data-msdn-theme="dark"] #app .task-submit *,html[data-msdn-theme="dark"] #app .task *,html[data-msdn-theme="dark"] #app .ebook-page *{border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .home-module b,html[data-msdn-theme="dark"] #app .home-module strong,html[data-msdn-theme="dark"] #app .mini-card .mc-title,html[data-msdn-theme="dark"] #app .mini-card b,html[data-msdn-theme="dark"] #app .feature-grid article b,html[data-msdn-theme="dark"] #app .plan-card b,html[data-msdn-theme="dark"] #app .rowitem b,html[data-msdn-theme="dark"] #app .live-card b,html[data-msdn-theme="dark"] #app .lb-row strong,html[data-msdn-theme="dark"] #app .wd-panel b,html[data-msdn-theme="dark"] #app .wd-sheet b,html[data-msdn-theme="dark"] #app .task-submit b,html[data-msdn-theme="dark"] #app .ebook-page h1,html[data-msdn-theme="dark"] #app .ebook-page h2,html[data-msdn-theme="dark"] #app .ebook-page h3{color:#f7faff!important}
+html[data-msdn-theme="dark"] #app .home-module small,html[data-msdn-theme="dark"] #app .mini-card .mc-desc,html[data-msdn-theme="dark"] #app .stat span,html[data-msdn-theme="dark"] #app .feature-grid article p,html[data-msdn-theme="dark"] #app .plan-card small,html[data-msdn-theme="dark"] #app .rowitem small,html[data-msdn-theme="dark"] #app .live-card small,html[data-msdn-theme="dark"] #app .wd-how small,html[data-msdn-theme="dark"] #app .rq-main small,html[data-msdn-theme="dark"] #app .ebook-page p{color:#d6e6ff!important}
+html[data-msdn-theme="dark"] #app .live-feed .ls-body,html[data-msdn-theme="dark"] #app .ag-sheet,html[data-msdn-theme="dark"] #app .sheet,html[data-msdn-theme="dark"] #app .wd-amount,html[data-msdn-theme="dark"] #app .wd-chip,html[data-msdn-theme="dark"] #app .wd-method,html[data-msdn-theme="dark"] #app .req-card,html[data-msdn-theme="dark"] #app .payment-method-info{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] #app .wd-amount input,html[data-msdn-theme="dark"] #app .wd-panel .wd-input,html[data-msdn-theme="dark"] #app .ag-form input{background:#0b1f44!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] #app .ebook-card.ebook-card2,html[data-msdn-theme="dark"] #app .ebook-card.ebook-card2 .ebook-body,html[data-msdn-theme="dark"] #app .ebook-card.ebook-card2 .ebook-cover-empty{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .ebook-card.ebook-card2 .eb-chip,html[data-msdn-theme="dark"] #app .mc-badge,html[data-msdn-theme="dark"] #app .role-chip{background:#173968!important;color:#d6e6ff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] #app .status-text,html[data-msdn-theme="dark"] #app .status-reply,html[data-msdn-theme="dark"] #app .status-replies,html[data-msdn-theme="dark"] #app .status-empty,html[data-msdn-theme="dark"] #app .status-stats,html[data-msdn-theme="dark"] #app .status-row{background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important}
+html[data-msdn-theme="dark"] #app .status-actions button,html[data-msdn-theme="dark"] #app .status-row button,html[data-msdn-theme="dark"] #app .live-tabs button,html[data-msdn-theme="dark"] #app .wl-tabs button{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="dark"] #app .status-actions button.on,html[data-msdn-theme="dark"] #app .live-tabs button.on,html[data-msdn-theme="dark"] #app .wl-tabs button.on{background:#155eef!important;color:#fff!important;border-color:#b9d4f8!important}
+html[data-msdn-theme="dark"] #app img[alt="Photo de preuve"],html[data-msdn-theme="dark"] #app .task-hero,html[data-msdn-theme="dark"] #app .ebook-page .eb-hero-empty{background:#173968!important}
+html[data-msdn-theme="light"] #app .home-module,html[data-msdn-theme="light"] #app .mini-card,html[data-msdn-theme="light"] #app .stat,html[data-msdn-theme="light"] #app .quick,html[data-msdn-theme="light"] #app .feature-grid article,html[data-msdn-theme="light"] #app .plan-card,html[data-msdn-theme="light"] #app .rowitem,html[data-msdn-theme="light"] #app .ad-card,html[data-msdn-theme="light"] #app .live-card,html[data-msdn-theme="light"] #app .live-slide,html[data-msdn-theme="light"] #app .live-match-panel,html[data-msdn-theme="light"] #app .lb-row,html[data-msdn-theme="light"] #app .wd-panel,html[data-msdn-theme="light"] #app .wd-sheet,html[data-msdn-theme="light"] #app .task-submit,html[data-msdn-theme="light"] #app .task,html[data-msdn-theme="light"] #app .ebook-page{background:#fff!important;color:#102a56!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] #app .home-module b,html[data-msdn-theme="light"] #app .home-module strong,html[data-msdn-theme="light"] #app .mini-card .mc-title,html[data-msdn-theme="light"] #app .feature-grid article b,html[data-msdn-theme="light"] #app .plan-card b,html[data-msdn-theme="light"] #app .rowitem b,html[data-msdn-theme="light"] #app .live-card b,html[data-msdn-theme="light"] #app .lb-row strong,html[data-msdn-theme="light"] #app .wd-panel b,html[data-msdn-theme="light"] #app .wd-sheet b,html[data-msdn-theme="light"] #app .task-submit b,html[data-msdn-theme="light"] #app .ebook-page h1,html[data-msdn-theme="light"] #app .ebook-page h2,html[data-msdn-theme="light"] #app .ebook-page h3{color:#102a56!important}
+html[data-msdn-theme="light"] #app .home-module small,html[data-msdn-theme="light"] #app .mini-card .mc-desc,html[data-msdn-theme="light"] #app .stat span,html[data-msdn-theme="light"] #app .feature-grid article p,html[data-msdn-theme="light"] #app .plan-card small,html[data-msdn-theme="light"] #app .rowitem small,html[data-msdn-theme="light"] #app .live-card small,html[data-msdn-theme="light"] #app .wd-how small,html[data-msdn-theme="light"] #app .rq-main small,html[data-msdn-theme="light"] #app .ebook-page p{color:#496487!important}
+
+/* vFINAL INTERACTION PATCH — drawer + bouton « + » : calques et zones tactiles définitifs. */
+@media(max-width:850px){
+  #app .mobile-head{position:sticky!important;z-index:1300!important}
+  #app #menuBtn{position:relative!important;z-index:1305!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+  #app .sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(86vw,320px)!important;height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;visibility:hidden!important;transform:translate3d(-105%,0,0)!important;transition:transform .22s ease,visibility .22s ease!important;pointer-events:none!important;z-index:1402!important}
+  #app .sidebar.open{visibility:visible!important;transform:translate3d(0,0,0)!important;pointer-events:auto!important}
+  #app .sidebar .navitem{position:relative!important;z-index:1404!important;display:flex!important;width:100%!important;min-height:50px!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+  #app .sidebar .navitem:not(.active){border:0!important;box-shadow:none!important}
+  #app .sidebar .navitem:focus-visible{outline:3px solid #6f98cf!important;outline-offset:2px}
+  #app .side-scrim{position:fixed!important;inset:0!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:none!important;z-index:1401!important}
+  #app .mobile-bottom-nav{z-index:1300!important}
+  body.menu-open #app .sidebar{pointer-events:auto!important}
+  body.menu-open #app .side-scrim{pointer-events:auto!important}
+}
+/* Le menu du bouton + reste au-dessus des cartes et adopte le thème actif. */
+#app .msdn-fab-wrap{z-index:1350!important;pointer-events:none!important}
+#app .msdn-fab-wrap .msdn-fab,#app .msdn-fab-wrap .msdn-fab-menu,#app .msdn-fab-wrap .msdn-fab-menu button{pointer-events:auto!important;touch-action:manipulation!important}
+html[data-msdn-theme="dark"] #app .msdn-fab-menu{background:#102a56!important;color:#f7faff!important;border:1px solid #6f98cf!important;box-shadow:0 20px 50px rgba(0,0,0,.48)!important}
+html[data-msdn-theme="dark"] #app .msdn-fab-menu button{background:#173968!important;color:#f7faff!important;border:1px solid #9bb9e6!important;min-height:52px!important;border-radius:13px!important;box-shadow:0 4px 12px rgba(0,0,0,.24)!important}
+html[data-msdn-theme="dark"] #app .msdn-fab-menu button:hover,html[data-msdn-theme="dark"] #app .msdn-fab-menu button:focus-visible{background:#155eef!important;color:#fff!important;border-color:#d6e6ff!important}
+html[data-msdn-theme="light"] #app .msdn-fab-menu{background:#fff!important;color:#102a56!important;border:1px solid #9bb9e6!important;box-shadow:0 20px 50px rgba(11,31,68,.2)!important}
+html[data-msdn-theme="light"] #app .msdn-fab-menu button{background:#edf4ff!important;color:#102a56!important;border:1px solid #9bb9e6!important;min-height:52px!important;border-radius:13px!important}
+html[data-msdn-theme="light"] #app .msdn-fab-menu button:hover,html[data-msdn-theme="light"] #app .msdn-fab-menu button:focus-visible{background:#155eef!important;color:#fff!important;border-color:#0b45c5!important}
+html[data-msdn-theme="dark"] #app .msdn-fab-caption{background:#173968!important;color:#f7faff!important;border-color:#9bb9e6!important}
+html[data-msdn-theme="light"] #app .msdn-fab-caption{background:#fff!important;color:#102a56!important;border-color:#9bb9e6!important}
+
+
+/* vFINAL BALANCE PATCH — carte « Mon solde retirable » : surfaces opaques et palette strictement séparée. */
+html[data-msdn-theme="light"] #app .bal-card {
+  background:#eaf2ff!important;
+  color:#102a56!important;
+  border:1px solid #6f98cf!important;
+  box-shadow:0 14px 34px rgba(11,31,68,.16)!important;
+  isolation:isolate!important;
+}
+html[data-msdn-theme="light"] #app .bal-card .bal-shine {
+  background:linear-gradient(135deg,rgba(155,185,230,.34),rgba(155,185,230,0))!important;
+  opacity:1!important;
+}
+html[data-msdn-theme="light"] #app .bal-card .bal-top,
+html[data-msdn-theme="light"] #app .bal-card .bal-main,
+html[data-msdn-theme="light"] #app .bal-card .bal-foot { color:#102a56!important }
+html[data-msdn-theme="light"] #app .bal-card .bal-top small,
+html[data-msdn-theme="light"] #app .bal-card .bal-amt,
+html[data-msdn-theme="light"] #app .bal-card .bal-serial { color:#102a56!important }
+html[data-msdn-theme="light"] #app .bal-card .pass-sticker,
+html[data-msdn-theme="light"] #app .bal-card .balance-eye,
+html[data-msdn-theme="light"] #app .bal-card .hero-pass {
+  background:#d8e8ff!important;
+  color:#102a56!important;
+  border:1px solid #6f98cf!important;
+  box-shadow:none!important;
+}
+html[data-msdn-theme="light"] #app .bal-card .balance-eye:hover,
+html[data-msdn-theme="light"] #app .bal-card .hero-pass:hover { background:#c4dcff!important;color:#0b1f44!important }
+html[data-msdn-theme="light"] #app .bal-card .bal-wallet { filter:none!important }
+html[data-msdn-theme="light"] #app .bal-card .bal-wallet rect[fill="#2c5b93"] { fill:#8db6eb!important;opacity:.7!important }
+html[data-msdn-theme="light"] #app .bal-card .bal-wallet text { fill:#0b1f44!important }
+
+html[data-msdn-theme="dark"] #app .bal-card {
+  background:#0b1f44!important;
+  color:#f7faff!important;
+  border:1px solid #6f98cf!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.46)!important;
+  isolation:isolate!important;
+}
+html[data-msdn-theme="dark"] #app .bal-card .bal-shine {
+  background:linear-gradient(135deg,rgba(63,111,177,.30),rgba(11,31,68,0))!important;
+  opacity:1!important;
+}
+html[data-msdn-theme="dark"] #app .bal-card .bal-top,
+html[data-msdn-theme="dark"] #app .bal-card .bal-main,
+html[data-msdn-theme="dark"] #app .bal-card .bal-foot { color:#f7faff!important }
+html[data-msdn-theme="dark"] #app .bal-card .bal-top small,
+html[data-msdn-theme="dark"] #app .bal-card .bal-amt,
+html[data-msdn-theme="dark"] #app .bal-card .bal-serial { color:#f7faff!important }
+html[data-msdn-theme="dark"] #app .bal-card .pass-sticker,
+html[data-msdn-theme="dark"] #app .bal-card .balance-eye,
+html[data-msdn-theme="dark"] #app .bal-card .hero-pass {
+  background:#173968!important;
+  color:#f7faff!important;
+  border:1px solid #9bb9e6!important;
+  box-shadow:none!important;
+}
+html[data-msdn-theme="dark"] #app .bal-card .balance-eye:hover,
+html[data-msdn-theme="dark"] #app .bal-card .hero-pass:hover { background:#155eef!important;color:#f7faff!important }
+html[data-msdn-theme="dark"] #app .bal-card .bal-wallet { filter:none!important }
+html[data-msdn-theme="dark"] #app .bal-card .bal-wallet rect[fill="#2c5b93"] { fill:#2c5b93!important;opacity:1!important }
+html[data-msdn-theme="dark"] #app .bal-card .bal-wallet text { fill:#0b1f44!important }
+/* Clé API Chariow : message, champ et bouton restent lisibles dans les deux thèmes. */
+html[data-msdn-theme="light"] #app .pc-card,
+html[data-msdn-theme="light"] #app .pc-panel,
+html[data-msdn-theme="light"] #app .pc-key-field { background:#f7faff!important;color:#102a56!important;border-color:#9bb9e6!important }
+html[data-msdn-theme="light"] #app .pc-card p,
+html[data-msdn-theme="light"] #app .pc-card small,
+html[data-msdn-theme="light"] #app #pcStatus { color:#496487!important }
+html[data-msdn-theme="light"] #app .pc-key-field input { background:#f7faff!important;color:#102a56!important;border-color:#6f98cf!important }
+html[data-msdn-theme="light"] #app .pc-toggle { background:#edf4ff!important;color:#102a56!important;border:1px solid #6f98cf!important }
+html[data-msdn-theme="dark"] #app .pc-card,
+html[data-msdn-theme="dark"] #app .pc-panel,
+html[data-msdn-theme="dark"] #app .pc-key-field { background:#102a56!important;color:#f7faff!important;border-color:#6f98cf!important }
+html[data-msdn-theme="dark"] #app .pc-card p,
+html[data-msdn-theme="dark"] #app .pc-card small,
+html[data-msdn-theme="dark"] #app #pcStatus { color:#d6e6ff!important }
+html[data-msdn-theme="dark"] #app .pc-key-field input { background:#0b1f44!important;color:#f7faff!important;border-color:#9bb9e6!important }
+html[data-msdn-theme="dark"] #app .pc-toggle { background:#173968!important;color:#f7faff!important;border:1px solid #9bb9e6!important }

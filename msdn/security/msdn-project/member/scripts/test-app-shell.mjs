@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve('public');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
+assert.equal(manifest.display,'standalone');
+assert.equal(manifest.start_url,'/utilisateur/');
+for(const size of ['192x192','512x512']) assert(manifest.icons.some(x=>x.sizes===size),'Icône PWA manquante '+size);
+const memberManifest=JSON.parse(fs.readFileSync(path.join(root,'utilisateur/manifest.webmanifest'),'utf8'));
+assert.equal(manifest.icons.find(x=>x.sizes==='512x512')?.src,'/favicon.png','Le manifeste public doit réutiliser l’icône 512 déjà présente.');
+assert.equal(memberManifest.icons.find(x=>x.sizes==='512x512')?.src,'/favicon.png','Le manifeste membre doit réutiliser l’icône 512 déjà présente.');
+assert(fs.existsSync(path.join(root,'favicon.png')),'Icône PWA 512 de remplacement absente.');
+assert(!fs.existsSync(path.join(root,'icons/icon-512.png')),'Une copie dupliquée de l’icône 512 est encore publiée.');
+assert(!fs.existsSync(path.join(root,'utilisateur/logo-transparent.png')),'Une copie inutilisée du logo est encore publiée.');
+const html=fs.readFileSync(path.join(root,'applications/index.html'),'utf8');
+assert(html.includes('Ouvrir mon espace ↗'),'Lien ouvrir application absent');
+console.log('Tests interface Membres OK : manifeste PWA, accès espace membre et liens ouvrir/télécharger distincts.');
